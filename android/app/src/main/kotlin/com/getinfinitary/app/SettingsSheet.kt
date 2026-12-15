@@ -190,12 +190,18 @@ fun SettingsSheet(
     fun turnOn(id: String) {
         scope.launch { if (settings?.turnOn() == true && path.lastOrNull() == SettingsDetail.Review(id)) back() }
     }
-    // A panel's item opens its rule's or project's page over the section it opened, once, not again in a window made anew.
+    // A panel's item opens its rule's or project's page over the section it opened, once, not again in a window made anew,
+    // and only after reading that section afresh: a rule's page builds from the rules Automation's reading saved, and a
+    // reading kept from an earlier open may predate the rule the panel shows.
     var itemOpened by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        if (itemOpened || page.section == null) return@LaunchedEffect
+        val section = page.section
+        if (itemOpened || section == null || opening?.detail == null) return@LaunchedEffect
+        settings?.refresh(section)
         itemOpened = true
-        when (val item = opening?.detail) {
+        // A person who left the section while it read has gone elsewhere on purpose.
+        if (page.section != section || path.isNotEmpty()) return@LaunchedEffect
+        when (val item = opening.detail) {
             is PhoneSettingsPlace.Detail.Rule -> open(SettingsDetail.Rule(item.id))
             is PhoneSettingsPlace.Detail.Project -> open(SettingsDetail.Project(item.id))
             null -> {}
@@ -208,6 +214,10 @@ fun SettingsSheet(
     LaunchedEffect(page, settingsRead, pages) {
         if (page.section != null && settingsRead && pages.of(page) == null) { path = emptyList(); settings?.closeRule(); page = SettingsPage.List }
     }
+    // A project the Projects reading does not hold, one removed on the computer or a panel's item naming another, shows
+    // Projects' list, as the iPhone's does.
+    val projectGone = (detail as? SettingsDetail.Project)?.let { open -> pages.projects?.projects?.none { it.id == open.id } } == true
+    LaunchedEffect(projectGone) { if (projectGone) path = emptyList() }
     // Reads what the open page shows: at once as it opens, once after a burst of changes settles, and again as often
     // as the computer's own page does; the list reads every page for its one-line summaries. It reads again as the
     // computer comes into reach and on what the computer says changed, and Usage on new work too; out of reach each

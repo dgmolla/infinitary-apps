@@ -723,7 +723,9 @@ private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, changes: Boolean
     LaunchedEffect(cost.usd) { if (!editing) amount = amountWords(cost.usd) }
     val entered = amount.replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it > 0 }
     fun save() {
-        if (!canChange || entered == null || entered == cost.usd) { amount = amountWords(cost.usd); return }
+        // While another change of the project is on its way the typed amount stays, to save once that change settles.
+        if (!canChange) return
+        if (entered == null || entered == cost.usd) { amount = amountWords(cost.usd); return }
         configure(arrayOf("costLimit" to PhoneJson.obj("usd" to JsonPrimitive(entered))))
     }
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
@@ -815,8 +817,8 @@ private fun SettingsSwitch(on: Boolean, enabled: Boolean, name: String, tag: Str
 /**
  * A short set of choices as one segmented control: a tap picks a choice, and from a keyboard the set is one stop whose
  * left and right arrows step the choice, the ends holding, as the theme tiles do. When a word would not fit its share
- * of the row, as at large text sizes, the choices stack one a line and up and down step them too, leaving the set
- * past its ends.
+ * of the row, as at large text sizes, the choices stack one a line; up and down still move between stops, so walking a
+ * page with them never changes a choice on the computer.
  */
 @Composable
 private fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = true, tag: String, choose: (String) -> Unit) {
@@ -847,8 +849,6 @@ private fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = 
                 when (event.key) {
                     Key.DirectionLeft -> { step(-1); true }
                     Key.DirectionRight -> { step(1); true }
-                    Key.DirectionUp -> stacked && step(-1)
-                    Key.DirectionDown -> stacked && step(1)
                     else -> false
                 }
             }
