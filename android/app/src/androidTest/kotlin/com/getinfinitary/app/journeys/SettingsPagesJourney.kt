@@ -462,8 +462,13 @@ class SettingsPagesJourney : TalkJourney() {
         still("settings-automation-200")
         backToList()
         otherPages("200", "at twice the text size")
+        // The activity is made again for the new text size and restores the sheet as it saved it, so the next step's
+        // Back waits until the list is drawn at the plain size.
+        val large = sheetReveal(By.res("settings-computer"), "the computer's row at twice the text size").visibleBounds.height()
         device.executeShellCommand("settings put system font_scale 1.0")
-        device.waitForIdle()
+        requireSoon("The text never came back to its plain size", 20_000) {
+            device.findObject(By.res("settings-computer"))?.visibleBounds?.height()?.let { it < large } == true
+        }
     }
 
     /** In Arabic the script words every page in Arabic, and the pages run right to left. */
@@ -500,17 +505,20 @@ class SettingsPagesJourney : TalkJourney() {
         sheetReveal(By.res("usage-total"), "Usage's total $how", 20_000)
         toTop()
         still("settings-usage-$suffix")
-        // At twice the text size the period's words no longer fit side by side on a phone's sheet: its choices stack, and
-        // up and down step them. The tablet's wider sheet keeps them in a row.
-        if (suffix == "200" && argument("shape") == "compact") fact("Up and down step a stacked period $how") {
+        // At twice the text size the period's words no longer fit side by side on a phone's sheet: its choices stack, left
+        // and right still step them, and up leaves the set without changing it. The tablet's wider sheet keeps them in a row.
+        if (suffix == "200" && argument("shape") == "compact") fact("Left and right step a stacked period, and up leaves it $how") {
             val period = By.res("usage-period")
             requireThat(segment(period, "Last 7 days").visibleBounds.top != segment(period, "All recorded time").visibleBounds.top,
                 "The period's choices stay side by side $how")
             keyTo(period, KeyEvent.KEYCODE_TAB)
-            key(KeyEvent.KEYCODE_DPAD_UP)
+            key(KeyEvent.KEYCODE_DPAD_LEFT)
             requireSoon("Last 30 days never became the period", 20_000) { segment(period, "Last 30 days").chosen }
-            key(KeyEvent.KEYCODE_DPAD_DOWN)
+            key(KeyEvent.KEYCODE_DPAD_RIGHT)
             requireSoon("All recorded time never came back", 20_000) { segment(period, "All recorded time").chosen }
+            key(KeyEvent.KEYCODE_DPAD_UP)
+            requireSoon("Up stayed on the stacked period", 20_000) { device.findObject(period)?.isFocused == false }
+            requireThat(segment(period, "All recorded time").chosen, "Up changed the stacked period")
         }
         backToList()
         pressRow("projects")
@@ -521,6 +529,11 @@ class SettingsPagesJourney : TalkJourney() {
         sheetReveal(By.res("project-rigor"), "the project's rigor $how")
         toTop()
         still("settings-project-$suffix")
+        // Decision cards, rigor and the cost limit, the choices that stack at a large text size, sit below the first screen.
+        sheetReveal(By.res("project-cost"), "the project's cost limit $how")
+        toBottom()
+        still("settings-project-choices-$suffix")
+        toTop()
         backToList()
         pressRow("runbooks")
         sheetReveal(By.res("runbook-sequences"), "the first runbook $how", 20_000)
@@ -671,6 +684,14 @@ class SettingsPagesJourney : TalkJourney() {
         repeat(MOST_SCROLLS) {
             val page = sheetPage() ?: return
             if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return
+            device.waitForIdle()
+        }
+    }
+
+    private fun toBottom() {
+        repeat(MOST_SCROLLS) {
+            val page = sheetPage() ?: return
+            if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return
             device.waitForIdle()
         }
     }

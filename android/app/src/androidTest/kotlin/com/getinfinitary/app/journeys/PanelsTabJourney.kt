@@ -29,10 +29,9 @@ import kotlin.math.abs
  * the runbook and Automation panels draw with Tasks and Activity left out; the desk's unasked change writes
  * nothing and its tap queues the task naming the panel; Batches' Pause and Resume change the computer's record.
  *
- * Where Android departs from the iPhone (docs/android.md, "Panels"): Android's Settings has no Automation page, so the
- * panel's Open Automation answers false and nothing opens, where the iPhone opens Settings at Automation; a tablet opens
- * in the wide layout and stays there, so on it every step reads the sidebar's Panels choice (`tabRes`), where the iPad
- * turns to its side for two sidebar steps; and the typing probe of a panel card's text box stays with the keyboard
+ * Where Android departs from the iPhone (docs/android.md, "Panels"): a tablet opens in the wide layout and stays there,
+ * so on it every step reads the sidebar's Panels choice (`tabRes`), where the iPad turns to its side for two sidebar
+ * steps; and the typing probe of a panel card's text box stays with the keyboard
  * parts, which own where a field sits against the keyboard.
  */
 @RunWith(AndroidJUnit4::class)
@@ -150,6 +149,16 @@ class PanelsTabJourney : TalkJourney() {
         requireAbsent(header("now"), "Tasks stays its own tab")
         requireAbsent(header("activity"), "Activity stays its own tab")
         appearances("panels-app-automation", header("automation"), "the Automation panel's title")
+        // A rule's row opens Settings on that rule's own page, waiting for Automation's reading, though Settings has not
+        // been read since the app started (docs/ios.md, "Panels").
+        pressPage(Regex("^Morning summary.*"))
+        requireVisible(By.res("rule-state"), "The rule's own page, once the computer answered Automation", 30_000)
+        requireThat(!exists(By.res("automation-foot")), "The rule's row opened Automation's list, not the rule")
+        picture("panel-opens-rule")
+        back()
+        back()
+        back()
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed after the rule's page")
         home("panel-automation-off")
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once no rule is saved")
         verifyPanelPresses()
