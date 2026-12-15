@@ -264,7 +264,7 @@ class PanelsTabJourney : TalkJourney() {
 
     /**
      * `point.draft` and `point.openSettings` from the panel's own presses: the draft's words wait unsent in Home's message
-     * box; Settings' Automation has no page on Android, so the press opens nothing.
+     * box, and Open Automation opens Settings on Automation, not its list, as on the iPhone (docs/ios.md, "Panels").
      */
     private fun verifyPanelDraftAndSettings() {
         pressCtrl(KeyEvent.KEYCODE_4)
@@ -275,7 +275,14 @@ class PanelsTabJourney : TalkJourney() {
 
         pressCtrl(KeyEvent.KEYCODE_4)
         pressPage("Open Automation")
-        requireThat(waitFor(By.res("settings-sheet"), 3_000) == null, "Open Automation opened Settings, which has no Automation page here")
+        requireVisible(By.res("settings-back"), "Settings on Automation", 20_000)
+        requireVisible(By.res("automation-foot"), "Automation's page, once the computer answered it", 20_000)
+        requireThat(!exists(By.res("settings-computer")), "Settings opened on its list, not on Automation")
+        picture("panel-opens-settings")
+        back()
+        back()
+        // Back goes to Settings' list, then puts the sheet away over the panel the press came from.
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed")
         requireThat(selected(panelsTabSelector()), "Open Automation left the Panels tab")
     }
 
