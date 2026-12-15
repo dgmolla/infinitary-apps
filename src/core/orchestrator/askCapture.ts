@@ -55,6 +55,8 @@ export type OpenTurnAsk = {
   typedUnder?: AskTypedUnder | undefined;
   /** The message this one replaces, taken back as this one is saved. */
   correctionOf?: string | undefined;
+  /** Spoken on a call with the first mate (docs/live-voice.md). */
+  spoken?: true | undefined;
 };
 
 export type EndTurnInput = {
@@ -142,6 +144,7 @@ export class AskCapture {
       ...(input.retryOf ? { retryOf: input.retryOf } : {}),
       ...(input.typedUnder ? { typedUnder: input.typedUnder } : {}),
       ...(input.correctionOf ? { correctionOf: input.correctionOf } : {}),
+      ...(input.spoken ? { spoken: true as const } : {}),
     });
     this.currentAskId = record.id;
     return record;

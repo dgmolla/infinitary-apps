@@ -92,6 +92,7 @@ import {
 } from "@shared/workSetup";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
+import { callsHere } from "../callsHere";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -665,6 +666,11 @@ export class ViewBackend {
       },
       onLive: (channel, payload) => {
         if (channel === "inf:browser:frame") this.browsers.show(payload);
+        // A call's state and speech: the window that started it plays it, by its call's id.
+        if (channel === "inf:call:live") {
+          callsHere.heard(payload);
+          options.broadcast("inf:call:live", payload);
+        }
         // The first mate's computer is going to sleep: Take over says so.
         if (channel === HOME_GOODBYE_LIVE) this.taking?.heardGoodbye();
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.

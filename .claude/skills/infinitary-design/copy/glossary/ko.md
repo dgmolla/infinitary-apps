@@ -41,6 +41,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | builder (the crewmate whose change a review reads) | 빌더 | The crewmate whose change a review reads; 빌더의 제공자. |
 | built in place | 그 자리에서 만듦 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 캘린더, 드라이브, 문서, 스프레드시트 | Google's own Korean names; Gmail stays Gmail. |
+| call (a voice call with the first mate) | 통화 | Kept apart from 호출, one request an integration sends. |
 | call (one request an integration action sends) | 호출 | "호출을 중지". |
 | Can run your first mate, Runs your first mate (a computer's switches) | 일등항해사를 실행할 수 있음; 일등항해사를 실행 중 | Same verb as the runner's fixed reason. |
 | captain | 선장, 선장님 | 선장님 when addressed in a sentence, 선장 in a label or the feed |
@@ -123,6 +124,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Leave (a device) | 나가기 | "{name} left." is {name} 컴퓨터가 나갔어요. |
 | level (premium / high / medium / low) | 수준 | Settings → Models places; "Reset model slots" is 모델 수준 재설정, never 슬롯 |
 | live validation | 실제 검증 | Trying the change for real; kept apart from the checks |
+| live voice / live voice model | 실시간 음성 / 실시간 음성 모델 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | 로그 | Plain loanword, distinct from the record, 기록. |
 | loopback (a computer's own network address) | 루프백 | The computer's own network address. |
 | machine | (not used) | 컴퓨터 instead |

@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Infinitary 每次提問時只把它傳送到該模型的服務，不會詢問你
 付費金鑰適用的 Google 條款則不同。
 如果該模型無法回答，就由你自己的模型代為回答。
 要關閉或移除它，也在同一個地方。
+
+## 與你的大副通話 {#a-call-with-your-first-mate}
+
+通話會傳送到你在設定 → **智慧等級** → **模型** → **即時語音** 中選擇的即時語音模型：Grok Voice 透過你的 Grok 訂閱傳送到 xAI，Gemini 即時模型則帶著你的 Gemini 金鑰傳送到 Google。
+在你開始通話之前，什麼都不會傳送，只有你選擇模型時那一次使用固定話語的簡短測試通話除外。
+通話進行時，你的語音、你面前那張卡片的標題、文字和選項，以及大副的語音回覆都會傳送到該模型。
+你的話和它的回覆會以文字形式保存在你的對話中；聲音從不保存在你的電腦上。
+Gemini 金鑰留在[機密](/zh-hant/secrets/)中，Infinitary 只把它傳送給 Google，用於列出其即時模型和開啟每次通話。
 
 ## 你公司的用量回報 {#your-companys-usage-reporting}
 

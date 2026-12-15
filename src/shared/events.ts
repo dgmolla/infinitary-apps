@@ -658,6 +658,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     text: z.string(),
     /** Sent from the captain's own command, `infinitary-axi`, not the window. */
     through: throughSchema.optional(),
+    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    spoken: z.literal(true).optional(),
     /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
     askId: z.string().optional(),
     /** When the core accepted the message, in ms since the epoch. Absent from an older core. */

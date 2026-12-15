@@ -7,6 +7,7 @@ import {
   type WindowCommandId,
 } from "@shared/keyboard";
 import { openStyleList } from "../ambient/styleList";
+import { toggleCall } from "../call/callController";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
 import {
@@ -588,6 +589,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.focusMainMessage();
     shell.beginDraft(FEEDBACK_DRAFT);
   },
+  "call.toggle": () => toggleCall(),
   "firstmate.reply": () => {
     const s = useShellStore.getState();
     if (s.view !== "home") s.setView("home");
@@ -771,6 +773,11 @@ export function openWebSearchServices(): void {
 /** Settings → Intelligence at the Decisions row's menu, where a decision model's key is replaced or removed. */
 export function openDecisionModels(): void {
   openSettingsAt("subscriptions", '[data-decision-row="answerer"] button');
+}
+
+/** Settings' Live voice group, its actions menu in focus (docs/live-voice.md). */
+export function openLiveVoiceModels(): void {
+  openSettingsAt("subscriptions", "[data-live-voice-row] button");
 }
 
 /** The tab's first control: a row's disclosure, or an add chip with nothing connected. */

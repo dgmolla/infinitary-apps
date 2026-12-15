@@ -252,6 +252,7 @@ describe("the command catalog", () => {
       "whats-new.show",
       "feedback.start",
       "firstmate.reply",
+      "call.toggle",
       "message.take-back", // INF-6763: the shell takes back the newest message.
       // INF-1988: the shell opens the approved Runbooks tab and folder.
       "settings.runbooks",

@@ -24,6 +24,8 @@ export const REVERSE_MIGRATION_102 =
   "DROP INDEX IF EXISTS captain_asks_typed; ALTER TABLE captain_asks DROP COLUMN typed_line; ALTER TABLE captain_asks DROP COLUMN typed_card_id; " +
   // INF-3898 piece 2's command mark is newer than every captain_asks shape these tests compare.
   "ALTER TABLE captain_asks DROP COLUMN through; " +
+  // A call's spoken mark (docs/live-voice.md) is newer than every captain_asks shape these tests compare.
+  "ALTER TABLE captain_asks DROP COLUMN spoken; " +
   // The approved correction source migration is newer than both historical schemas.
   // Undo its private ask column first, preserving the original full-shape assertions.
   "ALTER TABLE captain_asks DROP COLUMN captain_text; DROP INDEX IF EXISTS captain_asks_continues; DROP INDEX IF EXISTS captain_asks_unanswered; ALTER TABLE captain_asks DROP COLUMN followed; ALTER TABLE captain_asks DROP COLUMN continues; ALTER TABLE captain_asks DROP COLUMN answer_card_id; ALTER TABLE captain_asks DROP COLUMN accepted_at; ALTER TABLE captain_asks DROP COLUMN answered_at; ALTER TABLE captain_asks DROP COLUMN crewmate_asked_at;\n";

@@ -708,6 +708,23 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     const viewerOf = (client: Client): BrowserViewer => {
       client.viewer ??= {
         show: (frame) => showLive(client, frame),
+        // A call's state and speech, in order and never dropped: a missing
+        // piece of speech would be heard as a gap (docs/live-voice.md).
+        hear: (live) => {
+          if (client.closing || client.ws.readyState !== WebSocket.OPEN) return;
+          if (behind(client)) {
+            cut(client, CONNECTION_CLOSE.behind, "behind");
+            return;
+          }
+          client.out.live(
+            JSON.stringify({
+              t: "live",
+              channel: channelIn("inf:call:live", client.spelling),
+              payload: live,
+            }),
+            () => {},
+          );
+        },
         onGone: (listener) => client.gone.push(listener),
         get changes() {
           return client.changes;

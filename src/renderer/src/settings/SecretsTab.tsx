@@ -39,6 +39,7 @@ import {
 import {
   openDecisionModels,
   openIntegrations,
+  openLiveVoiceModels,
   openUsageConnection,
   openWebSearchServices,
 } from "../app/shellCommands";
@@ -933,6 +934,7 @@ const KEPT_FOR: Record<SecretConsumer, { note: () => string; open: () => void }>
   "usage-report": { note: m.settingsSecretsKeptUsageReport, open: openUsageConnection },
   "web-search": { note: m.settingsSecretsKeptWebSearch, open: openWebSearchServices },
   "decision-models": { note: m.settingsSecretsKeptDecisionModels, open: openDecisionModels },
+  "live-voice": { note: m.settingsSecretsKeptLiveVoice, open: openLiveVoiceModels },
 };
 
 /**

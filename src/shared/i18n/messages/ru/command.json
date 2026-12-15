@@ -19,6 +19,8 @@
   "commandBrowserControlWords": "передать, взять, вернуть, браузер",
   "commandBrowserPage": "Перейти к странице в браузере",
   "commandBrowserPageWords": "страница, браузер, назад, фокус",
+  "commandCallToggle": "Позвонить старпому или завершить звонок",
+  "commandCallToggleWords": "голос, говорить, телефон, разговор, положить трубку",
   "commandCancel": "Отменить",
   "commandCancelWords": "escape, esc, закрыть, назад",
   "commandCardsChoice1": "Нажать рекомендуемый вариант",

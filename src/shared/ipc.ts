@@ -3,6 +3,7 @@ import { cardDraftSchema } from "./cardDrafts";
 import { cardOverlaySchema } from "./cardOverlay";
 import { cardsSnapshotSchema, cardThreadSchema } from "./cards";
 import { activityChannels } from "./channels/activity";
+import { callChannels } from "./channels/call";
 import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
 import { deviceChannels } from "./channels/devices";
@@ -45,6 +46,7 @@ import {
 } from "./keyboard";
 import { keymapSnapshotSchema, nextKeysSchema } from "./keymap";
 import { keyRemindersSchema } from "./keyReminders";
+import { callLiveSchema } from "./liveVoice";
 import { managedPolicySchema } from "./managedPolicy";
 import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
@@ -178,6 +180,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof signInChannels &
   typeof modelChannels &
   typeof upkeepChannels &
+  typeof callChannels &
   typeof knowledgeChannels &
   typeof taskChannels &
   typeof settingsChannels &
@@ -196,6 +199,7 @@ export const invokeContract: InvokeContract = {
   ...signInChannels,
   ...modelChannels,
   ...upkeepChannels,
+  ...callChannels,
   ...knowledgeChannels,
   ...taskChannels,
   ...settingsChannels,
@@ -496,6 +500,10 @@ export const pushContract = {
   // window here, or a connection as a `live` frame, never numbered or kept
   // (docs/task-browser.md, "The view"; docs/connection.md, "Live pushes").
   "inf:browser:frame": { payload: taskBrowserFrameSchema, surface: "core" },
+  // A call's state, the voice's speech and its words, to the window or
+  // connection that started it alone, unnumbered and never kept
+  // (docs/live-voice.md, "Audio").
+  "inf:call:live": { payload: callLiveSchema, surface: "core" },
   // A page the first mate would open in a browser for a view's request,
   // such as a sign-in's, or any page when a command started it and nobody
   // sits at its computer: each computer that controls it opens the page

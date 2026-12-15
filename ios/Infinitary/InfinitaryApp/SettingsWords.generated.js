@@ -24333,6 +24333,8 @@ ${events}` : prompt;
     reply: lastTurnReplySchema.nullable(),
     /** The message came from the captain's own command, `infinitary-axi`, not the window. */
     through: throughSchema.optional(),
+    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    spoken: literal(true).optional(),
     /** The message's id, which a take back names; absent from an older core. */
     askId: string().optional(),
     /**
@@ -25156,6 +25158,8 @@ ${events}` : prompt;
       text: string(),
       /** Sent from the captain's own command, `infinitary-axi`, not the window. */
       through: throughSchema.optional(),
+      /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+      spoken: literal(true).optional(),
       /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
       askId: string().optional(),
       /** When the core accepted the message, in ms since the epoch. Absent from an older core. */

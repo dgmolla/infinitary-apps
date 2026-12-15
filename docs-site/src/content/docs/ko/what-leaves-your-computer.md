@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Google AI Studio 무료 등급 키라면 Google이 보낸 내용을 제품 개�
 결제되는 키에 대한 Google의 약관은 달라요.
 모델이 답하지 못하면 대신 직접 쓰는 모델이 답해요.
 끄거나 삭제하는 것도 같은 곳에서 해요.
+
+## 일등항해사와의 통화 {#a-call-with-your-first-mate}
+
+통화는 설정 → **지능** → **모델** → **실시간 음성**에서 고른 실시간 음성 모델로 가요. Grok Voice는 Grok 구독을 통해 xAI로, Gemini 실시간 모델은 Gemini 키와 함께 Google로 가요.
+통화를 시작하기 전에는 아무것도 가지 않아요. 예외는 모델을 고를 때 정해진 말로 하는 짧은 테스트 통화 한 번뿐이에요.
+통화 중에는 선장님의 목소리, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 그 모델로 가요.
+선장님의 말과 일등항해사의 답은 텍스트로 대화에 남고, 소리는 컴퓨터에 절대 남지 않아요.
+Gemini 키는 [비밀 정보](/ko/secrets/)에 남고, Infinitary는 이 키를 Google에만 보내요. 실시간 모델 목록을 받을 때와 통화를 열 때마다예요.
 
 ## 회사의 사용량 보고 {#your-companys-usage-reporting}
 

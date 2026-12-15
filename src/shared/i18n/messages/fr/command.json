@@ -19,6 +19,8 @@
   "commandBrowserControlWords": "rendre, prendre, contrôle, navigateur",
   "commandBrowserPage": "Aller à la page du navigateur",
   "commandBrowserPageWords": "page, navigateur, retour, focus",
+  "commandCallToggle": "Appeler votre second ou terminer l’appel",
+  "commandCallToggleWords": "voix, parler, téléphone, dire, raccrocher",
   "commandCancel": "Annuler",
   "commandCancelWords": "échap, fermer, retour",
   "commandCardsChoice1": "Appuyer sur le choix recommandé",

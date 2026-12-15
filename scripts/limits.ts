@@ -227,6 +227,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "an answer past 16 MB is read as a failed request, which the crewmate reads in fixed words and may ask again",
     },
   },
+  // A live voice model list or session token from Google is a few kilobytes; the bound keeps a broken answer out of memory.
+  "src/core/call/liveVoiceKeys.ts": {
+    MAX_REPLY_BYTES: physical(
+      "an answer past 2 MiB is read as a failed request, which Settings shows as Google not answering; the person checks again later",
+    ),
+  },
   // INF-11689's approved plan, part 1: a picture follows "up to 5 named reference pictures".
   "src/core/image/pictureFiles.ts": {
     MAX_REFERENCES: {

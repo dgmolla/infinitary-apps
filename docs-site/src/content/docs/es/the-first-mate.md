@@ -14,6 +14,8 @@ source:
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#talk-on-a-call":
+    "3d26d463e8199b30"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -92,6 +94,17 @@ En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.
 Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Infinitary sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
 Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuración → General](/es/settings/#general).
+
+### Hablar en una llamada {#talk-on-a-call}
+
+También puedes mantener una conversación hablada con tu primer oficial, como en una llamada telefónica.
+Primero elige la voz con la que habla, en **Voz en vivo** dentro de [Configuración → Inteligencia](/es/subscriptions-and-quota/#live-voice).
+Luego pulsa ⌥⌘C para llamar, y ⌥⌘C otra vez para colgar; **Llamar a tu primer oficial o colgar** en la búsqueda de comandos hace lo mismo.
+Tu primer oficial te oye, responde en voz alta y sabe qué tarjeta tienes delante.
+Cuando pides que se haga algo, lo hace como lo haría con un mensaje escrito, y te avisa cuando está hecho.
+Todo lo largo, y cualquier elección, lo pone en una tarjeta para que lo leas.
+Una acción que espera tu propio clic, como una fusión, la sigue esperando en su tarjeta.
+Tus palabras en una llamada entran en tu conversación como texto, marcadas como habladas. El sonido en sí nunca se guarda.
 
 ### Responder en una tarjeta {#answer-it-on-a-card}
 

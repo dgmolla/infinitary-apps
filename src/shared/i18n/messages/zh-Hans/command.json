@@ -19,6 +19,8 @@
   "commandBrowserControlWords": "交还, 接管, 归还, 浏览器",
   "commandBrowserPage": "前往浏览器页面",
   "commandBrowserPageWords": "页面, 浏览器, 返回, 焦点",
+  "commandCallToggle": "呼叫你的大副或结束通话",
+  "commandCallToggleWords": "语音, 说话, 电话, 讲话, 挂断",
   "commandCancel": "取消",
   "commandCancelWords": "退出, 关闭, 返回",
   "commandCardsChoice1": "点击推荐的选项",

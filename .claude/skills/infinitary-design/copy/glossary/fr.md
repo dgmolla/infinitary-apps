@@ -42,6 +42,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | builder (the crewmate whose change a review reads) | constructeur | The crewmate whose change a review reads; "le fournisseur du constructeur". |
 | built in place | construit sur place | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
+| call (a voice call with the first mate) | appel | Masculine; "raccrocher" to end it; the same word as an integration's call, told apart by context. |
 | call (one request an integration action sends) | appel | Masculine; "{place} a arrêté l’appel". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
@@ -120,6 +121,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Leave (a device) | Quitter | |
 | level (a model's slot) | niveau | "slot" is never said: "Niveaux des modèles", "en {level}". |
 | live validation | validation en direct | Trying the change for real; kept apart from the checks. |
+| live voice / live voice model | voix en direct / modèle de voix en direct | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | le journal | Distinct from the task's record, "la fiche". |
 | loopback (a computer's own network address) | boucle locale | The computer's own network address. |
 | machine (never said) | ordinateur | "Il fonctionne sur cet ordinateur" in the voice consent line. |

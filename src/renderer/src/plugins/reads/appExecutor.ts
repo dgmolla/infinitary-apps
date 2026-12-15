@@ -78,6 +78,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // (docs/task-browser.md, "The view"): no read names it; the browser view
   // subscribes directly.
   "inf:browser:frame": (_channel, listener) => window.infinitary.browser.onFrame(listener),
+  // A call's speech goes to the window that started it (docs/live-voice.md): no read names it.
+  "inf:call:live": (_channel, listener) => window.infinitary.voice.onCall(listener),
   // The app's own panels a phone draws (docs/view.md, "The app's own panels
   // on the phone"): a window draws them from its own build, so none hears it.
   "inf:plugins:app-panels": () => () => {},

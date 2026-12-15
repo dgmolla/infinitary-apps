@@ -48,6 +48,8 @@ source:
     "10c7499e6c2c21a0"
   "#image-generation":
     "c71828a1d99f3fb1"
+  "#live-voice":
+    "76501ba4043e9f77"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Assinaturas e franquia
@@ -430,6 +432,21 @@ Os planos Free do Codex não criam imagens, e quando a franquia de um plano acab
 Sua tripulação só cria imagens com o Grok enquanto o medidor do Grok mostra créditos compartilhados restantes.
 Desligue um botão e sua tripulação não cria imagens com ele.
 Tab chega a cada botão, e Espaço liga ou desliga.
+
+## Voz ao vivo {#live-voice}
+
+Em **Inteligência**, **Modelos** termina com **Voz ao vivo**: o modelo em que o seu imediato fala quando você [liga para ele](/pt-br/the-first-mate/#talk-on-a-call).
+Ela lista cada modelo de voz ao vivo que os seus logins alcançam:
+
+- **Grok Voice** aparece enquanto uma assinatura do Grok está conectada neste computador, e cada ligação conta na franquia dela.
+- Os modelos ao vivo do **Gemini** aparecem depois que você adiciona uma chave de API do Gemini com **Adicionar uma chave do Gemini** no menu da linha. O Infinitary guarda a chave em [Segredos](/pt-br/secrets/) e lista os modelos ao vivo que o Google oferece a essa chave. O Google cobra cada ligação na conta da chave.
+
+Escolha **Modelos de voz ao vivo** no menu da linha e selecione um.
+Na primeira vez que você escolhe um modelo do Grok ou do Google, uma tela de aprovação diz o que uma ligação envia e quanto custa, e **Ativar** a aceita.
+O Infinitary então faz uma ligação de teste curta com palavras fixas, e só fica com o modelo se ele tanto falou quanto pediu para fazer algo.
+Se a ligação de teste falhar, a linha diz por quê e mantém o modelo que você tinha.
+**Desativar as ligações** no mesmo menu esquece a escolha.
+Os minutos de ligação contam em **Uso** como o trabalho da sua tripulação.
 
 ## Conversas longas {#long-conversations}
 

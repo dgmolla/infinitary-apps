@@ -41812,6 +41812,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `page, browser, back, focus`;
   }
+  function commandCallToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال بنائب القبطان أو إنهاء المكالمة`;
+      case "de":
+        return `Deinen ersten Offizier anrufen oder den Anruf beenden`;
+      case "es":
+        return `Llamar a tu primer oficial o colgar`;
+      case "fr":
+        return `Appeler votre second ou terminer l’appel`;
+      case "ja":
+        return `一等航海士に電話をかける、または通話を終了`;
+      case "ko":
+        return `일등항해사에게 전화하거나 통화 끝내기`;
+      case "pt-BR":
+        return `Ligar para seu imediato ou encerrar a ligação`;
+      case "ru":
+        return `Позвонить старпому или завершить звонок`;
+      case "vi":
+        return `Gọi thuyền phó hoặc kết thúc cuộc gọi`;
+      case "zh-Hans":
+        return `呼叫你的大副或结束通话`;
+      case "zh-Hant":
+        return `呼叫你的大副或結束通話`;
+      case "en-XA":
+        return `[Çáļļ ýöûŕ ƒîŕšţ ɱáţé öŕ éñð ţĥé çáļļ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Call your first mate or end the call‬`;
+    }
+    return `Call your first mate or end the call`;
+  }
+  function commandCallToggleWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صوت, تحدث, هاتف, كلام, إنهاء المكالمة`;
+      case "de":
+        return `Stimme, sprechen, Telefon, reden, auflegen`;
+      case "es":
+        return `voz, hablar, teléfono, conversar, colgar`;
+      case "fr":
+        return `voix, parler, téléphone, dire, raccrocher`;
+      case "ja":
+        return `音声, 話す, 電話, しゃべる, 切る`;
+      case "ko":
+        return `음성, 대화, 전화, 말하기, 끊기`;
+      case "pt-BR":
+        return `voz, falar, telefone, conversar, desligar`;
+      case "ru":
+        return `голос, говорить, телефон, разговор, положить трубку`;
+      case "vi":
+        return `giọng nói, nói chuyện, điện thoại, nói, cúp máy`;
+      case "zh-Hans":
+        return `语音, 说话, 电话, 讲话, 挂断`;
+      case "zh-Hant":
+        return `語音, 說話, 電話, 講話, 掛斷`;
+      case "en-XA":
+        return `[ṽöîçé, ţáļķ, þĥöñé, šþéáķ, ĥáñĝ ûþ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮voice, talk, phone, speak, hang up‬`;
+    }
+    return `voice, talk, phone, speak, hang up`;
+  }
   function commandCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -105536,6 +105598,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting to be delivered: ${words2}`;
   }
+  function refuseACallIsOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هناك مكالمة جارية بالفعل في نافذة أخرى`;
+      case "de":
+        return `In einem anderen Fenster läuft schon ein Anruf`;
+      case "es":
+        return `Ya hay una llamada en curso en otra ventana`;
+      case "fr":
+        return `Un appel est déjà en cours dans une autre fenêtre`;
+      case "ja":
+        return `別のウインドウですでに通話中です`;
+      case "ko":
+        return `다른 창에서 이미 통화 중이에요`;
+      case "pt-BR":
+        return `Já há uma ligação em andamento em outra janela`;
+      case "ru":
+        return `Звонок уже идёт в другом окне`;
+      case "vi":
+        return `Đã có một cuộc gọi đang diễn ra ở cửa sổ khác`;
+      case "zh-Hans":
+        return `另一个窗口中已有通话在进行`;
+      case "zh-Hant":
+        return `另一個視窗中已有通話在進行`;
+      case "en-XA":
+        return `[Å çáļļ îš áļŕéáðý öñ îñ áñöţĥéŕ ŵîñðöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A call is already on in another window‬`;
+    }
+    return `A call is already on in another window`;
+  }
   function refuseACardCoversTheComputers() {
     switch (currentLanguage()) {
       case "ar":
@@ -105659,6 +105752,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The Browser tab shows a picture of a page, so its words cannot be found‬`;
     }
     return `The Browser tab shows a picture of a page, so its words cannot be found`;
+  }
+  function refuseCallFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر بدء المكالمة · حاول مرة أخرى`;
+      case "de":
+        return `Der Anruf konnte nicht starten · versuch es noch einmal`;
+      case "es":
+        return `La llamada no pudo empezar · vuelve a intentarlo`;
+      case "fr":
+        return `L’appel n’a pas pu démarrer · réessayez`;
+      case "ja":
+        return `通話を開始できませんでした · もう一度お試しください`;
+      case "ko":
+        return `통화를 시작할 수 없었어요 · 다시 시도하세요`;
+      case "pt-BR":
+        return `A ligação não pôde começar · tente de novo`;
+      case "ru":
+        return `Не удалось начать звонок · попробуйте снова`;
+      case "vi":
+        return `Không thể bắt đầu cuộc gọi · hãy thử lại`;
+      case "zh-Hans":
+        return `通话无法开始 · 请重试`;
+      case "zh-Hant":
+        return `通話無法開始 · 請再試一次`;
+      case "en-XA":
+        return `[Ţĥé çáļļ çöûļð ñöţ šţáŕţ · ţŕý áĝáîñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The call could not start · try again‬`;
+    }
+    return `The call could not start · try again`;
   }
   function refuseCardIsComingUp() {
     switch (currentLanguage()) {
@@ -105940,6 +106064,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not confirm how this copy was installed`;
   }
+  function refuseLiveVoiceUnavailable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد تسجيل دخول نموذج الصوت المباشر أو مفتاحه موجودًا`;
+      case "de":
+        return `Die Anmeldung oder der Schlüssel des Live-Sprachmodells ist weg`;
+      case "es":
+        return `El inicio de sesión o la clave del modelo de voz en vivo ya no está`;
+      case "fr":
+        return `La connexion ou la clé du modèle de voix en direct a disparu`;
+      case "ja":
+        return `ライブ音声モデルのサインインまたはキーがなくなりました`;
+      case "ko":
+        return `실시간 음성 모델의 로그인 또는 키가 없어졌어요`;
+      case "pt-BR":
+        return `O login ou a chave do modelo de voz ao vivo não existe mais`;
+      case "ru":
+        return `Вход или ключ модели живого голоса пропал`;
+      case "vi":
+        return `Đăng nhập hoặc khóa của mô hình giọng nói trực tiếp không còn nữa`;
+      case "zh-Hans":
+        return `实时语音模型的登录或密钥已不存在`;
+      case "zh-Hant":
+        return `即時語音模型的登入或金鑰已不存在`;
+      case "en-XA":
+        return `[Ţĥé ļîṽé ṽöîçé ɱöðéļ'š šîĝñ-îñ öŕ ķéý îš ĝöñé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The live voice model's sign-in or key is gone‬`;
+    }
+    return `The live voice model's sign-in or key is gone`;
+  }
   function refuseNoCardIsShown() {
     switch (currentLanguage()) {
       case "ar":
@@ -106063,6 +106218,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No cards are open‬`;
     }
     return `No cards are open`;
+  }
+  function refuseNoLiveVoiceModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر نموذج صوت مباشر في الإعدادات ← الذكاء أولًا`;
+      case "de":
+        return `Wähl zuerst ein Live-Sprachmodell unter Einstellungen → Intelligenz`;
+      case "es":
+        return `Primero elige un modelo de voz en vivo en Configuración → Inteligencia`;
+      case "fr":
+        return `Choisissez d’abord un modèle de voix en direct dans Réglages → Intelligence`;
+      case "ja":
+        return `先に 設定 → インテリジェンス でライブ音声モデルを選んでください`;
+      case "ko":
+        return `먼저 설정 → 지능에서 실시간 음성 모델을 고르세요`;
+      case "pt-BR":
+        return `Escolha primeiro um modelo de voz ao vivo em Ajustes → Inteligência`;
+      case "ru":
+        return `Сначала выберите модель живого голоса в разделе Настройки → Интеллект`;
+      case "vi":
+        return `Hãy chọn một mô hình giọng nói trực tiếp trong Cài đặt → Trí tuệ trước`;
+      case "zh-Hans":
+        return `请先在设置 → 智能中选择一个实时语音模型`;
+      case "zh-Hant":
+        return `請先在設定 → 智慧等級 中選擇一個即時語音模型`;
+      case "en-XA":
+        return `[Þîçķ á ļîṽé ṽöîçé ɱöðéļ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ƒîŕšţ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick a live voice model in Settings → Intelligence first‬`;
+    }
+    return `Pick a live voice model in Settings → Intelligence first`;
   }
   function refuseNoMessageToRevert() {
     switch (currentLanguage()) {
@@ -155107,6 +155293,1199 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not in use. It is never picked on its own.`;
   }
+  function settingsLiveVoiceActions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراءات الصوت المباشر`;
+      case "de":
+        return `Aktionen für die Live-Sprache`;
+      case "es":
+        return `Acciones de voz en vivo`;
+      case "fr":
+        return `Actions de la voix en direct`;
+      case "ja":
+        return `ライブ音声の操作`;
+      case "ko":
+        return `실시간 음성 동작`;
+      case "pt-BR":
+        return `Ações da voz ao vivo`;
+      case "ru":
+        return `Действия живого голоса`;
+      case "vi":
+        return `Thao tác với giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `实时语音操作`;
+      case "zh-Hant":
+        return `即時語音動作`;
+      case "en-XA":
+        return `[Ļîṽé ṽöîçé áçţîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Live voice actions‬`;
+    }
+    return `Live voice actions`;
+  }
+  function settingsLiveVoiceAddKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مفتاح Gemini`;
+      case "de":
+        return `Gemini-Schlüssel hinzufügen`;
+      case "es":
+        return `Agregar una clave de Gemini`;
+      case "fr":
+        return `Ajouter une clé Gemini`;
+      case "ja":
+        return `Gemini キーを追加`;
+      case "ko":
+        return `Gemini 키 추가`;
+      case "pt-BR":
+        return `Adicionar uma chave do Gemini`;
+      case "ru":
+        return `Добавить ключ Gemini`;
+      case "vi":
+        return `Thêm khóa Gemini`;
+      case "zh-Hans":
+        return `添加 Gemini 密钥`;
+      case "zh-Hant":
+        return `新增 Gemini 金鑰`;
+      case "en-XA":
+        return `[Åðð á Ĝéɱîñî ķéý ~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a Gemini key‬`;
+    }
+    return `Add a Gemini key`;
+  }
+  function settingsLiveVoiceCannotCall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع إجراء مكالمة`;
+      case "de":
+        return `kann keinen Anruf führen`;
+      case "es":
+        return `no puede mantener una llamada`;
+      case "fr":
+        return `ne peut pas tenir un appel`;
+      case "ja":
+        return `通話できません`;
+      case "ko":
+        return `통화할 수 없어요`;
+      case "pt-BR":
+        return `não consegue manter uma ligação`;
+      case "ru":
+        return `не может вести звонок`;
+      case "vi":
+        return `không thể giữ cuộc gọi`;
+      case "zh-Hans":
+        return `无法进行通话`;
+      case "zh-Hant":
+        return `無法進行通話`;
+      case "en-XA":
+        return `[çáññöţ ĥöļð á çáļļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮cannot hold a call‬`;
+    }
+    return `cannot hold a call`;
+  }
+  function settingsLiveVoiceCheckLimited(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} محدود الآن · لم يتغير شيء`;
+      case "de":
+        return `${model} ist gerade begrenzt · nichts geändert`;
+      case "es":
+        return `${model} está limitado ahora · no cambió nada`;
+      case "fr":
+        return `${model} est limité en ce moment · rien n’a changé`;
+      case "ja":
+        return `${model} は現在制限されています · 変更なし`;
+      case "ko":
+        return `${model}은(는) 지금 제한되어 있어요 · 바뀐 것 없음`;
+      case "pt-BR":
+        return `${model} está limitado agora · nada mudou`;
+      case "ru":
+        return `Модель ${model} сейчас ограничена · ничего не изменилось`;
+      case "vi":
+        return `${model} hiện đang bị giới hạn · không có gì thay đổi`;
+      case "zh-Hans":
+        return `${model} 目前受到限制 · 未做更改`;
+      case "zh-Hant":
+        return `${model} 目前受到限制 · 未做變更`;
+      case "en-XA":
+        return `[${model} îš ļîɱîţéð ŕîĝĥţ ñöŵ · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ is limited right now · nothing changed‬`;
+    }
+    return `${model} is limited right now · nothing changed`;
+  }
+  function settingsLiveVoiceCheckNetwork(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى ${model} · لم يتغير شيء`;
+      case "de":
+        return `${model} war nicht erreichbar · nichts geändert`;
+      case "es":
+        return `No se pudo contactar con ${model} · no cambió nada`;
+      case "fr":
+        return `${model} est injoignable · rien n’a changé`;
+      case "ja":
+        return `${model} に接続できませんでした · 変更なし`;
+      case "ko":
+        return `${model}에 연결할 수 없었어요 · 바뀐 것 없음`;
+      case "pt-BR":
+        return `Não foi possível acessar ${model} · nada mudou`;
+      case "ru":
+        return `Не удалось связаться с моделью ${model} · ничего не изменилось`;
+      case "vi":
+        return `Không thể liên lạc với ${model} · không có gì thay đổi`;
+      case "zh-Hans":
+        return `无法连接 ${model} · 未做更改`;
+      case "zh-Hant":
+        return `無法連線 ${model} · 未做變更`;
+      case "en-XA":
+        return `[${model} çöûļð ñöţ ƀé ŕéáçĥéð · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ could not be reached · nothing changed‬`;
+    }
+    return `${model} could not be reached · nothing changed`;
+  }
+  function settingsLiveVoiceCheckNoAccount(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد تسجيل دخول يصل إلى ${model} الآن · لم يتغير شيء`;
+      case "de":
+        return `Gerade erreicht keine Anmeldung ${model} · nichts geändert`;
+      case "es":
+        return `Ningún inicio de sesión llega a ${model} ahora · no cambió nada`;
+      case "fr":
+        return `Aucune connexion n’atteint ${model} pour l’instant · rien n’a changé`;
+      case "ja":
+        return `現在 ${model} に届くサインインがありません · 変更なし`;
+      case "ko":
+        return `지금 ${model}에 닿는 로그인이 없어요 · 바뀐 것 없음`;
+      case "pt-BR":
+        return `Nenhum login alcança ${model} agora · nada mudou`;
+      case "ru":
+        return `Сейчас ни один вход не даёт доступа к модели ${model} · ничего не изменилось`;
+      case "vi":
+        return `Hiện không có đăng nhập nào dùng được ${model} · không có gì thay đổi`;
+      case "zh-Hans":
+        return `目前没有可连接 ${model} 的登录 · 未做更改`;
+      case "zh-Hant":
+        return `目前沒有可連到 ${model} 的登入 · 未做變更`;
+      case "en-XA":
+        return `[Ñö šîĝñ-îñ ŕéáçĥéš ${model} ñöŵ · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No sign-in reaches ‬${model}‮ now · nothing changed‬`;
+    }
+    return `No sign-in reaches ${model} now · nothing changed`;
+  }
+  function settingsLiveVoiceCheckRefused(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ ${model} على المكالمة التجريبية دون أن يتكلم أو يتصرف · لا يستطيع إجراء مكالمة`;
+      case "de":
+        return `${model} hat auf den Testanruf geantwortet, ohne zu sprechen oder zu handeln · kann keinen Anruf führen`;
+      case "es":
+        return `${model} respondió la llamada de prueba sin hablar ni actuar · no puede mantener una llamada`;
+      case "fr":
+        return `${model} a répondu à l’appel de test sans parler ni agir · il ne peut pas tenir un appel`;
+      case "ja":
+        return `${model} はテスト通話に応答しましたが、話すことも操作することもありませんでした · 通話できません`;
+      case "ko":
+        return `${model}이(가) 테스트 통화에 응답했지만 말하거나 동작하지 않았어요 · 통화할 수 없어요`;
+      case "pt-BR":
+        return `${model} atendeu a ligação de teste sem falar nem agir · não consegue manter uma ligação`;
+      case "ru":
+        return `Модель ${model} ответила на тестовый звонок, но не заговорила и ничего не сделала · она не может вести звонок`;
+      case "vi":
+        return `${model} đã nhận cuộc gọi thử nhưng không nói hay làm gì · không thể giữ cuộc gọi`;
+      case "zh-Hans":
+        return `${model} 应答了测试通话，但没有说话或执行操作 · 无法进行通话`;
+      case "zh-Hant":
+        return `${model} 接聽了測試通話，但沒有說話或執行動作 · 無法進行通話`;
+      case "en-XA":
+        return `[${model} áñšŵéŕéð ţĥé ţéšţ çáļļ ŵîţĥöûţ šþéáķîñĝ öŕ áçţîñĝ · îţ çáññöţ ĥöļð á çáļļ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ answered the test call without speaking or acting · it cannot hold a call‬`;
+    }
+    return `${model} answered the test call without speaking or acting · it cannot hold a call`;
+  }
+  function settingsLiveVoiceCheckSignIn(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض ${model} تسجيل الدخول · لم يتغير شيء`;
+      case "de":
+        return `${model} hat die Anmeldung abgelehnt · nichts geändert`;
+      case "es":
+        return `${model} rechazó el inicio de sesión · no cambió nada`;
+      case "fr":
+        return `${model} a refusé la connexion · rien n’a changé`;
+      case "ja":
+        return `${model} がサインインを拒否しました · 変更なし`;
+      case "ko":
+        return `${model}이(가) 로그인을 거부했어요 · 바뀐 것 없음`;
+      case "pt-BR":
+        return `${model} recusou o login · nada mudou`;
+      case "ru":
+        return `Модель ${model} отклонила вход · ничего не изменилось`;
+      case "vi":
+        return `${model} đã từ chối đăng nhập · không có gì thay đổi`;
+      case "zh-Hans":
+        return `${model} 拒绝了登录 · 未做更改`;
+      case "zh-Hant":
+        return `${model} 拒絕了登入 · 未做變更`;
+      case "en-XA":
+        return `[${model} ŕéƒûšéð ţĥé šîĝñ-îñ · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ refused the sign-in · nothing changed‬`;
+    }
+    return `${model} refused the sign-in · nothing changed`;
+  }
+  function settingsLiveVoiceCheckTimeout(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يردّ ${model} على المكالمة التجريبية في الوقت المحدد · لم يتغير شيء`;
+      case "de":
+        return `${model} hat nicht rechtzeitig auf den Testanruf geantwortet · nichts geändert`;
+      case "es":
+        return `${model} no respondió a tiempo la llamada de prueba · no cambió nada`;
+      case "fr":
+        return `${model} n’a pas répondu à temps à l’appel de test · rien n’a changé`;
+      case "ja":
+        return `${model} がテスト通話に時間内に応答しませんでした · 変更なし`;
+      case "ko":
+        return `${model}이(가) 테스트 통화에 제시간에 응답하지 않았어요 · 바뀐 것 없음`;
+      case "pt-BR":
+        return `${model} não atendeu a ligação de teste a tempo · nada mudou`;
+      case "ru":
+        return `Модель ${model} не ответила на тестовый звонок вовремя · ничего не изменилось`;
+      case "vi":
+        return `${model} không trả lời cuộc gọi thử kịp thời gian · không có gì thay đổi`;
+      case "zh-Hans":
+        return `${model} 未及时应答测试通话 · 未做更改`;
+      case "zh-Hant":
+        return `${model} 未及時接聽測試通話 · 未做變更`;
+      case "en-XA":
+        return `[${model} ðîð ñöţ áñšŵéŕ ţĥé ţéšţ çáļļ îñ ţîɱé · ñöţĥîñĝ çĥáñĝéð ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ did not answer the test call in time · nothing changed‬`;
+    }
+    return `${model} did not answer the test call in time · nothing changed`;
+  }
+  function settingsLiveVoiceChecking(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُجرى مكالمة تجريبية قصيرة مع ${model}`;
+      case "de":
+        return `Kurzer Testanruf mit ${model} läuft`;
+      case "es":
+        return `Haciendo una breve llamada de prueba con ${model}`;
+      case "fr":
+        return `Court appel de test avec ${model}`;
+      case "ja":
+        return `${model} と短いテスト通話中`;
+      case "ko":
+        return `${model}에 짧은 테스트 통화를 거는 중`;
+      case "pt-BR":
+        return `Fazendo uma breve ligação de teste com ${model}`;
+      case "ru":
+        return `Идёт короткий тестовый звонок с моделью ${model}`;
+      case "vi":
+        return `Đang gọi thử ngắn với ${model}`;
+      case "zh-Hans":
+        return `正在与 ${model} 进行简短的测试通话`;
+      case "zh-Hant":
+        return `正在與 ${model} 進行簡短的測試通話`;
+      case "en-XA":
+        return `[Ĥöļðîñĝ á šĥöŕţ ţéšţ çáļļ ŵîţĥ ${model} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Holding a short test call with ‬${model}`;
+    }
+    return `Holding a short test call with ${model}`;
+  }
+  function settingsLiveVoiceChoice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر نموذجًا آخر أو أوقف المكالمات في أي وقت. لا يُرسل شيء حتى تبدأ مكالمة، باستثناء مكالمة تجريبية قصيرة واحدة الآن.`;
+      case "de":
+        return `Du kannst jederzeit ein anderes Modell wählen oder Anrufe ausschalten. Bis du einen Anruf startest, wird nichts gesendet – abgesehen von einem kurzen Testanruf jetzt.`;
+      case "es":
+        return `Elige otro modelo o desactiva las llamadas cuando quieras. No se envía nada hasta que inicies una llamada, salvo una breve llamada de prueba ahora.`;
+      case "fr":
+        return `Choisissez un autre modèle ou désactivez les appels à tout moment. Rien n’est envoyé avant que vous lanciez un appel, hormis un court appel de test maintenant.`;
+      case "ja":
+        return `いつでも別のモデルを選ぶか、通話をオフにできます。今の短いテスト通話1回を除き、通話を始めるまで何も送信されません。`;
+      case "ko":
+        return `언제든지 다른 모델을 고르거나 통화를 끌 수 있어요. 지금 하는 짧은 테스트 통화 한 번 외에는 통화를 시작할 때까지 아무것도 보내지 않아요.`;
+      case "pt-BR":
+        return `Escolha outro modelo ou desative as ligações quando quiser. Nada é enviado até você iniciar uma ligação, além de uma breve ligação de teste agora.`;
+      case "ru":
+        return `Выберите другую модель или выключите звонки в любой момент. До начала звонка ничего не отправляется, кроме одного короткого тестового звонка сейчас.`;
+      case "vi":
+        return `Bạn có thể chọn mô hình khác hoặc tắt cuộc gọi bất cứ lúc nào. Không có gì được gửi cho đến khi bạn bắt đầu cuộc gọi, ngoài một cuộc gọi thử ngắn ngay bây giờ.`;
+      case "zh-Hans":
+        return `你可以随时选择其他模型或关闭通话。除了现在一次简短的测试通话，在你开始通话之前不会发送任何内容。`;
+      case "zh-Hant":
+        return `你可以隨時選擇其他模型或關閉通話。除了現在一次簡短的測試通話，在你開始通話之前不會傳送任何內容。`;
+      case "en-XA":
+        return `[Þîçķ áñöţĥéŕ ɱöðéļ öŕ ţûŕñ çáļļš öƒƒ áţ áñý ţîɱé. Ñöţĥîñĝ îš šéñţ ûñţîļ ýöû šţáŕţ á çáļļ, áþáŕţ ƒŕöɱ öñé šĥöŕţ ţéšţ çáļļ ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick another model or turn calls off at any time. Nothing is sent until you start a call, apart from one short test call now.‬`;
+    }
+    return `Pick another model or turn calls off at any time. Nothing is sent until you start a call, apart from one short test call now.`;
+  }
+  function settingsLiveVoiceCostGemini() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحاسب Google حساب مفتاح Gemini على كل مكالمة طوال مدة استمرارها.`;
+      case "de":
+        return `Google berechnet jeden Anruf dem Konto deines Gemini-Schlüssels, solange er läuft.`;
+      case "es":
+        return `Google cobra cada llamada a la cuenta de tu clave de Gemini mientras dure.`;
+      case "fr":
+        return `Google facture chaque appel au compte de votre clé Gemini tant qu’il dure.`;
+      case "ja":
+        return `通話中はずっと、Google が Gemini キーのアカウントに各通話の料金を請求します。`;
+      case "ko":
+        return `통화가 이어지는 동안 Google이 각 통화 요금을 Gemini 키의 계정에 청구해요.`;
+      case "pt-BR":
+        return `O Google cobra cada ligação na conta da sua chave do Gemini enquanto ela durar.`;
+      case "ru":
+        return `Google выставляет счёт за каждый звонок аккаунту вашего ключа Gemini, пока звонок идёт.`;
+      case "vi":
+        return `Google tính phí từng cuộc gọi vào tài khoản của khóa Gemini của bạn trong suốt thời gian gọi.`;
+      case "zh-Hans":
+        return `通话期间，Google 会将每次通话的费用计入你的 Gemini 密钥所属的账户。`;
+      case "zh-Hant":
+        return `通話期間，Google 會將每次通話的費用計入你的 Gemini 金鑰所屬帳號。`;
+      case "en-XA":
+        return `[Ĝööĝļé ƀîļļš éáçĥ çáļļ ţö ýöûŕ Ĝéɱîñî ķéý'š áççöûñţ ƒöŕ áš ļöñĝ áš îţ îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google bills each call to your Gemini key's account for as long as it is on.‬`;
+    }
+    return `Google bills each call to your Gemini key's account for as long as it is on.`;
+  }
+  function settingsLiveVoiceCostGrok() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستهلك كل مكالمة رصيد اشتراكك في Grok طوال مدة استمرارها.`;
+      case "de":
+        return `Jeder Anruf verbraucht das Kontingent deines Grok-Abos, solange er läuft.`;
+      case "es":
+        return `Cada llamada usa la asignación de tu suscripción de Grok mientras dure.`;
+      case "fr":
+        return `Chaque appel est décompté de l’allocation de votre abonnement Grok tant qu’il dure.`;
+      case "ja":
+        return `通話中はずっと、各通話が Grok サブスクリプションの利用枠を使います。`;
+      case "ko":
+        return `통화가 이어지는 동안 각 통화가 Grok 구독의 사용 한도를 써요.`;
+      case "pt-BR":
+        return `Cada ligação usa a franquia da sua assinatura do Grok enquanto durar.`;
+      case "ru":
+        return `Каждый звонок расходует лимит вашей подписки Grok, пока он идёт.`;
+      case "vi":
+        return `Mỗi cuộc gọi dùng hạn mức của gói đăng ký Grok của bạn trong suốt thời gian gọi.`;
+      case "zh-Hans":
+        return `通话期间，每次通话都会使用你的 Grok 订阅额度。`;
+      case "zh-Hant":
+        return `通話期間，每次通話都會使用你的 Grok 訂閱方案額度。`;
+      case "en-XA":
+        return `[Éáçĥ çáļļ ûšéš ýöûŕ Ĝŕöķ šûƀšçŕîþţîöñ'š áļļöŵáñçé ƒöŕ áš ļöñĝ áš îţ îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each call uses your Grok subscription's allowance for as long as it is on.‬`;
+    }
+    return `Each call uses your Grok subscription's allowance for as long as it is on.`;
+  }
+  function settingsLiveVoiceHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت المباشر`;
+      case "de":
+        return `Live-Sprache`;
+      case "es":
+        return `Voz en vivo`;
+      case "fr":
+        return `Voix en direct`;
+      case "ja":
+        return `ライブ音声`;
+      case "ko":
+        return `실시간 음성`;
+      case "pt-BR":
+        return `Voz ao vivo`;
+      case "ru":
+        return `Живой голос`;
+      case "vi":
+        return `Giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `实时语音`;
+      case "zh-Hant":
+        return `即時語音`;
+      case "en-XA":
+        return `[Ļîṽé ṽöîçé ~~~~]`;
+      case "ar-XB":
+        return `‮Live voice‬`;
+    }
+    return `Live voice`;
+  }
+  function settingsLiveVoiceKeyLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح Gemini للصوت المباشر`;
+      case "de":
+        return `Gemini-Schlüssel für Live-Sprache`;
+      case "es":
+        return `Clave de Gemini para voz en vivo`;
+      case "fr":
+        return `Clé Gemini pour la voix en direct`;
+      case "ja":
+        return `ライブ音声用の Gemini キー`;
+      case "ko":
+        return `실시간 음성용 Gemini 키`;
+      case "pt-BR":
+        return `Chave do Gemini para voz ao vivo`;
+      case "ru":
+        return `Ключ Gemini для живого голоса`;
+      case "vi":
+        return `Khóa Gemini cho giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `用于实时语音的 Gemini 密钥`;
+      case "zh-Hant":
+        return `用於即時語音的 Gemini 金鑰`;
+      case "en-XA":
+        return `[Ĝéɱîñî ķéý ƒöŕ ļîṽé ṽöîçé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Gemini key for live voice‬`;
+    }
+    return `Gemini key for live voice`;
+  }
+  function settingsLiveVoiceKeyNotKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.`;
+      case "de":
+        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Schlüssel dann erneut hinzu.`;
+      case "es":
+        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Secretos y vuelve a agregar la clave.`;
+      case "fr":
+        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Secrets, puis ajoutez de nouveau la clé.`;
+      case "ja":
+        return `シークレットが今キーを保管できませんでした。設定 → シークレットを開いてから、もう一度キーを追加してください。`;
+      case "ko":
+        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 비밀 정보를 연 다음 키를 다시 추가하세요.`;
+      case "pt-BR":
+        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Segredos e adicione a chave de novo.`;
+      case "ru":
+        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.`;
+      case "vi":
+        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại khóa.`;
+      case "zh-Hans":
+        return `机密暂时无法保存密钥。请打开设置 → 机密，然后重新添加密钥。`;
+      case "zh-Hant":
+        return `機密暫時無法保存金鑰。請開啟設定 → 機密，然後重新新增金鑰。`;
+      case "en-XA":
+        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Šéçŕéţš, ţĥéñ áðð ţĥé ķéý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.‬`;
+    }
+    return `Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.`;
+  }
+  function settingsLiveVoiceKeyNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ Infinitary بالمفتاح في الأسرار ولا يرسله إلا إلى Google، لعرض نماذجها المباشرة وفتح كل مكالمة.`;
+      case "de":
+        return `Infinitary bewahrt den Schlüssel unter Geheimnisse auf und sendet ihn nur an Google, um dessen Live-Modelle aufzulisten und jeden Anruf zu öffnen.`;
+      case "es":
+        return `Infinitary guarda la clave en Secretos y solo la envía a Google, para listar sus modelos en vivo y abrir cada llamada.`;
+      case "fr":
+        return `Infinitary garde la clé dans Secrets et ne l’envoie qu’à Google, pour lister ses modèles en direct et ouvrir chaque appel.`;
+      case "ja":
+        return `Infinitary はキーをシークレットに保管し、Google にだけ送信します。ライブモデルの一覧を取得し、各通話を開くためです。`;
+      case "ko":
+        return `Infinitary는 키를 비밀 정보에 보관하고 Google에만 보내요. 실시간 모델 목록을 가져오고 각 통화를 열 때만요.`;
+      case "pt-BR":
+        return `O Infinitary guarda a chave em Segredos e só a envia ao Google, para listar os modelos ao vivo dele e abrir cada ligação.`;
+      case "ru":
+        return `Infinitary хранит ключ в Секретах и отправляет его только в Google — чтобы получить список живых моделей и открыть каждый звонок.`;
+      case "vi":
+        return `Infinitary giữ khóa trong Bí mật và chỉ gửi nó đến Google, để liệt kê các mô hình trực tiếp của Google và mở từng cuộc gọi.`;
+      case "zh-Hans":
+        return `Infinitary 将密钥保存在机密中，只发送给 Google，用于列出其实时模型和开启每次通话。`;
+      case "zh-Hant":
+        return `Infinitary 將金鑰保存在機密中，只傳送給 Google，用來列出其即時模型和開啟每次通話。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ķééþš ţĥé ķéý îñ Šéçŕéţš áñð šéñðš îţ öñļý ţö Ĝööĝļé, ţö ļîšţ îţš ļîṽé ɱöðéļš áñð ţö öþéñ éáçĥ çáļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary keeps the key in Secrets and sends it only to Google, to list its live models and to open each call.‬`;
+    }
+    return `Infinitary keeps the key in Secrets and sends it only to Google, to list its live models and to open each call.`;
+  }
+  function settingsLiveVoiceKeyPlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح Gemini API الخاص بك`;
+      case "de":
+        return `Dein Gemini-API-Schlüssel`;
+      case "es":
+        return `Tu clave de API de Gemini`;
+      case "fr":
+        return `Votre clé d’API Gemini`;
+      case "ja":
+        return `Gemini API キー`;
+      case "ko":
+        return `Gemini API 키`;
+      case "pt-BR":
+        return `Sua chave de API do Gemini`;
+      case "ru":
+        return `Ваш ключ API Gemini`;
+      case "vi":
+        return `Khóa API Gemini của bạn`;
+      case "zh-Hans":
+        return `你的 Gemini API 密钥`;
+      case "zh-Hant":
+        return `你的 Gemini API 金鑰`;
+      case "en-XA":
+        return `[Ýöûŕ Ĝéɱîñî ÅÞÎ ķéý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Gemini API key‬`;
+    }
+    return `Your Gemini API key`;
+  }
+  function settingsLiveVoiceKeyRejected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفضت Google مفتاح Gemini · استبدله لعرض نماذج Gemini`;
+      case "de":
+        return `Google hat den Gemini-Schlüssel abgelehnt · ersetze ihn, um Gemini-Modelle aufzulisten`;
+      case "es":
+        return `Google rechazó la clave de Gemini · reemplázala para listar los modelos de Gemini`;
+      case "fr":
+        return `Google a refusé la clé Gemini · remplacez-la pour lister les modèles Gemini`;
+      case "ja":
+        return `Google が Gemini キーを拒否しました · Gemini モデルを一覧するにはキーを置き換えてください`;
+      case "ko":
+        return `Google이 Gemini 키를 거부했어요 · Gemini 모델 목록을 보려면 키를 바꾸세요`;
+      case "pt-BR":
+        return `O Google recusou a chave do Gemini · substitua-a para listar os modelos do Gemini`;
+      case "ru":
+        return `Google отклонил ключ Gemini · замените его, чтобы получить список моделей Gemini`;
+      case "vi":
+        return `Google đã từ chối khóa Gemini · thay khóa để liệt kê các mô hình Gemini`;
+      case "zh-Hans":
+        return `Google 拒绝了 Gemini 密钥 · 替换密钥以列出 Gemini 模型`;
+      case "zh-Hant":
+        return `Google 拒絕了 Gemini 金鑰 · 更換金鑰以列出 Gemini 模型`;
+      case "en-XA":
+        return `[Ĝööĝļé ŕéƒûšéð ţĥé Ĝéɱîñî ķéý · ŕéþļáçé îţ ţö ļîšţ Ĝéɱîñî ɱöðéļš ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google refused the Gemini key · replace it to list Gemini models‬`;
+    }
+    return `Google refused the Gemini key · replace it to list Gemini models`;
+  }
+  function settingsLiveVoiceKeySave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ المفتاح`;
+      case "de":
+        return `Schlüssel aufbewahren`;
+      case "es":
+        return `Guardar clave`;
+      case "fr":
+        return `Garder la clé`;
+      case "ja":
+        return `キーを保管`;
+      case "ko":
+        return `키 보관`;
+      case "pt-BR":
+        return `Guardar chave`;
+      case "ru":
+        return `Сохранить ключ`;
+      case "vi":
+        return `Giữ khóa`;
+      case "zh-Hans":
+        return `保存密钥`;
+      case "zh-Hant":
+        return `保存金鑰`;
+      case "en-XA":
+        return `[Ķééþ ķéý ~~~]`;
+      case "ar-XB":
+        return `‮Keep key‬`;
+    }
+    return `Keep key`;
+  }
+  function settingsLiveVoiceKeyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة مفتاح Gemini للصوت المباشر`;
+      case "de":
+        return `Gemini-Schlüssel für Live-Sprache hinzufügen`;
+      case "es":
+        return `Agregar una clave de Gemini para voz en vivo`;
+      case "fr":
+        return `Ajouter une clé Gemini pour la voix en direct`;
+      case "ja":
+        return `ライブ音声用の Gemini キーを追加`;
+      case "ko":
+        return `실시간 음성용 Gemini 키 추가`;
+      case "pt-BR":
+        return `Adicionar uma chave do Gemini para voz ao vivo`;
+      case "ru":
+        return `Добавить ключ Gemini для живого голоса`;
+      case "vi":
+        return `Thêm khóa Gemini cho giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `添加用于实时语音的 Gemini 密钥`;
+      case "zh-Hant":
+        return `新增用於即時語音的 Gemini 金鑰`;
+      case "en-XA":
+        return `[Åðð á Ĝéɱîñî ķéý ƒöŕ ļîṽé ṽöîçé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a Gemini key for live voice‬`;
+    }
+    return `Add a Gemini key for live voice`;
+  }
+  function settingsLiveVoiceKeysFrom(input2) {
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأتي المفاتيح من ${url}`;
+      case "de":
+        return `Schlüssel bekommst du unter ${url}`;
+      case "es":
+        return `Las claves se obtienen en ${url}`;
+      case "fr":
+        return `Les clés s’obtiennent sur ${url}`;
+      case "ja":
+        return `キーは ${url} で取得できます`;
+      case "ko":
+        return `키는 ${url}에서 받아요`;
+      case "pt-BR":
+        return `As chaves vêm de ${url}`;
+      case "ru":
+        return `Ключи можно получить на ${url}`;
+      case "vi":
+        return `Lấy khóa tại ${url}`;
+      case "zh-Hans":
+        return `密钥可在 ${url} 获取`;
+      case "zh-Hant":
+        return `金鑰可在 ${url} 取得`;
+      case "en-XA":
+        return `[Ķéýš çöɱé ƒŕöɱ ${url} ~~~~~]`;
+      case "ar-XB":
+        return `‮Keys come from ‬${url}`;
+    }
+    return `Keys come from ${url}`;
+  }
+  function settingsLiveVoiceLine(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} · ${provider}`;
+      case "de":
+        return `${model} · ${provider}`;
+      case "es":
+        return `${model} · ${provider}`;
+      case "fr":
+        return `${model} · ${provider}`;
+      case "ja":
+        return `${model} · ${provider}`;
+      case "ko":
+        return `${model} · ${provider}`;
+      case "pt-BR":
+        return `${model} · ${provider}`;
+      case "ru":
+        return `${model} · ${provider}`;
+      case "vi":
+        return `${model} · ${provider}`;
+      case "zh-Hans":
+        return `${model} · ${provider}`;
+      case "zh-Hant":
+        return `${model} · ${provider}`;
+      case "en-XA":
+        return `[${model} · ${provider} ~]`;
+      case "ar-XB":
+        return `${model}‮ · ‬${provider}`;
+    }
+    return `${model} · ${provider}`;
+  }
+  function settingsLiveVoiceModels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نماذج الصوت المباشر`;
+      case "de":
+        return `Live-Sprachmodelle`;
+      case "es":
+        return `Modelos de voz en vivo`;
+      case "fr":
+        return `Modèles de voix en direct`;
+      case "ja":
+        return `ライブ音声モデル`;
+      case "ko":
+        return `실시간 음성 모델`;
+      case "pt-BR":
+        return `Modelos de voz ao vivo`;
+      case "ru":
+        return `Модели живого голоса`;
+      case "vi":
+        return `Mô hình giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `实时语音模型`;
+      case "zh-Hant":
+        return `即時語音模型`;
+      case "en-XA":
+        return `[Ļîṽé ṽöîçé ɱöðéļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Live voice models‬`;
+    }
+    return `Live voice models`;
+  }
+  function settingsLiveVoiceNoModels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini`;
+      case "de":
+        return `Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an oder füge einen Gemini-Schlüssel hinzu`;
+      case "es":
+        return `Aún no hay modelo de voz en vivo · inicia sesión en una suscripción de Grok o agrega una clave de Gemini`;
+      case "fr":
+        return `Aucun modèle de voix en direct pour l’instant · connectez un abonnement Grok ou ajoutez une clé Gemini`;
+      case "ja":
+        return `ライブ音声モデルはまだありません · Grok サブスクリプションにサインインするか、Gemini キーを追加してください`;
+      case "ko":
+        return `아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나 Gemini 키를 추가하세요`;
+      case "pt-BR":
+        return `Nenhum modelo de voz ao vivo ainda · faça login em uma assinatura do Grok ou adicione uma chave do Gemini`;
+      case "ru":
+        return `Модели живого голоса пока нет · войдите в подписку Grok или добавьте ключ Gemini`;
+      case "vi":
+        return `Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok hoặc thêm khóa Gemini`;
+      case "zh-Hans":
+        return `还没有实时语音模型 · 登录 Grok 订阅或添加 Gemini 密钥`;
+      case "zh-Hant":
+        return `還沒有即時語音模型 · 登入 Grok 訂閱方案或新增 Gemini 金鑰`;
+      case "en-XA":
+        return `[Ñö ļîṽé ṽöîçé ɱöðéļ ýéţ · šîĝñ îñ ţö á Ĝŕöķ šûƀšçŕîþţîöñ öŕ áðð á Ĝéɱîñî ķéý ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No live voice model yet · sign in to a Grok subscription or add a Gemini key‬`;
+    }
+    return `No live voice model yet · sign in to a Grok subscription or add a Gemini key`;
+  }
+  function settingsLiveVoiceOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المكالمات متوقفة · اختر نموذج صوت مباشر`;
+      case "de":
+        return `Anrufe aus · wähl ein Live-Sprachmodell`;
+      case "es":
+        return `Llamadas desactivadas · elige un modelo de voz en vivo`;
+      case "fr":
+        return `Appels désactivés · choisissez un modèle de voix en direct`;
+      case "ja":
+        return `通話オフ · ライブ音声モデルを選んでください`;
+      case "ko":
+        return `통화 꺼짐 · 실시간 음성 모델을 고르세요`;
+      case "pt-BR":
+        return `Ligações desativadas · escolha um modelo de voz ao vivo`;
+      case "ru":
+        return `Звонки выключены · выберите модель живого голоса`;
+      case "vi":
+        return `Đã tắt cuộc gọi · chọn một mô hình giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `通话已关闭 · 选择一个实时语音模型`;
+      case "zh-Hant":
+        return `通話已關閉 · 選擇一個即時語音模型`;
+      case "en-XA":
+        return `[Çáļļš öƒƒ · þîçķ á ļîṽé ṽöîçé ɱöðéļ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Calls off · pick a live voice model‬`;
+    }
+    return `Calls off · pick a live voice model`;
+  }
+  function settingsLiveVoiceRemoveKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة مفتاح Gemini`;
+      case "de":
+        return `Gemini-Schlüssel entfernen`;
+      case "es":
+        return `Quitar la clave de Gemini`;
+      case "fr":
+        return `Retirer la clé Gemini`;
+      case "ja":
+        return `Gemini キーを削除`;
+      case "ko":
+        return `Gemini 키 제거`;
+      case "pt-BR":
+        return `Remover a chave do Gemini`;
+      case "ru":
+        return `Удалить ключ Gemini`;
+      case "vi":
+        return `Gỡ bỏ khóa Gemini`;
+      case "zh-Hans":
+        return `移除 Gemini 密钥`;
+      case "zh-Hant":
+        return `移除 Gemini 金鑰`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥé Ĝéɱîñî ķéý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove the Gemini key‬`;
+    }
+    return `Remove the Gemini key`;
+  }
+  function settingsLiveVoiceReplaceKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استبدال مفتاح Gemini`;
+      case "de":
+        return `Gemini-Schlüssel ersetzen`;
+      case "es":
+        return `Reemplazar la clave de Gemini`;
+      case "fr":
+        return `Remplacer la clé Gemini`;
+      case "ja":
+        return `Gemini キーを置き換える`;
+      case "ko":
+        return `Gemini 키 바꾸기`;
+      case "pt-BR":
+        return `Substituir a chave do Gemini`;
+      case "ru":
+        return `Заменить ключ Gemini`;
+      case "vi":
+        return `Thay khóa Gemini`;
+      case "zh-Hans":
+        return `替换 Gemini 密钥`;
+      case "zh-Hant":
+        return `更換 Gemini 金鑰`;
+      case "en-XA":
+        return `[Ŕéþļáçé ţĥé Ĝéɱîñî ķéý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Replace the Gemini key‬`;
+    }
+    return `Replace the Gemini key`;
+  }
+  function settingsLiveVoiceShared(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى ${model} من ${provider}. لا يُحفظ الصوت أبدًا على هذا الحاسوب.`;
+      case "de":
+        return `Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an ${model} von ${provider}. Audio wird nie auf diesem Computer aufbewahrt.`;
+      case "es":
+        return `Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a ${model} de ${provider}. El audio nunca se guarda en esta computadora.`;
+      case "fr":
+        return `Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à ${model} de ${provider}. L’audio n’est jamais gardé sur cet ordinateur.`;
+      case "ja":
+        return `通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が ${provider} の ${model} に送られます。音声がこのコンピューターに保存されることはありません。`;
+      case "ko":
+        return `통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 ${provider}의 ${model}에 전달돼요. 음성은 이 컴퓨터에 절대 보관하지 않아요.`;
+      case "pt-BR":
+        return `Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o ${model} do ${provider}. O áudio nunca fica guardado neste computador.`;
+      case "ru":
+        return `Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в модель ${model} провайдера ${provider}. Звук никогда не хранится на этом компьютере.`;
+      case "vi":
+        return `Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến ${model} của ${provider}. Âm thanh không bao giờ được giữ trên máy tính này.`;
+      case "zh-Hans":
+        return `通话期间，你说的话、你面前卡片的标题、文字和选项，以及你的大副的语音回复，都会发送给 ${provider} 的 ${model}。音频绝不会保存在这台电脑上。`;
+      case "zh-Hant":
+        return `通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 ${provider} 的 ${model}。音訊絕不會保存在這台電腦上。`;
+      case "en-XA":
+        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƒîŕšţ ɱáţé'š šþöķéñ ŕéþļîéš ĝö ţö ${provider}'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ‬${provider}‮'s ‬${model}‮. Audio is never kept on this computer.‬`;
+    }
+    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ${provider}'s ${model}. Audio is never kept on this computer.`;
+  }
+  function settingsLiveVoiceSubtitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت الذي يتحدث به نائب القبطان في المكالمة`;
+      case "de":
+        return `Die Stimme, mit der dein erster Offizier bei einem Anruf spricht`;
+      case "es":
+        return `La voz con la que habla tu primer oficial en una llamada`;
+      case "fr":
+        return `La voix de votre second pendant un appel`;
+      case "ja":
+        return `通話で一等航海士が話す声`;
+      case "ko":
+        return `통화에서 일등항해사가 말하는 목소리`;
+      case "pt-BR":
+        return `A voz com que seu imediato fala em uma ligação`;
+      case "ru":
+        return `Голос, которым ваш старпом говорит во время звонка`;
+      case "vi":
+        return `Giọng nói thuyền phó của bạn dùng trong cuộc gọi`;
+      case "zh-Hans":
+        return `大副在通话中使用的声音`;
+      case "zh-Hant":
+        return `你的大副在通話中使用的聲音`;
+      case "en-XA":
+        return `[Ţĥé ṽöîçé ýöûŕ ƒîŕšţ ɱáţé ţáļķš îñ öñ á çáļļ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The voice your first mate talks in on a call‬`;
+    }
+    return `The voice your first mate talks in on a call`;
+  }
+  function settingsLiveVoiceTalkThrough(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحدث عبر ${model}`;
+      case "de":
+        return `Über ${model} sprechen`;
+      case "es":
+        return `Hablar mediante ${model}`;
+      case "fr":
+        return `Parler via ${model}`;
+      case "ja":
+        return `${model} で話す`;
+      case "ko":
+        return `${model}(으)로 대화하기`;
+      case "pt-BR":
+        return `Falar pelo ${model}`;
+      case "ru":
+        return `Говорить через модель ${model}`;
+      case "vi":
+        return `Nói chuyện qua ${model}`;
+      case "zh-Hans":
+        return `通过 ${model} 通话`;
+      case "zh-Hant":
+        return `透過 ${model} 通話`;
+      case "en-XA":
+        return `[Ţáļķ ţĥŕöûĝĥ ${model} ~~~~~]`;
+      case "ar-XB":
+        return `‮Talk through ‬${model}`;
+    }
+    return `Talk through ${model}`;
+  }
+  function settingsLiveVoiceTurnOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف المكالمات`;
+      case "de":
+        return `Anrufe ausschalten`;
+      case "es":
+        return `Desactivar las llamadas`;
+      case "fr":
+        return `Désactiver les appels`;
+      case "ja":
+        return `通話をオフにする`;
+      case "ko":
+        return `통화 끄기`;
+      case "pt-BR":
+        return `Desativar as ligações`;
+      case "ru":
+        return `Выключить звонки`;
+      case "vi":
+        return `Tắt cuộc gọi`;
+      case "zh-Hans":
+        return `关闭通话`;
+      case "zh-Hant":
+        return `關閉通話`;
+      case "en-XA":
+        return `[Ţûŕñ çáļļš öƒƒ ~~~~~]`;
+      case "ar-XB":
+        return `‮Turn calls off‬`;
+    }
+    return `Turn calls off`;
+  }
+  function settingsLiveVoiceTurnOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل`;
+      case "de":
+        return `Einschalten`;
+      case "es":
+        return `Activar`;
+      case "fr":
+        return `Activer`;
+      case "ja":
+        return `オンにする`;
+      case "ko":
+        return `켜기`;
+      case "pt-BR":
+        return `Ativar`;
+      case "ru":
+        return `Включить`;
+      case "vi":
+        return `Bật`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ~~~]`;
+      case "ar-XB":
+        return `‮Turn on‬`;
+    }
+    return `Turn on`;
+  }
+  function settingsLiveVoiceTurnOnTitle(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحدث عبر ${model}`;
+      case "de":
+        return `Über ${model} sprechen`;
+      case "es":
+        return `Hablar mediante ${model}`;
+      case "fr":
+        return `Parler via ${model}`;
+      case "ja":
+        return `${model} で話す`;
+      case "ko":
+        return `${model}(으)로 대화하기`;
+      case "pt-BR":
+        return `Falar pelo ${model}`;
+      case "ru":
+        return `Говорить через модель ${model}`;
+      case "vi":
+        return `Nói chuyện qua ${model}`;
+      case "zh-Hans":
+        return `通过 ${model} 通话`;
+      case "zh-Hant":
+        return `透過 ${model} 通話`;
+      case "en-XA":
+        return `[Ţáļķ ţĥŕöûĝĥ ${model} ~~~~~]`;
+      case "ar-XB":
+        return `‮Talk through ‬${model}`;
+    }
+    return `Talk through ${model}`;
+  }
+  function settingsLiveVoiceUnavailable(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} · لم يعد تسجيل دخوله أو مفتاحه موجودًا`;
+      case "de":
+        return `${model} · seine Anmeldung oder sein Schlüssel ist weg`;
+      case "es":
+        return `${model} · su inicio de sesión o su clave ya no está`;
+      case "fr":
+        return `${model} · sa connexion ou sa clé a disparu`;
+      case "ja":
+        return `${model} · サインインまたはキーがなくなりました`;
+      case "ko":
+        return `${model} · 로그인 또는 키가 없어졌어요`;
+      case "pt-BR":
+        return `${model} · o login ou a chave dele não existe mais`;
+      case "ru":
+        return `Модель ${model} · её вход или ключ пропал`;
+      case "vi":
+        return `${model} · đăng nhập hoặc khóa của nó không còn nữa`;
+      case "zh-Hans":
+        return `${model} · 其登录或密钥已不存在`;
+      case "zh-Hant":
+        return `${model} · 其登入或金鑰已不存在`;
+      case "en-XA":
+        return `[${model} · îţš šîĝñ-îñ öŕ ķéý îš ĝöñé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ · its sign-in or key is gone‬`;
+    }
+    return `${model} · its sign-in or key is gone`;
+  }
+  function settingsLiveVoiceUseModels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض نماذج الصوت المباشر التي يصل إليها مفتاح Gemini`;
+      case "de":
+        return `Die Live-Sprachmodelle auflisten, die dein Gemini-Schlüssel erreicht`;
+      case "es":
+        return `Listar los modelos de voz en vivo a los que llega tu clave de Gemini`;
+      case "fr":
+        return `Lister les modèles de voix en direct accessibles avec votre clé Gemini`;
+      case "ja":
+        return `Gemini キーで使えるライブ音声モデルを一覧する`;
+      case "ko":
+        return `Gemini 키로 쓸 수 있는 실시간 음성 모델 목록 가져오기`;
+      case "pt-BR":
+        return `Listar os modelos de voz ao vivo que sua chave do Gemini alcança`;
+      case "ru":
+        return `Получить список моделей живого голоса, доступных по вашему ключу Gemini`;
+      case "vi":
+        return `Liệt kê các mô hình giọng nói trực tiếp mà khóa Gemini của bạn dùng được`;
+      case "zh-Hans":
+        return `列出你的 Gemini 密钥可用的实时语音模型`;
+      case "zh-Hant":
+        return `列出你的 Gemini 金鑰可用的即時語音模型`;
+      case "en-XA":
+        return `[Ļîšţ ţĥé ļîṽé ṽöîçé ɱöðéļš ýöûŕ Ĝéɱîñî ķéý ŕéáçĥéš ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮List the live voice models your Gemini key reaches‬`;
+    }
+    return `List the live voice models your Gemini key reaches`;
+  }
+  function settingsLiveVoiceUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قائمة نماذج Google، أو رمز مكالمة يعمل مرة واحدة`;
+      case "de":
+        return `Die Modellliste von Google oder ein Anruf-Token, das einmal gilt`;
+      case "es":
+        return `La lista de modelos de Google, o un token de llamada que sirve una sola vez`;
+      case "fr":
+        return `La liste des modèles de Google, ou un jeton d’appel valable une fois`;
+      case "ja":
+        return `Google のモデル一覧、または1回だけ使える通話トークン`;
+      case "ko":
+        return `Google의 모델 목록 또는 한 번만 쓸 수 있는 통화 토큰`;
+      case "pt-BR":
+        return `A lista de modelos do Google ou um token de ligação que vale uma vez`;
+      case "ru":
+        return `Список моделей Google или одноразовый токен звонка`;
+      case "vi":
+        return `Danh sách mô hình của Google, hoặc một mã cuộc gọi chỉ dùng được một lần`;
+      case "zh-Hans":
+        return `Google 的模型列表，或一个只能使用一次的通话令牌`;
+      case "zh-Hant":
+        return `Google 的模型清單，或一個只能使用一次的通話權杖`;
+      case "en-XA":
+        return `[Ĝööĝļé'š ɱöðéļ ļîšţ, öŕ á çáļļ ţöķéñ ţĥáţ ŵöŕķš öñçé ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google's model list, or a call token that works once‬`;
+    }
+    return `Google's model list, or a call token that works once`;
+  }
+  function settingsLiveVoiceUseToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح مكالمة مع نموذج صوت مباشر من Gemini`;
+      case "de":
+        return `Einen Anruf mit einem Gemini-Live-Sprachmodell öffnen`;
+      case "es":
+        return `Abrir una llamada con un modelo de voz en vivo de Gemini`;
+      case "fr":
+        return `Ouvrir un appel avec un modèle de voix en direct Gemini`;
+      case "ja":
+        return `Gemini のライブ音声モデルで通話を開く`;
+      case "ko":
+        return `Gemini 실시간 음성 모델로 통화 열기`;
+      case "pt-BR":
+        return `Abrir uma ligação com um modelo de voz ao vivo do Gemini`;
+      case "ru":
+        return `Открыть звонок с моделью живого голоса Gemini`;
+      case "vi":
+        return `Mở cuộc gọi với một mô hình giọng nói trực tiếp của Gemini`;
+      case "zh-Hans":
+        return `与 Gemini 实时语音模型开启通话`;
+      case "zh-Hant":
+        return `與 Gemini 即時語音模型開啟通話`;
+      case "en-XA":
+        return `[Öþéñ á çáļļ ŵîţĥ á Ĝéɱîñî ļîṽé ṽöîçé ɱöðéļ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open a call with a Gemini live voice model‬`;
+    }
+    return `Open a call with a Gemini live voice model`;
+  }
   function settingsLocalSeatEndpoint() {
     switch (currentLanguage()) {
       case "ar":
@@ -174588,6 +175967,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No reporting connection uses this header any more, so nothing is lost if you forget it.‬`;
     }
     return `No reporting connection uses this header any more, so nothing is lost if you forget it.`;
+  }
+  function settingsSecretsKeptLiveVoice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ Infinitary بهذا المفتاح لنماذج الصوت المباشر من Gemini ويرسله دون أن يسألك: إضافته في الإعدادات ← الذكاء كانت موافقتك. استبدله أو أزله هناك.`;
+      case "de":
+        return `Infinitary bewahrt diesen Schlüssel für Gemini-Live-Sprachmodelle auf und sendet ihn ohne Rückfrage: Das Hinzufügen unter Einstellungen → Intelligenz war deine Zustimmung. Ersetze oder entferne ihn dort.`;
+      case "es":
+        return `Infinitary guarda esta clave para los modelos de voz en vivo de Gemini y la envía sin preguntar: agregarla en Configuración → Inteligencia fue tu consentimiento. Reemplázala o quítala allí.`;
+      case "fr":
+        return `Infinitary garde cette clé pour les modèles de voix en direct Gemini et l’envoie sans demander : l’ajouter dans Réglages → Intelligence valait accord. Remplacez-la ou retirez-la là-bas.`;
+      case "ja":
+        return `Infinitary は Gemini のライブ音声モデルのためにこのキーを保管し、確認せずに送信します。設定 → インテリジェンス でキーを追加したことが同意です。置き換えや削除はそこで行ってください。`;
+      case "ko":
+        return `Infinitary는 Gemini 실시간 음성 모델을 위해 이 키를 보관하고 묻지 않고 보냅니다. 설정 → 지능에서 키를 추가한 것이 동의입니다. 그곳에서 바꾸거나 지우세요.`;
+      case "pt-BR":
+        return `O Infinitary guarda esta chave para os modelos de voz ao vivo do Gemini e a envia sem perguntar: adicioná-la em Ajustes → Inteligência foi o seu consentimento. Substitua ou remova lá.`;
+      case "ru":
+        return `Infinitary хранит этот ключ для моделей живого голоса Gemini и отправляет его, не спрашивая: добавив его в разделе Настройки → Интеллект, вы дали согласие. Заменить или удалить его можно там же.`;
+      case "vi":
+        return `Infinitary giữ khóa này cho các mô hình giọng nói trực tiếp của Gemini và gửi đi mà không hỏi lại: việc thêm khóa trong Cài đặt → Trí tuệ là sự đồng ý của bạn. Thay hoặc gỡ bỏ ở đó.`;
+      case "zh-Hans":
+        return `Infinitary 为 Gemini 实时语音模型保存此密钥，并在发送时不再询问：在设置 → 智能中添加它即表示你已同意。在那里替换或移除。`;
+      case "zh-Hant":
+        return `Infinitary 為 Gemini 即時語音模型保存此金鑰，並在傳送時不再詢問：在設定 → 智慧等級 中新增它即表示你已同意。在那裡更換或移除。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ Ĝéɱîñî ļîṽé ṽöîçé ɱöðéļš áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.‬`;
+    }
+    return `Infinitary keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.`;
   }
   function settingsSecretsKeptSignIn() {
     switch (currentLanguage()) {
@@ -219028,6 +220438,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandBrowserControlWords,
     commandBrowserPage,
     commandBrowserPageWords,
+    commandCallToggle,
+    commandCallToggleWords,
     commandCancel,
     commandCancelWords,
     commandCardsChoice1,
@@ -220904,10 +222316,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordValidationScenario,
     recordValidationSupplementary,
     recordWaitingDelivery,
+    refuseACallIsOn,
     refuseACardCoversTheComputers,
     refuseACardCoversTheProjects,
     refuseARecordingIsRunning,
     refuseBrowserTabCannotBeFound,
+    refuseCallFailed,
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
@@ -220917,10 +222331,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
+    refuseLiveVoiceUnavailable,
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
     refuseNoCardsAreOpen,
+    refuseNoLiveVoiceModel,
     refuseNoMessageToRevert,
     refuseNoOtherCardIsNew,
     refuseNoPageToPointAt,
@@ -222399,6 +223815,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLevelsTurnOffLabel,
     settingsLevelsUsedAt,
     settingsLevelsUsedNone,
+    settingsLiveVoiceActions,
+    settingsLiveVoiceAddKey,
+    settingsLiveVoiceCannotCall,
+    settingsLiveVoiceCheckLimited,
+    settingsLiveVoiceCheckNetwork,
+    settingsLiveVoiceCheckNoAccount,
+    settingsLiveVoiceCheckRefused,
+    settingsLiveVoiceCheckSignIn,
+    settingsLiveVoiceCheckTimeout,
+    settingsLiveVoiceChecking,
+    settingsLiveVoiceChoice,
+    settingsLiveVoiceCostGemini,
+    settingsLiveVoiceCostGrok,
+    settingsLiveVoiceHeading,
+    settingsLiveVoiceKeyLabel,
+    settingsLiveVoiceKeyNotKept,
+    settingsLiveVoiceKeyNote,
+    settingsLiveVoiceKeyPlaceholder,
+    settingsLiveVoiceKeyRejected,
+    settingsLiveVoiceKeySave,
+    settingsLiveVoiceKeyTitle,
+    settingsLiveVoiceKeysFrom,
+    settingsLiveVoiceLine,
+    settingsLiveVoiceModels,
+    settingsLiveVoiceNoModels,
+    settingsLiveVoiceOff,
+    settingsLiveVoiceRemoveKey,
+    settingsLiveVoiceReplaceKey,
+    settingsLiveVoiceShared,
+    settingsLiveVoiceSubtitle,
+    settingsLiveVoiceTalkThrough,
+    settingsLiveVoiceTurnOff,
+    settingsLiveVoiceTurnOn,
+    settingsLiveVoiceTurnOnTitle,
+    settingsLiveVoiceUnavailable,
+    settingsLiveVoiceUseModels,
+    settingsLiveVoiceUseResult,
+    settingsLiveVoiceUseToken,
     settingsLocalSeatEndpoint,
     settingsLocalSeatEndpointDescription,
     settingsLocalSeatEndpointLabel,
@@ -222984,6 +224438,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsKeptDecisionModels,
     settingsSecretsKeptForProgram,
     settingsSecretsKeptLeftOver,
+    settingsSecretsKeptLiveVoice,
     settingsSecretsKeptSignIn,
     settingsSecretsKeptUsageReport,
     settingsSecretsKeptWebSearch,
@@ -225308,6 +226763,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandBrowserControlWords": [],
     "commandBrowserPage": [],
     "commandBrowserPageWords": [],
+    "commandCallToggle": [],
+    "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
     "commandCardsChoice1": [],
@@ -227184,10 +228641,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordValidationScenario": [],
     "recordValidationSupplementary": ["action"],
     "recordWaitingDelivery": ["words"],
+    "refuseACallIsOn": [],
     "refuseACardCoversTheComputers": [],
     "refuseACardCoversTheProjects": [],
     "refuseARecordingIsRunning": [],
     "refuseBrowserTabCannotBeFound": [],
+    "refuseCallFailed": [],
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
@@ -227197,10 +228656,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
+    "refuseLiveVoiceUnavailable": [],
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
     "refuseNoCardsAreOpen": [],
+    "refuseNoLiveVoiceModel": [],
     "refuseNoMessageToRevert": [],
     "refuseNoOtherCardIsNew": [],
     "refuseNoPageToPointAt": [],
@@ -228679,6 +230140,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLevelsTurnOffLabel": ["model"],
     "settingsLevelsUsedAt": ["levels"],
     "settingsLevelsUsedNone": [],
+    "settingsLiveVoiceActions": [],
+    "settingsLiveVoiceAddKey": [],
+    "settingsLiveVoiceCannotCall": [],
+    "settingsLiveVoiceCheckLimited": ["model"],
+    "settingsLiveVoiceCheckNetwork": ["model"],
+    "settingsLiveVoiceCheckNoAccount": ["model"],
+    "settingsLiveVoiceCheckRefused": ["model"],
+    "settingsLiveVoiceCheckSignIn": ["model"],
+    "settingsLiveVoiceCheckTimeout": ["model"],
+    "settingsLiveVoiceChecking": ["model"],
+    "settingsLiveVoiceChoice": [],
+    "settingsLiveVoiceCostGemini": [],
+    "settingsLiveVoiceCostGrok": [],
+    "settingsLiveVoiceHeading": [],
+    "settingsLiveVoiceKeyLabel": [],
+    "settingsLiveVoiceKeyNotKept": [],
+    "settingsLiveVoiceKeyNote": [],
+    "settingsLiveVoiceKeyPlaceholder": [],
+    "settingsLiveVoiceKeyRejected": [],
+    "settingsLiveVoiceKeySave": [],
+    "settingsLiveVoiceKeyTitle": [],
+    "settingsLiveVoiceKeysFrom": ["url"],
+    "settingsLiveVoiceLine": ["model", "provider"],
+    "settingsLiveVoiceModels": [],
+    "settingsLiveVoiceNoModels": [],
+    "settingsLiveVoiceOff": [],
+    "settingsLiveVoiceRemoveKey": [],
+    "settingsLiveVoiceReplaceKey": [],
+    "settingsLiveVoiceShared": ["model", "provider"],
+    "settingsLiveVoiceSubtitle": [],
+    "settingsLiveVoiceTalkThrough": ["model"],
+    "settingsLiveVoiceTurnOff": [],
+    "settingsLiveVoiceTurnOn": [],
+    "settingsLiveVoiceTurnOnTitle": ["model"],
+    "settingsLiveVoiceUnavailable": ["model"],
+    "settingsLiveVoiceUseModels": [],
+    "settingsLiveVoiceUseResult": [],
+    "settingsLiveVoiceUseToken": [],
     "settingsLocalSeatEndpoint": [],
     "settingsLocalSeatEndpointDescription": ["url"],
     "settingsLocalSeatEndpointLabel": [],
@@ -229264,6 +230763,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsKeptDecisionModels": [],
     "settingsSecretsKeptForProgram": [],
     "settingsSecretsKeptLeftOver": [],
+    "settingsSecretsKeptLiveVoice": [],
     "settingsSecretsKeptSignIn": [],
     "settingsSecretsKeptUsageReport": [],
     "settingsSecretsKeptWebSearch": [],
@@ -238553,6 +240053,21 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandFirstmateReplyWords());
       }
     },
+    // A call with the first mate (docs/live-voice.md): the same key starts
+    // one and ends the one on.
+    "call.toggle": {
+      get label() {
+        return commandCallToggle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "c", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandCallToggleWords());
+      }
+    },
     // Taking back the newest message within a minute of sending it
     // (docs/composer.md "The last turn"): chosen by name, with no default key.
     "message.take-back": {
@@ -245977,6 +247492,8 @@ ${startersHtml()}`;
     reply: lastTurnReplySchema.nullable(),
     /** The message came from the captain's own command, `infinitary-axi`, not the window. */
     through: throughSchema.optional(),
+    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    spoken: literal(true).optional(),
     /** The message's id, which a take back names; absent from an older core. */
     askId: string().optional(),
     /**
@@ -250107,6 +251624,8 @@ ${startersHtml()}`;
       text: string(),
       /** Sent from the captain's own command, `infinitary-axi`, not the window. */
       through: throughSchema.optional(),
+      /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+      spoken: literal(true).optional(),
       /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
       askId: string().optional(),
       /** When the core accepted the message, in ms since the epoch. Absent from an older core. */

@@ -26,6 +26,8 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AxiChannel } from "./axi/channel";
 import type { Batches } from "./batches/batches";
+import type { Calls } from "./call/calls";
+import type { LiveVoiceModels } from "./call/liveVoiceModels";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
 import type { DecisionModels } from "./decisions/decisionModel";
@@ -384,6 +386,9 @@ export type CoreServices = {
   deviceSignIns: DeviceSignIns;
   /** The search services the person added to the Web search list, their keys in Secrets (docs/web-search.md). */
   webSearchKeys: SearchKeys;
+  /** Live voice models in Settings, and the one call with the first mate (docs/live-voice.md). */
+  liveVoice: LiveVoiceModels;
+  calls: Calls;
   /** The crew's pictures from a Codex plan and the Image generation list (docs/image-generation.md). */
   images: HomeImages;
   /** This computer's administrator policy (docs/managed-policy.md). */

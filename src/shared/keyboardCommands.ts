@@ -1257,6 +1257,21 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandFirstmateReplyWords());
     },
   },
+  // A call with the first mate (docs/live-voice.md): the same key starts
+  // one and ends the one on.
+  "call.toggle": {
+    get label() {
+      return m.commandCallToggle();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "c", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandCallToggleWords());
+    },
+  },
   // Taking back the newest message within a minute of sending it
   // (docs/composer.md "The last turn"): chosen by name, with no default key.
   "message.take-back": {

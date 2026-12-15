@@ -14,6 +14,8 @@ source:
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#talk-on-a-call":
+    "3d26d463e8199b30"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -92,6 +94,17 @@ Trên Linux và Windows, phím đó là Ctrl phải.
 Những gì bạn nói được chuyển thành chữ ngay trên máy tính của bạn, và bạn có thể sửa trước khi gửi.
 Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi Infinitary vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
 Để đổi phím, hoặc tắt đọc chính tả, hãy dùng **Đọc chính tả** trong [Cài đặt → Chung](/vi/settings/#general).
+
+### Nói chuyện qua cuộc gọi {#talk-on-a-call}
+
+Bạn cũng có thể trò chuyện bằng giọng nói với thuyền phó, như một cuộc gọi điện thoại.
+Trước tiên hãy chọn giọng mà thuyền phó dùng để nói, trong **Giọng nói trực tiếp** ở [Cài đặt → Trí tuệ](/vi/subscriptions-and-quota/#live-voice).
+Sau đó nhấn ⌥⌘C để gọi, và nhấn ⌥⌘C lần nữa để gác máy; **Gọi thuyền phó hoặc kết thúc cuộc gọi** trong tìm kiếm lệnh cũng làm như vậy.
+Thuyền phó nghe bạn, trả lời thành tiếng và biết thẻ nào đang ở trước mặt bạn.
+Khi bạn nhờ làm việc gì, thuyền phó làm như với một tin nhắn gõ, và báo cho bạn khi xong.
+Mọi thứ dài, và mọi lựa chọn, thuyền phó đặt lên một thẻ để bạn đọc.
+Một hành động chờ chính cú nhấp của bạn, chẳng hạn một lần gộp, vẫn chờ cú nhấp đó trên thẻ của nó.
+Lời bạn nói trong cuộc gọi đi vào cuộc trò chuyện dưới dạng văn bản, được đánh dấu là lời nói. Bản thân âm thanh không bao giờ được giữ lại.
 
 ### Trả lời trên thẻ {#answer-it-on-a-card}
 

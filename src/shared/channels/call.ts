@@ -1,0 +1,81 @@
+import { z } from "zod";
+import {
+  callAudioSchema,
+  callStartedSchema,
+  callStartSchema,
+  liveVoiceSetSchema,
+  liveVoiceViewSchema,
+} from "../liveVoice";
+import { type ChannelDeclaration, okSchema } from "./common";
+
+const callIdSchema = z.string().min(1).max(64);
+
+/**
+ * Live voice models and a call with the first mate (docs/live-voice.md).
+ * As with Decisions, the Gemini key has its own write-only call and no
+ * answer ever carries it. A call's channels are a window's own: its pushes
+ * go back to the window or connection that started it (`inf:call:live`).
+ */
+export const callChannels = {
+  "inf:settings:live-voice": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: liveVoiceViewSchema,
+  },
+  /** A pick from Settings; a new pick holds one test call and is kept only once it passed. */
+  "inf:settings:live-voice:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([liveVoiceSetSchema]),
+    response: liveVoiceViewSchema,
+  },
+  /** The person's own Gemini key, write-only: the answer is the list as it now stands. */
+  "inf:live-voice:key:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(512)]),
+    response: liveVoiceViewSchema,
+  },
+  "inf:live-voice:key:remove": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: liveVoiceViewSchema,
+  },
+  /** Starts a call on the picked model; its window hears it on `inf:call:live`. */
+  "inf:call:start": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([callStartSchema]),
+    response: callStartedSchema,
+  },
+  /** A piece of the captain's speech, 16 kHz 16-bit mono as base64; never kept. */
+  "inf:call:audio": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([callIdSchema, callAudioSchema]),
+    response: okSchema,
+  },
+  /** The card now in front, or none, which the voice knows from then on. */
+  "inf:call:card": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([callIdSchema, z.string().min(1).max(128).nullable()]),
+    response: okSchema,
+  },
+  "inf:call:end": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([callIdSchema]),
+    response: okSchema,
+  },
+} as const satisfies Record<string, ChannelDeclaration>;

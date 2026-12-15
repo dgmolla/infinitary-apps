@@ -535,6 +535,19 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "other-computer",
     "A computer's administrator policy, told to its home; no one changes it in the app",
   ],
+  "inf:call:start": [
+    "window",
+    "A call through this window's own microphone and speakers, which only the person at it starts",
+  ],
+  "inf:call:audio": ["window", "The person's speech on a call, from this window's microphone"],
+  "inf:call:card": ["window", "The card in front of the person on a call, as this window shows it"],
+  "inf:call:end": ["window", "Hangs up the call this window started"],
+  "inf:settings:live-voice:set": [
+    "consent",
+    "Picks the model a call's speech goes to; only the person's own approval screen and test call keep a pick",
+  ],
+  "inf:live-voice:key:set": ["credential", "Keeps the person's Gemini key in Secrets for calls"],
+  "inf:live-voice:key:remove": ["credential", "Forgets the Gemini key kept for calls"],
 };
 
 /** Field exceptions name state inside a claimed request that no action changes, with their ground. */

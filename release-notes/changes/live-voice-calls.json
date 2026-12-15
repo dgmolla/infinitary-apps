@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "live-voice-models",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Call your first mate and talk it through out loud",
+      "body": "Pick a live voice model under Live voice in Settings → Intelligence → Models: Grok Voice through your Grok subscription, or a Gemini live model with your Gemini key. Then press ⌥⌘C to call your first mate. It hears you, answers out loud, knows which card is in front of you, and does what you ask as it would for a typed message. Your words are kept as text; the sound never is.",
+      "picture": {
+        "dark": "live-voice-models-dark.webp",
+        "light": "live-voice-models-light.webp",
+        "alt": "Settings, Intelligence: the Live voice group under Models, its row naming Grok Voice from Grok as the picked live voice model"
+      },
+      "docsSite": ["the-first-mate", "subscriptions-and-quota", "what-leaves-your-computer"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -31,6 +31,8 @@ export type EventSeam = {
   attachFirstLaunch: (started: (taskId: string) => void) => void;
   /** The usage report hears every session's turns and tool runs from here on (docs/usage-report.md). */
   attachUsageReport: (hear: (event: FmEvent) => void) => void;
+  /** A call hears every event while it is on (docs/live-voice.md); answers the unsubscribe. */
+  listen: (hear: (event: FmEvent) => void) => () => void;
 };
 
 export function createEventSeam(options: {
@@ -46,6 +48,7 @@ export function createEventSeam(options: {
   let hearPresentation: (event: FmEvent) => void = () => {};
   let crewmateStarted: (taskId: string) => void = () => {};
   let hearUsageReport: (event: FmEvent) => void = () => {};
+  const listeners = new Set<(event: FmEvent) => void>();
   // The run whose line is Activity's newest, with that line's row
   // (`feedRunOf`): the captain's settled run on one setting
   // (docs/orchestrator-contract.md, "Settled runs"), or a copy's count of
@@ -88,6 +91,7 @@ export function createEventSeam(options: {
     hearUsageReport(event);
     crewLive.apply(event);
     emit("inf:event", event);
+    for (const hear of listeners) hear(event);
     // After the start reached every window, so its note follows the crewmate.
     if (event.type === "task_started") crewmateStarted(event.taskId);
   };
@@ -105,6 +109,10 @@ export function createEventSeam(options: {
     },
     attachUsageReport: (hear) => {
       hearUsageReport = hear;
+    },
+    listen: (hear) => {
+      listeners.add(hear);
+      return () => listeners.delete(hear);
     },
   };
 }

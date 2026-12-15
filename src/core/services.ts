@@ -13,6 +13,7 @@ import { initAttachmentsDir } from "./attachments";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
+import { openHomeCalls } from "./call/homeCalls";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { ClaudeAuthBackend } from "./claude/claudeAuth";
 import { primeClaudeExecutable } from "./claude/claudeCli";
@@ -1240,6 +1241,19 @@ export async function createServices(
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
+  // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
+  const { liveVoice, calls } = openHomeCalls({
+    settings,
+    keys: integrationKeys,
+    vault,
+    bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
+    firstMate: () => firstmate,
+    card: (cardId) => cardStore.get(cardId),
+    onEvent: eventSeam.listen,
+    recordUsage,
+    ...(standIns.liveVoiceGrokUrl ? { grokUrl: standIns.liveVoiceGrokUrl } : {}),
+    ...(standIns.liveVoiceGeminiUrl ? { geminiUrl: standIns.liveVoiceGeminiUrl } : {}),
+  });
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
   startTerminalSteps({ ...terminalStepsUse, tell: (wake) => firstmate.notifyOp(wake, "agent") });
@@ -1581,6 +1595,8 @@ export async function createServices(
     leftovers: leftoverPrograms,
     deviceSignIns,
     webSearchKeys,
+    liveVoice,
+    calls,
     images,
     forgeChanges: forges.changes,
     forgeProjects: forges.projects,

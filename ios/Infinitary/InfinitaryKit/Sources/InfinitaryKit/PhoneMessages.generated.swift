@@ -1170,6 +1170,8 @@ public enum PhoneMessages {
     public static func `commandBrowserControlWords`() -> String { PhoneWords.format("commandBrowserControlWords", []) }
     public static func `commandBrowserPage`() -> String { PhoneWords.format("commandBrowserPage", []) }
     public static func `commandBrowserPageWords`() -> String { PhoneWords.format("commandBrowserPageWords", []) }
+    public static func `commandCallToggle`() -> String { PhoneWords.format("commandCallToggle", []) }
+    public static func `commandCallToggleWords`() -> String { PhoneWords.format("commandCallToggleWords", []) }
     public static func `commandCancel`() -> String { PhoneWords.format("commandCancel", []) }
     public static func `commandCancelWords`() -> String { PhoneWords.format("commandCancelWords", []) }
     public static func `commandCardsChoice1`() -> String { PhoneWords.format("commandCardsChoice1", []) }
@@ -4207,10 +4209,12 @@ public enum PhoneMessages {
     public static func `recordValidationScenario`() -> String { PhoneWords.format("recordValidationScenario", []) }
     public static func `recordValidationSupplementary`(`action`: String) -> String { PhoneWords.format("recordValidationSupplementary", [`action`]) }
     public static func `recordWaitingDelivery`(`words`: String) -> String { PhoneWords.format("recordWaitingDelivery", [`words`]) }
+    public static func `refuseACallIsOn`() -> String { PhoneWords.format("refuseACallIsOn", []) }
     public static func `refuseACardCoversTheComputers`() -> String { PhoneWords.format("refuseACardCoversTheComputers", []) }
     public static func `refuseACardCoversTheProjects`() -> String { PhoneWords.format("refuseACardCoversTheProjects", []) }
     public static func `refuseARecordingIsRunning`() -> String { PhoneWords.format("refuseARecordingIsRunning", []) }
     public static func `refuseBrowserTabCannotBeFound`() -> String { PhoneWords.format("refuseBrowserTabCannotBeFound", []) }
+    public static func `refuseCallFailed`() -> String { PhoneWords.format("refuseCallFailed", []) }
     public static func `refuseCardIsComingUp`() -> String { PhoneWords.format("refuseCardIsComingUp", []) }
     public static func `refuseCloseTheOpenDialogFirst`() -> String { PhoneWords.format("refuseCloseTheOpenDialogFirst", []) }
     public static func `refuseCommandSearchIsOpen`() -> String { PhoneWords.format("refuseCommandSearchIsOpen", []) }
@@ -4220,10 +4224,12 @@ public enum PhoneMessages {
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
+    public static func `refuseLiveVoiceUnavailable`() -> String { PhoneWords.format("refuseLiveVoiceUnavailable", []) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
     public static func `refuseNoCardThreadIsReadAboveIts`() -> String { PhoneWords.format("refuseNoCardThreadIsReadAboveIts", []) }
     public static func `refuseNoCardsAreOpen`() -> String { PhoneWords.format("refuseNoCardsAreOpen", []) }
+    public static func `refuseNoLiveVoiceModel`() -> String { PhoneWords.format("refuseNoLiveVoiceModel", []) }
     public static func `refuseNoMessageToRevert`() -> String { PhoneWords.format("refuseNoMessageToRevert", []) }
     public static func `refuseNoOtherCardIsNew`() -> String { PhoneWords.format("refuseNoOtherCardIsNew", []) }
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
@@ -5702,6 +5708,44 @@ public enum PhoneMessages {
     public static func `settingsLevelsTurnOffLabel`(`model`: String) -> String { PhoneWords.format("settingsLevelsTurnOffLabel", [`model`]) }
     public static func `settingsLevelsUsedAt`(`levels`: String) -> String { PhoneWords.format("settingsLevelsUsedAt", [`levels`]) }
     public static func `settingsLevelsUsedNone`() -> String { PhoneWords.format("settingsLevelsUsedNone", []) }
+    public static func `settingsLiveVoiceActions`() -> String { PhoneWords.format("settingsLiveVoiceActions", []) }
+    public static func `settingsLiveVoiceAddKey`() -> String { PhoneWords.format("settingsLiveVoiceAddKey", []) }
+    public static func `settingsLiveVoiceCannotCall`() -> String { PhoneWords.format("settingsLiveVoiceCannotCall", []) }
+    public static func `settingsLiveVoiceCheckLimited`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckLimited", [`model`]) }
+    public static func `settingsLiveVoiceCheckNetwork`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckNetwork", [`model`]) }
+    public static func `settingsLiveVoiceCheckNoAccount`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckNoAccount", [`model`]) }
+    public static func `settingsLiveVoiceCheckRefused`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckRefused", [`model`]) }
+    public static func `settingsLiveVoiceCheckSignIn`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckSignIn", [`model`]) }
+    public static func `settingsLiveVoiceCheckTimeout`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckTimeout", [`model`]) }
+    public static func `settingsLiveVoiceChecking`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceChecking", [`model`]) }
+    public static func `settingsLiveVoiceChoice`() -> String { PhoneWords.format("settingsLiveVoiceChoice", []) }
+    public static func `settingsLiveVoiceCostGemini`() -> String { PhoneWords.format("settingsLiveVoiceCostGemini", []) }
+    public static func `settingsLiveVoiceCostGrok`() -> String { PhoneWords.format("settingsLiveVoiceCostGrok", []) }
+    public static func `settingsLiveVoiceHeading`() -> String { PhoneWords.format("settingsLiveVoiceHeading", []) }
+    public static func `settingsLiveVoiceKeyLabel`() -> String { PhoneWords.format("settingsLiveVoiceKeyLabel", []) }
+    public static func `settingsLiveVoiceKeyNotKept`() -> String { PhoneWords.format("settingsLiveVoiceKeyNotKept", []) }
+    public static func `settingsLiveVoiceKeyNote`() -> String { PhoneWords.format("settingsLiveVoiceKeyNote", []) }
+    public static func `settingsLiveVoiceKeyPlaceholder`() -> String { PhoneWords.format("settingsLiveVoiceKeyPlaceholder", []) }
+    public static func `settingsLiveVoiceKeyRejected`() -> String { PhoneWords.format("settingsLiveVoiceKeyRejected", []) }
+    public static func `settingsLiveVoiceKeySave`() -> String { PhoneWords.format("settingsLiveVoiceKeySave", []) }
+    public static func `settingsLiveVoiceKeyTitle`() -> String { PhoneWords.format("settingsLiveVoiceKeyTitle", []) }
+    public static func `settingsLiveVoiceKeysFrom`(`url`: String) -> String { PhoneWords.format("settingsLiveVoiceKeysFrom", [`url`]) }
+    public static func `settingsLiveVoiceLine`(`model`: String, `provider`: String) -> String { PhoneWords.format("settingsLiveVoiceLine", [`model`, `provider`]) }
+    public static func `settingsLiveVoiceModels`() -> String { PhoneWords.format("settingsLiveVoiceModels", []) }
+    public static func `settingsLiveVoiceNoModels`() -> String { PhoneWords.format("settingsLiveVoiceNoModels", []) }
+    public static func `settingsLiveVoiceOff`() -> String { PhoneWords.format("settingsLiveVoiceOff", []) }
+    public static func `settingsLiveVoiceRemoveKey`() -> String { PhoneWords.format("settingsLiveVoiceRemoveKey", []) }
+    public static func `settingsLiveVoiceReplaceKey`() -> String { PhoneWords.format("settingsLiveVoiceReplaceKey", []) }
+    public static func `settingsLiveVoiceShared`(`model`: String, `provider`: String) -> String { PhoneWords.format("settingsLiveVoiceShared", [`model`, `provider`]) }
+    public static func `settingsLiveVoiceSubtitle`() -> String { PhoneWords.format("settingsLiveVoiceSubtitle", []) }
+    public static func `settingsLiveVoiceTalkThrough`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceTalkThrough", [`model`]) }
+    public static func `settingsLiveVoiceTurnOff`() -> String { PhoneWords.format("settingsLiveVoiceTurnOff", []) }
+    public static func `settingsLiveVoiceTurnOn`() -> String { PhoneWords.format("settingsLiveVoiceTurnOn", []) }
+    public static func `settingsLiveVoiceTurnOnTitle`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceTurnOnTitle", [`model`]) }
+    public static func `settingsLiveVoiceUnavailable`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceUnavailable", [`model`]) }
+    public static func `settingsLiveVoiceUseModels`() -> String { PhoneWords.format("settingsLiveVoiceUseModels", []) }
+    public static func `settingsLiveVoiceUseResult`() -> String { PhoneWords.format("settingsLiveVoiceUseResult", []) }
+    public static func `settingsLiveVoiceUseToken`() -> String { PhoneWords.format("settingsLiveVoiceUseToken", []) }
     public static func `settingsLocalSeatEndpoint`() -> String { PhoneWords.format("settingsLocalSeatEndpoint", []) }
     public static func `settingsLocalSeatEndpointDescription`(`url`: String) -> String { PhoneWords.format("settingsLocalSeatEndpointDescription", [`url`]) }
     public static func `settingsLocalSeatEndpointLabel`() -> String { PhoneWords.format("settingsLocalSeatEndpointLabel", []) }
@@ -6287,6 +6331,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsKeptDecisionModels`() -> String { PhoneWords.format("settingsSecretsKeptDecisionModels", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
+    public static func `settingsSecretsKeptLiveVoice`() -> String { PhoneWords.format("settingsSecretsKeptLiveVoice", []) }
     public static func `settingsSecretsKeptSignIn`() -> String { PhoneWords.format("settingsSecretsKeptSignIn", []) }
     public static func `settingsSecretsKeptUsageReport`() -> String { PhoneWords.format("settingsSecretsKeptUsageReport", []) }
     public static func `settingsSecretsKeptWebSearch`() -> String { PhoneWords.format("settingsSecretsKeptWebSearch", []) }
@@ -8770,6 +8815,8 @@ extension PhoneWords {
         "commandBrowserControlWords": [],
         "commandBrowserPage": [],
         "commandBrowserPageWords": [],
+        "commandCallToggle": [],
+        "commandCallToggleWords": [],
         "commandCancel": [],
         "commandCancelWords": [],
         "commandCardsChoice1": [],
@@ -11807,10 +11854,12 @@ extension PhoneWords {
         "recordValidationScenario": [],
         "recordValidationSupplementary": ["action"],
         "recordWaitingDelivery": ["words"],
+        "refuseACallIsOn": [],
         "refuseACardCoversTheComputers": [],
         "refuseACardCoversTheProjects": [],
         "refuseARecordingIsRunning": [],
         "refuseBrowserTabCannotBeFound": [],
+        "refuseCallFailed": [],
         "refuseCardIsComingUp": [],
         "refuseCloseTheOpenDialogFirst": [],
         "refuseCommandSearchIsOpen": [],
@@ -11820,10 +11869,12 @@ extension PhoneWords {
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
+        "refuseLiveVoiceUnavailable": [],
         "refuseNoCardIsShown": [],
         "refuseNoCardIsShownOrPutAside": [],
         "refuseNoCardThreadIsReadAboveIts": [],
         "refuseNoCardsAreOpen": [],
+        "refuseNoLiveVoiceModel": [],
         "refuseNoMessageToRevert": [],
         "refuseNoOtherCardIsNew": [],
         "refuseNoPageToPointAt": [],
@@ -13302,6 +13353,44 @@ extension PhoneWords {
         "settingsLevelsTurnOffLabel": ["model"],
         "settingsLevelsUsedAt": ["levels"],
         "settingsLevelsUsedNone": [],
+        "settingsLiveVoiceActions": [],
+        "settingsLiveVoiceAddKey": [],
+        "settingsLiveVoiceCannotCall": [],
+        "settingsLiveVoiceCheckLimited": ["model"],
+        "settingsLiveVoiceCheckNetwork": ["model"],
+        "settingsLiveVoiceCheckNoAccount": ["model"],
+        "settingsLiveVoiceCheckRefused": ["model"],
+        "settingsLiveVoiceCheckSignIn": ["model"],
+        "settingsLiveVoiceCheckTimeout": ["model"],
+        "settingsLiveVoiceChecking": ["model"],
+        "settingsLiveVoiceChoice": [],
+        "settingsLiveVoiceCostGemini": [],
+        "settingsLiveVoiceCostGrok": [],
+        "settingsLiveVoiceHeading": [],
+        "settingsLiveVoiceKeyLabel": [],
+        "settingsLiveVoiceKeyNotKept": [],
+        "settingsLiveVoiceKeyNote": [],
+        "settingsLiveVoiceKeyPlaceholder": [],
+        "settingsLiveVoiceKeyRejected": [],
+        "settingsLiveVoiceKeySave": [],
+        "settingsLiveVoiceKeyTitle": [],
+        "settingsLiveVoiceKeysFrom": ["url"],
+        "settingsLiveVoiceLine": ["model", "provider"],
+        "settingsLiveVoiceModels": [],
+        "settingsLiveVoiceNoModels": [],
+        "settingsLiveVoiceOff": [],
+        "settingsLiveVoiceRemoveKey": [],
+        "settingsLiveVoiceReplaceKey": [],
+        "settingsLiveVoiceShared": ["model", "provider"],
+        "settingsLiveVoiceSubtitle": [],
+        "settingsLiveVoiceTalkThrough": ["model"],
+        "settingsLiveVoiceTurnOff": [],
+        "settingsLiveVoiceTurnOn": [],
+        "settingsLiveVoiceTurnOnTitle": ["model"],
+        "settingsLiveVoiceUnavailable": ["model"],
+        "settingsLiveVoiceUseModels": [],
+        "settingsLiveVoiceUseResult": [],
+        "settingsLiveVoiceUseToken": [],
         "settingsLocalSeatEndpoint": [],
         "settingsLocalSeatEndpointDescription": ["url"],
         "settingsLocalSeatEndpointLabel": [],
@@ -13887,6 +13976,7 @@ extension PhoneWords {
         "settingsSecretsKeptDecisionModels": [],
         "settingsSecretsKeptForProgram": [],
         "settingsSecretsKeptLeftOver": [],
+        "settingsSecretsKeptLiveVoice": [],
         "settingsSecretsKeptSignIn": [],
         "settingsSecretsKeptUsageReport": [],
         "settingsSecretsKeptWebSearch": [],

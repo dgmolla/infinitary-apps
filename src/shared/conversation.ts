@@ -65,6 +65,8 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     /** The first mate's reply, as the strip keeps it; null while none was given. */
     reply: lastTurnReplySchema.nullable(),
     through: throughSchema.optional(),
+    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    spoken: z.literal(true).optional(),
     /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
     takenBack: z.literal(true).optional(),
     /** The words of the message this one replaced, which the captain took back to send it. */

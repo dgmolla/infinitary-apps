@@ -1720,4 +1720,8 @@ export const MIGRATIONS: readonly Migration[] = [
   // serving until it is added again. `PluginRecords` is the only writer; no
   // published view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "plugins", "registry", "TEXT"),
+  // A message the captain spoke on a call (docs/live-voice.md): 1 on a spoken
+  // message, null on every existing row, which reads typed. `AskStore` is the
+  // only writer; no published view reads it. Dropping the column reverses it.
+  (db) => addColumn(db, "captain_asks", "spoken", "INTEGER"),
 ];

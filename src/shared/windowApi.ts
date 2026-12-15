@@ -112,6 +112,7 @@ import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
 import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from "./keyboard";
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
+import type { CallLive, CallStarted, LiveVoiceSet, LiveVoiceView } from "./liveVoice";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
 import type { ManagedPolicy } from "./managedPolicy";
@@ -1145,6 +1146,11 @@ export type FirstmateApi = {
     removeDecisionKey: (id: DecisionModelId) => Promise<DecisionsView>;
     /** One decision model use switched; `approve` only after the person agreed in the consent dialog. */
     setDecisionUse: (request: DecisionUseRequest) => Promise<DecisionsView>;
+    /** Live voice models (docs/live-voice.md): the pick and the list; the Gemini key is write-only. */
+    liveVoice: () => Promise<LiveVoiceView>;
+    setLiveVoice: (sent: LiveVoiceSet) => Promise<LiveVoiceView>;
+    setLiveVoiceKey: (key: string) => Promise<LiveVoiceView>;
+    removeLiveVoiceKey: () => Promise<LiveVoiceView>;
   };
   update: {
     status: () => Promise<UpdateStatus>;
@@ -1250,6 +1256,17 @@ export type FirstmateApi = {
     warmUp: () => Promise<{ ok: true }>;
     transcribe: (audio: Float32Array) => Promise<{ text: string }>;
     onProgress: (listener: (progress: VoiceDownloadProgress) => void) => () => void;
+    /**
+     * A call with the first mate (docs/live-voice.md): it starts on the
+     * picked live voice model with the card in front, hears this window's
+     * speech, and says its state and the voice's speech on `onCall`.
+     */
+    callStart: (input: { cardId?: string }) => Promise<CallStarted>;
+    /** A piece of the captain's speech, 16 kHz 16-bit mono as base64. */
+    callAudio: (callId: string, pcm: string) => Promise<{ ok: true }>;
+    callCard: (callId: string, cardId: string | null) => Promise<{ ok: true }>;
+    callEnd: (callId: string) => Promise<{ ok: true }>;
+    onCall: (listener: (live: CallLive) => void) => () => void;
   };
   auth: {
     providers: () => Promise<ProviderView[]>;

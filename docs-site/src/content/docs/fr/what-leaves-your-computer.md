@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Avec une clé Google AI Studio de l’offre gratuite, Google peut utiliser ce qu
 Les conditions de Google pour une clé payante sont différentes.
 Si le modèle ne peut pas répondre, vos propres modèles répondent à sa place.
 Désactivez-le ou retirez-le au même endroit.
+
+## Un appel avec votre second {#a-call-with-your-first-mate}
+
+Un appel va au modèle de voix en direct que vous avez choisi dans Réglages → **Intelligence** → **Modèles** → **Voix en direct** : Grok Voice vers xAI grâce à votre abonnement Grok, ou un modèle en direct de Gemini vers Google avec votre clé Gemini.
+Rien ne part tant que vous ne lancez pas d’appel, sauf un court appel de test avec des mots fixes quand vous choisissez un modèle.
+Pendant un appel, votre voix, le titre, les mots et les choix de la carte devant vous, ainsi que les réponses parlées de votre second vont à ce modèle.
+Vos paroles et ses réponses sont gardées dans votre conversation sous forme de texte ; le son n’est jamais conservé sur votre ordinateur.
+La clé Gemini reste dans [Secrets](/fr/secrets/), et Infinitary ne l’envoie qu’à Google, pour lister ses modèles en direct et ouvrir chaque appel.
 
 ## Les rapports d’utilisation de votre entreprise {#your-companys-usage-reporting}
 

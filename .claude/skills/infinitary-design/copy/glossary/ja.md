@@ -41,6 +41,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | builder (the crewmate whose change a review reads) | ビルダー | The crewmate whose change a review reads; ビルダーのプロバイダー. |
 | built in place | その場で作成 | Delivery with no branch or pull request. |
 | Calendar, Drive, Docs, Sheets (Google's products) | カレンダー、ドライブ、ドキュメント、スプレッドシート | Google's own Japanese names; Gmail stays Gmail. |
+| call (a voice call with the first mate) | 通話 | Kept apart from 呼び出し, one request an integration sends. |
 | call (one request an integration action sends) | 呼び出し | 「呼び出しを停止」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 一等航海士を実行できる; 一等航海士を実行している | Same verb as the runner's fixed reason. |
 | captain | 船長 | The usual word for a ship's captain, used as a form of address (「ようこそ、船長」). |
@@ -130,6 +131,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | level (a model's level; also "slot") | レベル | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
 | link (to add a device) | リンク | The one-time link that adds a computer or phone. |
 | live validation | 実地検証 | Trying the change for real; kept apart from チェック. |
+| live voice / live voice model | ライブ音声 / ライブ音声モデル | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | local merge | ローカルマージ | Delivery pill. |
 | log (a check's kept output) | ログ | Plain loanword, distinct from the record, 記録. |
 | log in (to a computer's user account) | ログイン | Kept apart from サインイン, which is for services. |

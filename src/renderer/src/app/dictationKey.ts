@@ -1,5 +1,6 @@
 import { dictationKeyHoldsShortcuts } from "@shared/dictation";
 import { flushSync } from "react-dom";
+import { useCallStore } from "../call/callController";
 import { useShellStore } from "./store";
 
 /** A press released sooner is a tap; one held this long is a hold. */
@@ -80,6 +81,8 @@ export function followDictationKey(): () => void {
     }
     if (event.code !== store.dictation.key) return;
     event.preventDefault();
+    // A call listens already: the key is left to the call's own controls.
+    if (useCallStore.getState().state !== "idle") return forget();
     if (event.repeat || press !== null) return;
     press = {
       at: performance.now(),

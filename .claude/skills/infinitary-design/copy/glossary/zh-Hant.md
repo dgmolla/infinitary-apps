@@ -44,6 +44,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | builder (the crewmate whose change a review reads) | 建置者 | The crewmate whose change a review reads; 建置者的供應商. |
 | built in place | 就地建置 | Taiwan writes 建置 for build, not 構建. |
 | Calendar, Drive, Docs, Sheets (Google's products) | 日曆、雲端硬碟、文件、試算表 | Google's own Taiwan names; Gmail stays Gmail. |
+| call (a voice call with the first mate) | 通話 | Kept apart from 呼叫, one request an integration sends. |
 | call (one request an integration action sends) | 呼叫 | 「停止了這次呼叫」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
 | captain | 船長 | The usual title a crew uses for a ship's captain; also the welcome's form of address. |
@@ -124,6 +125,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | level (a model's level; also "slot") | 等級 | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
 | link (to add a device) | 連結 | The one-time link that adds a computer or phone. |
 | live validation | 實際驗證 | Trying the change for real; kept apart from the checks. |
+| live voice / live voice model | 即時語音 / 即時語音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | local merge | 本機合併 | Taiwan writes 本機, not 本地. |
 | log (a check's kept output) | 日誌 | Distinct from the record, 紀錄. |
 | loopback (a computer's own network address) | 回送介面 | Windows' own Taiwan word; the computer's own network address. |

@@ -19,6 +19,8 @@
   "commandBrowserControlWords": "引き渡し, 引き継ぐ, 戻す, ブラウザ",
   "commandBrowserPage": "ブラウザのページへ移動",
   "commandBrowserPageWords": "ページ, ブラウザ, 戻る, フォーカス",
+  "commandCallToggle": "一等航海士に電話をかける、または通話を終了",
+  "commandCallToggleWords": "音声, 話す, 電話, しゃべる, 切る",
   "commandCancel": "キャンセル",
   "commandCancelWords": "エスケープ, 閉じる, 戻る",
   "commandCardsChoice1": "推奨の選択肢を押す",

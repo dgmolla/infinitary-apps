@@ -19,6 +19,8 @@
   "commandBrowserControlWords": "넘겨주기, 가져오기, 돌려주기, 브라우저",
   "commandBrowserPage": "브라우저 페이지로 이동",
   "commandBrowserPageWords": "페이지, 브라우저, 돌아가기, 포커스",
+  "commandCallToggle": "일등항해사에게 전화하거나 통화 끝내기",
+  "commandCallToggleWords": "음성, 대화, 전화, 말하기, 끊기",
   "commandCancel": "취소",
   "commandCancelWords": "나가기, 닫기, 뒤로",
   "commandCardsChoice1": "추천 선택지 누르기",

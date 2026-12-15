@@ -83,6 +83,14 @@ export const GUIDANCE_MARK_WORDS = guidanceMarkWords("tools");
 export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
 
 /**
+ * The line under words the captain spoke on a call (docs/live-voice.md):
+ * the call's voice speaks the reply aloud as the first mate, and an action
+ * the core keeps for the captain's own typed words still needs them.
+ */
+export const SPOKEN_ON_A_CALL_NOTE =
+  "Spoken on a call with the captain, as a transcript of their speech: your reply's words are spoken aloud to them in your voice. Act on these words as the captain's message, except an action that needs their own typed words, which you ask for on a card. Answer every spoken message since your last reply in one or two short sentences for the ear, with no list, link or markup; anything longer, or a choice, goes on a card the captain can see.";
+
+/**
  * The line under the captain's words when their first word is `/feedback`
  * (docs/feedback.md): a typed feedback request, whichever field it came
  * from, which the Feedback runbook tells the first mate how to carry out.
@@ -140,6 +148,8 @@ type CarrierFacts =
       tagSuggestion?: TagSuggestionFacts;
       /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
       place?: CaptainInputPlace;
+      /** Spoken on a call with the first mate (docs/live-voice.md). */
+      spoken?: true;
     }
   | {
       /** Guidance whose pictures a legacy durable copy could not keep, and says so. */
@@ -285,6 +295,7 @@ export function captainTurn(
   through?: Through,
   tagSuggestion?: TagSuggestionFacts,
   place?: CaptainInputPlace,
+  spoken?: true,
 ): TypedWake {
   return {
     facts: {
@@ -296,6 +307,7 @@ export function captainTurn(
       ...(through ? { through } : {}),
       ...(tagSuggestion ? { tagSuggestion } : {}),
       ...(place ? { place } : {}),
+      ...(spoken ? { spoken } : {}),
     },
   };
 }
@@ -354,7 +366,7 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
   "captain-turn": (facts) =>
     `[user]\n${typedWords(facts.words)}${facts.imagesDropped ? `\n\n${ATTACHMENTS_DROPPED_NOTE}` : ""}${
       facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
-    }${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
+    }${facts.spoken ? `\n\n(${SPOKEN_ON_A_CALL_NOTE})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
     }${
       (facts.attachments?.length ?? 0) > TURN_IMAGES_MAX

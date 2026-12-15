@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore }
 import { mainMessageRefusal } from "../app/composer";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
+import { useCallStore } from "../call/callController";
 import { useCardSound } from "../cards/playingSound";
 import { onReducedMotionChange, prefersReducedMotion } from "../character/reducedMotion";
 import { IconButton } from "../design";
@@ -114,7 +115,8 @@ export function AmbientSoundControl() {
   const setVolume = useShellStore((s) => s.setAmbientVolume);
   const recording = useShellStore((s) => s.recording);
   const sound = useCardSound((s) => s.playing || s.demo);
-  const hushed = !off && (recording || sound);
+  const onCall = useCallStore((s) => s.state !== "idle");
+  const hushed = !off && (recording || sound || onCall);
   const error = useShellStore((s) =>
     s.appearanceError?.choice === "ambientMusic" ||
     s.appearanceError?.choice === "ambientVolume" ||

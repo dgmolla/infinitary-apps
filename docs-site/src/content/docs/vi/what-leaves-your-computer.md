@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Với khóa Google AI Studio gói miễn phí, Google có thể dùng nội dung
 Điều khoản của Google cho khóa trả phí thì khác.
 Nếu mô hình không trả lời được, các mô hình của chính bạn sẽ trả lời thay.
 Tắt hoặc gỡ nó ngay tại cùng chỗ đó.
+
+## Cuộc gọi với thuyền phó {#a-call-with-your-first-mate}
+
+Một cuộc gọi đi tới mô hình giọng nói trực tiếp bạn đã chọn trong Cài đặt → **Trí tuệ** → **Mô hình** → **Giọng nói trực tiếp**: Grok Voice tới xAI qua gói đăng ký Grok của bạn, hoặc một mô hình trực tiếp của Gemini tới Google bằng khóa Gemini của bạn.
+Không có gì được gửi đi cho đến khi bạn bắt đầu một cuộc gọi, ngoài một cuộc gọi thử ngắn với những lời cố định khi bạn chọn một mô hình.
+Trong khi cuộc gọi diễn ra, giọng nói của bạn, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó được gửi tới mô hình đó.
+Lời của bạn và câu trả lời của thuyền phó được giữ trong cuộc trò chuyện dưới dạng văn bản; âm thanh không bao giờ được giữ trên máy tính của bạn.
+Khóa Gemini ở lại trong [Bí mật](/vi/secrets/), và Infinitary chỉ gửi nó tới Google, để liệt kê các mô hình trực tiếp của Google và để mở từng cuộc gọi.
 
 ## Báo cáo mức sử dụng của công ty bạn {#your-companys-usage-reporting}
 

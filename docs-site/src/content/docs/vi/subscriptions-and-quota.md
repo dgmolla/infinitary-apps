@@ -48,6 +48,8 @@ source:
     "10c7499e6c2c21a0"
   "#image-generation":
     "c71828a1d99f3fb1"
+  "#live-voice":
+    "76501ba4043e9f77"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Gói đăng ký và hạn mức
@@ -430,6 +432,21 @@ Gói Codex Free không tạo hình ảnh, và khi hạn mức của một gói �
 Thủy thủ đoàn chỉ tạo hình ảnh bằng Grok khi đồng hồ Grok còn hiển thị tín dụng dùng chung.
 Tắt một công tắc thì thủy thủ đoàn không tạo hình ảnh bằng mục đó nữa.
 Tab tới từng công tắc, và Space bật hoặc tắt nó.
+
+## Giọng nói trực tiếp {#live-voice}
+
+Dưới **Trí tuệ**, **Mô hình** kết thúc bằng **Giọng nói trực tiếp**: mô hình mà thuyền phó dùng để nói khi bạn [gọi cho thuyền phó](/vi/the-first-mate/#talk-on-a-call).
+Mục này liệt kê mọi mô hình giọng nói trực tiếp mà các đăng nhập của bạn tới được:
+
+- **Grok Voice** hiện khi có một gói đăng ký Grok được kết nối trên máy tính này, và mỗi cuộc gọi tính vào hạn mức của gói.
+- Các mô hình trực tiếp của **Gemini** hiện khi bạn thêm một khóa API Gemini bằng **Thêm khóa Gemini** trong menu của hàng. Infinitary giữ khóa trong [Bí mật](/vi/secrets/) và liệt kê các mô hình trực tiếp mà Google cung cấp cho khóa đó. Google tính phí mỗi cuộc gọi vào tài khoản của khóa.
+
+Chọn **Mô hình giọng nói trực tiếp** trong menu của hàng rồi chọn một mô hình.
+Lần đầu bạn chọn một mô hình của Grok hoặc của Google, một màn hình phê duyệt cho biết một cuộc gọi gửi đi những gì và tốn bao nhiêu, và **Bật** chấp nhận nó.
+Sau đó Infinitary thực hiện một cuộc gọi thử ngắn với những lời cố định, và chỉ giữ mô hình nếu nó vừa nói vừa yêu cầu làm một việc gì đó.
+Nếu cuộc gọi thử thất bại, hàng đó cho biết lý do và giữ mô hình bạn đã có.
+**Tắt cuộc gọi** trong cùng menu sẽ quên lựa chọn.
+Số phút gọi được tính trong **Sử dụng** như công việc của thủy thủ đoàn.
 
 ## Cuộc trò chuyện dài {#long-conversations}
 

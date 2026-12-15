@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Google AI Studio の無料枠のキーでは、Google が送られた内容を�
 課金されるキーについての Google の条件は異なります。
 モデルが答えられないときは、代わりにあなた自身のモデルが答えます。
 オフにする操作も削除も、同じ場所でできます。
+
+## 一等航海士との通話 {#a-call-with-your-first-mate}
+
+通話は、設定 → **インテリジェンス** → **モデル** → **ライブ音声** で選んだライブ音声モデルへ送られます。Grok Voice なら Grok のサブスクリプションを通じて xAI へ、Gemini のライブモデルなら Gemini キーを使って Google へ送られます。
+通話を始めるまでは何も送られません。例外は、モデルを選んだときに決まった言葉で行う短いテスト通話一回だけです。
+通話中は、あなたの声、目の前にあるカードのタイトル・文面・選択肢、一等航海士が声で返す答えがそのモデルへ送られます。
+あなたの言葉とその答えはテキストとして会話に残ります。音声がコンピューターに保存されることはありません。
+Gemini キーは[シークレット](/ja/secrets/)に残り、Infinitary はそれを Google にだけ送ります。ライブモデルの一覧を取るときと、通話を開くたびです。
 
 ## 会社の使用量レポート {#your-companys-usage-reporting}
 

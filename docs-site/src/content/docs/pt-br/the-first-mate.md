@@ -14,6 +14,8 @@ source:
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#talk-on-a-call":
+    "3d26d463e8199b30"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -92,6 +94,17 @@ No Linux e no Windows, a tecla é o Ctrl direito.
 O que você diz vira texto no seu próprio computador, e você pode editá-lo antes de enviar.
 Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o Infinitary continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
 Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral](/pt-br/settings/#general).
+
+### Falar em uma ligação {#talk-on-a-call}
+
+Você também pode ter uma conversa falada com o seu imediato, como em uma ligação telefônica.
+Primeiro escolha a voz em que ele fala, em **Voz ao vivo** em [Ajustes → Inteligência](/pt-br/subscriptions-and-quota/#live-voice).
+Depois pressione ⌥⌘C para ligar, e ⌥⌘C de novo para desligar; **Ligar para seu imediato ou encerrar a ligação** na busca de comandos faz o mesmo.
+O seu imediato ouve você, responde em voz alta e sabe qual cartão está na sua frente.
+Quando você pede que algo seja feito, ele faz como faria para uma mensagem digitada, e avisa quando terminar.
+Tudo o que for longo, e qualquer escolha, ele coloca em um cartão para você ler.
+Uma ação que espera o seu próprio clique, como uma mesclagem, continua esperando por ele no seu cartão.
+As suas palavras em uma ligação entram na sua conversa como texto, marcadas como faladas. O som em si nunca é guardado.
 
 ### Responder em um cartão {#answer-it-on-a-card}
 

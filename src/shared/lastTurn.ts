@@ -62,6 +62,8 @@ export const lastRoundSchema = z.object({
   reply: lastTurnReplySchema.nullable(),
   /** The message came from the captain's own command, `infinitary-axi`, not the window. */
   through: throughSchema.optional(),
+  /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+  spoken: z.literal(true).optional(),
   /** The message's id, which a take back names; absent from an older core. */
   askId: z.string().optional(),
   /**

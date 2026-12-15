@@ -551,6 +551,11 @@ export function hermeticEnv(input: {
     // So do the searches with a service the person adds, and its key with them.
     INFINITARY_BRAVE_SEARCH_URL: "http://127.0.0.1:9/res/v1/web/search",
     INFINITARY_EXA_SEARCH_URL: "http://127.0.0.1:9/search",
+    // A call's live voice and a Gemini key's model list go to the same
+    // unused port, never to xAI or Google; a spec that holds a call names
+    // the stand-in voice in `env` (docs/live-voice.md, "Stand-ins").
+    INFINITARY_LIVE_VOICE_GROK_URL: "ws://127.0.0.1:9/v1/realtime",
+    INFINITARY_LIVE_VOICE_GEMINI_URL: "http://127.0.0.1:9",
     // Only an explicit Chrome trial may use an installed browser.
     INFINITARY_TASK_BROWSER_ENGINE:
       process.env.INFINITARY_TASK_BROWSER_ENGINE === "chrome" ? "chrome" : "built-in",

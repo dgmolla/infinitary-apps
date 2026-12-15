@@ -172,6 +172,11 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   // and whether someone is at its computer.
   "inf:window:front",
   "inf:window:someone-here",
+  // A call is the window's that started it: its voice and state go back there alone.
+  "inf:call:start",
+  "inf:call:audio",
+  "inf:call:card",
+  "inf:call:end",
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
@@ -180,6 +185,8 @@ const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
 const WINDOW_ONLY = "Only a window says whether it is in front or someone is at its computer.";
+// i18n-exempt: a refusal only a hand-made call meets; a window's own connection names it
+const CALL_WINDOW_ONLY = "Only a window holds a call: it plays the voice and hears the microphone.";
 
 function refuse(words: string): () => never {
   return () => {
@@ -953,6 +960,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:update:hold": refuse(OWN_WINDOW_ONLY),
     "inf:window:front": refuse(WINDOW_ONLY),
     "inf:window:someone-here": refuse(WINDOW_ONLY),
+    "inf:call:start": refuse(CALL_WINDOW_ONLY),
+    "inf:call:audio": refuse(CALL_WINDOW_ONLY),
+    "inf:call:card": refuse(CALL_WINDOW_ONLY),
+    "inf:call:end": refuse(CALL_WINDOW_ONLY),
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),
@@ -1259,6 +1270,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:decisions:key:remove": (id) => services.decisions.removeKey(id),
 
+    // Live voice models (docs/live-voice.md): as with Decisions, the key has
+    // its own write-only call and nothing here returns it.
+    "inf:settings:live-voice": async () => {
+      await services.liveVoice.refreshGemini();
+      return services.liveVoice.view();
+    },
+    "inf:settings:live-voice:set": (sent) => services.liveVoice.set(sent),
+    "inf:live-voice:key:set": (key) => services.liveVoice.setKey(key),
+    "inf:live-voice:key:remove": () => services.liveVoice.removeKey(),
+
     "inf:decisions:use:set": (request) => {
       const view = services.decisions.setUse(request);
       services.eventScreenOffer?.turnedOn();
@@ -1522,6 +1543,27 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // An Update now from an older window, its second argument, waits as Update does.
       const [step] = parseInvokeRequest("inf:update:hold", rawArgs);
       return updateHold(viewer, step);
+    }
+    if (channel === "inf:call:start") {
+      const [input] = parseInvokeRequest("inf:call:start", rawArgs);
+      const hear = viewer.hear;
+      if (!hear) return { started: false, reason: "failed" };
+      return services.calls.start(input, { hear, onGone: (listener) => viewer.onGone(listener) });
+    }
+    if (channel === "inf:call:audio") {
+      const [callId, pcm] = parseInvokeRequest("inf:call:audio", rawArgs);
+      services.calls.audio(callId, pcm);
+      return { ok: true };
+    }
+    if (channel === "inf:call:card") {
+      const [callId, cardId] = parseInvokeRequest("inf:call:card", rawArgs);
+      services.calls.card(callId, cardId ?? undefined);
+      return { ok: true };
+    }
+    if (channel === "inf:call:end") {
+      const [callId] = parseInvokeRequest("inf:call:end", rawArgs);
+      services.calls.end(callId, "hung-up");
+      return { ok: true };
     }
     if (channel === "inf:window:front" || channel === "inf:window:someone-here") {
       const [said] = parseInvokeRequest(channel, rawArgs);

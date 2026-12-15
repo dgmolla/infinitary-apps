@@ -380,6 +380,21 @@ Your crew makes Grok pictures only while the Grok meter shows shared credits lef
 Turn a switch off and your crew makes no pictures with it.
 Tab reaches each switch, and Space turns it on or off.
 
+## Live voice
+
+Under **Intelligence**, **Models** ends with **Live voice**: the model your first mate talks in when you [call it](/the-first-mate/#talk-on-a-call).
+It lists every live voice model your sign-ins reach:
+
+- **Grok Voice** shows while a Grok subscription is connected on this computer, and each call counts on its allowance.
+- **Gemini** live models show once you add a Gemini API key with **Add a Gemini key** in the row's menu. Infinitary keeps the key in [Secrets](/secrets/) and lists the live models Google offers that key. Google bills each call to the key's account.
+
+Choose **Live voice models** in the row's menu and pick one.
+The first time you pick a model from Grok or from Google, an approval screen says what a call sends and what it costs, and **Turn on** accepts it.
+Infinitary then holds one short test call with fixed words, and keeps the model only if it both spoke and asked to do something.
+If the test call fails, the row says why and keeps the model you had.
+**Turn calls off** in the same menu forgets the pick.
+Call minutes count under **Usage** like your crew's work.
+
 ## Long conversations
 
 When a conversation grows long, your first mate and crew summarize it and carry on from the summary, so each message costs less and still fits the model.

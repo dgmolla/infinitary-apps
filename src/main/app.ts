@@ -72,6 +72,7 @@ import {
   START_HERE_ARG,
   startedHere,
 } from "./besideRun";
+import { callsHere } from "./callsHere";
 import { type CardOverlayHost, cardOverlayAbsence, startCardOverlay } from "./cardOverlayWindow";
 import { disableChromiumFeatures } from "./chromiumFeatures";
 import { commandStarter, letViewAgentGo, moveLoginToCommand } from "./commandStarter";
@@ -1274,7 +1275,12 @@ export async function startApp(
       });
       if (besideRun && starter)
         void moveLoginToCommand(starter, host.presence, commandStart ?? Promise.resolve(true));
-      configurePermissions(session.defaultSession, rendererSource, () => shell.dictationEnabled());
+      configurePermissions(
+        session.defaultSession,
+        rendererSource,
+        // A call hears the microphone too, wherever the first mate lives (docs/live-voice.md).
+        () => shell.dictationEnabled() || callsHere.live,
+      );
       // A folder that moved to Infinitary, or one a move holds, is never opened
       // here: nothing is started on it (./savedDataRefusal.ts).
       const startOver = resets.withoutFirstMate(secrets?.authentication);

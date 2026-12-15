@@ -19,6 +19,8 @@
   "commandBrowserControlWords": "devolver, tomar, control, navegador",
   "commandBrowserPage": "Ir a la página del navegador",
   "commandBrowserPageWords": "página, navegador, volver, foco",
+  "commandCallToggle": "Llamar a tu primer oficial o colgar",
+  "commandCallToggleWords": "voz, hablar, teléfono, conversar, colgar",
   "commandCancel": "Cancelar",
   "commandCancelWords": "escape, cerrar, volver, atrás",
   "commandCardsChoice1": "Presionar la opción recomendada",

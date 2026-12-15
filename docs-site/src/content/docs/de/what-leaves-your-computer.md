@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Bei einem Schlüssel von Google AI Studio im kostenlosen Kontingent darf Google 
 Für einen kostenpflichtigen Schlüssel gelten andere Bedingungen von Google.
 Kann das Modell nicht antworten, antworten stattdessen deine eigenen Modelle.
 Schalte es am selben Ort aus oder entferne es.
+
+## Ein Anruf mit deinem ersten Offizier {#a-call-with-your-first-mate}
+
+Ein Anruf geht an das Live-Sprachmodell, das du unter Einstellungen → **Intelligenz** → **Modelle** → **Live-Sprache** gewählt hast: Grok Voice über dein Grok-Abo an xAI oder ein Gemini-Live-Modell mit deinem Gemini-Schlüssel an Google.
+Nichts geht hinaus, bis du einen Anruf startest, abgesehen von einem kurzen Testanruf mit festen Worten, wenn du ein Modell wählst.
+Während eines Anrufs gehen deine Sprache, Titel, Worte und Auswahlmöglichkeiten der Karte, die du vor dir hast, und die gesprochenen Antworten deines ersten Offiziers an dieses Modell.
+Deine Worte und seine Antworten bleiben als Text in deiner Unterhaltung; der Ton wird nie auf deinem Computer gespeichert.
+Der Gemini-Schlüssel bleibt in [Geheimnisse](/de/secrets/), und Infinitary sendet ihn nur an Google, um dessen Live-Modelle aufzulisten und jeden Anruf zu öffnen.
 
 ## Die Nutzungsberichte deiner Firma {#your-companys-usage-reporting}
 

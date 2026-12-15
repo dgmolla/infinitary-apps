@@ -17,6 +17,7 @@ import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
 import { DecisionsGroup } from "./DecisionsGroup";
+import { LiveVoiceGroup } from "./LiveVoiceGroup";
 import { ModelLevels } from "./ModelLevels";
 import { MODELS_WORDS } from "./modelsWords";
 import { SettingError } from "./settingRows";
@@ -252,6 +253,7 @@ export function ModelsSection({
               onSetDecisionUse={onSetDecisionUse}
             />
           )}
+          <LiveVoiceGroup />
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <Button
               ref={resetButton}

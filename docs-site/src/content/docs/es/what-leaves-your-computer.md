@@ -16,6 +16,8 @@ source:
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
     "5207ca13856898d0"
+  "#a-call-with-your-first-mate":
+    "a693b8f522b860cf"
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
@@ -102,6 +104,14 @@ Con una clave de Google AI Studio del nivel gratuito, Google puede usar lo que s
 Las condiciones de Google para una clave de pago son distintas.
 Si el modelo no puede responder, responden en su lugar tus propios modelos.
 Desactívalo o quítalo en el mismo lugar.
+
+## Una llamada con tu primer oficial {#a-call-with-your-first-mate}
+
+Una llamada va al modelo de voz en vivo que elegiste en Configuración → **Inteligencia** → **Modelos** → **Voz en vivo**: Grok Voice a xAI a través de tu suscripción de Grok, o un modelo en vivo de Gemini a Google con tu clave de Gemini.
+No sale nada hasta que empiezas una llamada, salvo una breve llamada de prueba con palabras fijas cuando eliges un modelo.
+Mientras hay una llamada en curso, tu voz, el título, las palabras y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a ese modelo.
+Tus palabras y sus respuestas se guardan en tu conversación como texto; el sonido nunca se guarda en tu computadora.
+La clave de Gemini se queda en [Secretos](/es/secrets/), e Infinitary la envía solo a Google, para enumerar sus modelos en vivo y para abrir cada llamada.
 
 ## Los informes de uso de tu empresa {#your-companys-usage-reporting}
 

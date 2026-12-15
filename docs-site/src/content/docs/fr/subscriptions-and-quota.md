@@ -48,6 +48,8 @@ source:
     "10c7499e6c2c21a0"
   "#image-generation":
     "c71828a1d99f3fb1"
+  "#live-voice":
+    "76501ba4043e9f77"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abonnements et allocation
@@ -430,6 +432,21 @@ Les forfaits Free de Codex ne créent pas d’images, et une fois l’allocation
 Votre équipage ne crée des images Grok que tant que la jauge Grok affiche des crédits partagés restants.
 Désactivez un interrupteur et votre équipage ne crée plus d’images avec lui.
 Tab atteint chaque interrupteur, et Espace l’active ou le désactive.
+
+## Voix en direct {#live-voice}
+
+Sous **Intelligence**, **Modèles** se termine par **Voix en direct** : le modèle dans lequel votre second parle quand vous [l’appelez](/fr/the-first-mate/#talk-on-a-call).
+Elle liste chaque modèle de voix en direct que vos connexions atteignent :
+
+- **Grok Voice** s’affiche tant qu’un abonnement Grok est connecté sur cet ordinateur, et chaque appel compte sur son allocation.
+- Les modèles en direct de **Gemini** s’affichent une fois que vous ajoutez une clé d’API Gemini avec **Ajouter une clé Gemini** dans le menu de la ligne. Infinitary garde la clé dans [Secrets](/fr/secrets/) et liste les modèles en direct que Google propose à cette clé. Google facture chaque appel au compte de la clé.
+
+Choisissez **Modèles de voix en direct** dans le menu de la ligne et choisissez-en un.
+La première fois que vous choisissez un modèle de Grok ou de Google, un écran d’approbation indique ce qu’un appel envoie et ce qu’il coûte, et **Activer** l’accepte.
+Infinitary passe alors un court appel de test avec des mots fixes, et ne garde le modèle que s’il a à la fois parlé et demandé à faire quelque chose.
+Si l’appel de test échoue, la ligne dit pourquoi et garde le modèle que vous aviez.
+**Désactiver les appels** dans le même menu oublie le choix.
+Les minutes d’appel comptent sous **Utilisation** comme le travail de votre équipage.
 
 ## Longues conversations {#long-conversations}
 

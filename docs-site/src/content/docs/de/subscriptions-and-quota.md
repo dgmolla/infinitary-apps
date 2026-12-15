@@ -48,6 +48,8 @@ source:
     "10c7499e6c2c21a0"
   "#image-generation":
     "c71828a1d99f3fb1"
+  "#live-voice":
+    "76501ba4043e9f77"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abos und Kontingent
@@ -430,6 +432,21 @@ Codex-Free-Tarife erstellen keine Bilder, und ist das Kontingent eines Tarifs au
 Deine Crew erstellt Grok-Bilder nur, solange die Grok-Anzeige noch geteiltes Guthaben zeigt.
 Schalte einen Schalter aus, und deine Crew erstellt damit keine Bilder.
 Tab erreicht jeden Schalter, und die Leertaste schaltet ihn ein oder aus.
+
+## Live-Sprache {#live-voice}
+
+Unter **Intelligenz** endet **Modelle** mit **Live-Sprache**: dem Modell, in dem dein erster Offizier spricht, wenn du [ihn anrufst](/de/the-first-mate/#talk-on-a-call).
+Es listet jedes Live-Sprachmodell, das deine Anmeldungen erreichen:
+
+- **Grok Voice** erscheint, solange auf diesem Computer ein Grok-Abo verbunden ist, und jeder Anruf zählt auf dessen Kontingent.
+- Live-Modelle von **Gemini** erscheinen, sobald du mit **Gemini-Schlüssel hinzufügen** im Menü der Zeile einen Gemini-API-Schlüssel hinzufügst. Infinitary bewahrt den Schlüssel in [Geheimnisse](/de/secrets/) auf und listet die Live-Modelle, die Google diesem Schlüssel anbietet. Google rechnet jeden Anruf über das Konto des Schlüssels ab.
+
+Wähl im Menü der Zeile **Live-Sprachmodelle** und such eines aus.
+Wählst du zum ersten Mal ein Modell von Grok oder von Google, sagt ein Bestätigungsbildschirm, was ein Anruf sendet und was er kostet, und **Einschalten** akzeptiert ihn.
+Infinitary führt dann einen kurzen Testanruf mit festen Worten und behält das Modell nur, wenn es sowohl gesprochen als auch darum gebeten hat, etwas zu tun.
+Schlägt der Testanruf fehl, sagt die Zeile, warum, und behält das Modell, das du hattest.
+**Anrufe ausschalten** im selben Menü vergisst die Auswahl.
+Anrufminuten zählen unter **Nutzung** wie die Arbeit deiner Crew.
 
 ## Lange Unterhaltungen {#long-conversations}
 

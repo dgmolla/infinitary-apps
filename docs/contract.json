@@ -1533,6 +1533,10 @@
                 "type": "string",
                 "const": "command"
               },
+              "spoken": {
+                "type": "boolean",
+                "const": true
+              },
               "askId": {
                 "type": "string"
               },
@@ -1618,6 +1622,10 @@
                       "through": {
                         "type": "string",
                         "const": "command"
+                      },
+                      "spoken": {
+                        "type": "boolean",
+                        "const": true
                       },
                       "askId": {
                         "type": "string"
@@ -1753,6 +1761,10 @@
                     "through": {
                       "type": "string",
                       "const": "command"
+                    },
+                    "spoken": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "takenBack": {
                       "type": "boolean",
@@ -72849,6 +72861,917 @@
         }
       }
     },
+    "inf:settings:live-voice": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "pick": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "xai",
+                      "gemini"
+                    ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "required": [
+                  "source",
+                  "model"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ready",
+              "unavailable"
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "xai",
+                    "gemini"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "refused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "source",
+                "model",
+                "name"
+              ]
+            }
+          },
+          "geminiKey": {
+            "type": "string",
+            "enum": [
+              "none",
+              "kept",
+              "rejected",
+              "unavailable"
+            ]
+          },
+          "approvals": {
+            "type": "object",
+            "properties": {
+              "xai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "approvalVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "check": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "passed"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "refused"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "unreachable"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "timeout",
+                      "sign-in",
+                      "limited",
+                      "network",
+                      "no-account"
+                    ]
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "pick",
+          "state",
+          "models",
+          "geminiKey",
+          "approvals",
+          "approvalVersion"
+        ]
+      }
+    },
+    "inf:settings:live-voice:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "pick": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "enum": [
+                          "xai",
+                          "gemini"
+                        ]
+                      },
+                      "model": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "model"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "approve": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "pick"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "pick": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "xai",
+                      "gemini"
+                    ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "required": [
+                  "source",
+                  "model"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ready",
+              "unavailable"
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "xai",
+                    "gemini"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "refused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "source",
+                "model",
+                "name"
+              ]
+            }
+          },
+          "geminiKey": {
+            "type": "string",
+            "enum": [
+              "none",
+              "kept",
+              "rejected",
+              "unavailable"
+            ]
+          },
+          "approvals": {
+            "type": "object",
+            "properties": {
+              "xai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "approvalVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "check": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "passed"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "refused"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "unreachable"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "timeout",
+                      "sign-in",
+                      "limited",
+                      "network",
+                      "no-account"
+                    ]
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "pick",
+          "state",
+          "models",
+          "geminiKey",
+          "approvals",
+          "approvalVersion"
+        ]
+      }
+    },
+    "inf:live-voice:key:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "pick": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "xai",
+                      "gemini"
+                    ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "required": [
+                  "source",
+                  "model"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ready",
+              "unavailable"
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "xai",
+                    "gemini"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "refused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "source",
+                "model",
+                "name"
+              ]
+            }
+          },
+          "geminiKey": {
+            "type": "string",
+            "enum": [
+              "none",
+              "kept",
+              "rejected",
+              "unavailable"
+            ]
+          },
+          "approvals": {
+            "type": "object",
+            "properties": {
+              "xai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "approvalVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "check": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "passed"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "refused"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "unreachable"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "timeout",
+                      "sign-in",
+                      "limited",
+                      "network",
+                      "no-account"
+                    ]
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "pick",
+          "state",
+          "models",
+          "geminiKey",
+          "approvals",
+          "approvalVersion"
+        ]
+      }
+    },
+    "inf:live-voice:key:remove": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "pick": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "xai",
+                      "gemini"
+                    ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "required": [
+                  "source",
+                  "model"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ready",
+              "unavailable"
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "xai",
+                    "gemini"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "refused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "source",
+                "model",
+                "name"
+              ]
+            }
+          },
+          "geminiKey": {
+            "type": "string",
+            "enum": [
+              "none",
+              "kept",
+              "rejected",
+              "unavailable"
+            ]
+          },
+          "approvals": {
+            "type": "object",
+            "properties": {
+              "xai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "approvalVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "check": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "passed"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "refused"
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "const": "unreachable"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "timeout",
+                      "sign-in",
+                      "limited",
+                      "network",
+                      "no-account"
+                    ]
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "pick",
+          "state",
+          "models",
+          "geminiKey",
+          "approvals",
+          "approvalVersion"
+        ]
+      }
+    },
+    "inf:call:start": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "cardId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "started": {
+                "type": "boolean",
+                "const": true
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "started",
+              "callId"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "started": {
+                "type": "boolean",
+                "const": false
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "hung-up",
+                  "no-model",
+                  "unavailable",
+                  "busy",
+                  "failed",
+                  "provider-closed",
+                  "listener-gone"
+                ]
+              }
+            },
+            "required": [
+              "started",
+              "reason"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:call:audio": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "maxLength": 42671
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:call:card": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:call:end": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
     "inf:knowledge:enabled": {
       "effect": "read",
       "reach": "views",
@@ -122855,7 +123778,8 @@
                   "enum": [
                     "usage-report",
                     "web-search",
-                    "decision-models"
+                    "decision-models",
+                    "live-voice"
                   ]
                 },
                 "unnamed": {
@@ -123716,7 +124640,8 @@
                   "enum": [
                     "usage-report",
                     "web-search",
-                    "decision-models"
+                    "decision-models",
+                    "live-voice"
                   ]
                 },
                 "unnamed": {
@@ -125059,7 +125984,8 @@
                   "enum": [
                     "usage-report",
                     "web-search",
-                    "decision-models"
+                    "decision-models",
+                    "live-voice"
                   ]
                 },
                 "unnamed": {
@@ -154663,6 +155589,10 @@
                                   "type": "string",
                                   "const": "command"
                                 },
+                                "spoken": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "askId": {
                                   "type": "string"
                                 },
@@ -161753,6 +162683,10 @@
               "through": {
                 "type": "string",
                 "const": "command"
+              },
+              "spoken": {
+                "type": "boolean",
+                "const": true
               },
               "askId": {
                 "type": "string"
@@ -180559,6 +181493,136 @@
           "data",
           "width",
           "height"
+        ]
+      }
+    },
+    "inf:call:live": {
+      "payload": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "state"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "connecting",
+                  "live",
+                  "ended"
+                ]
+              },
+              "ended": {
+                "type": "string",
+                "enum": [
+                  "hung-up",
+                  "no-model",
+                  "unavailable",
+                  "busy",
+                  "failed",
+                  "provider-closed",
+                  "listener-gone"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "state"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "audio"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "pcm": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "pcm"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "cut"
+              },
+              "callId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "callId"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "words"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "who": {
+                "type": "string",
+                "enum": [
+                  "captain",
+                  "first-mate"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "who",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "working"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "open": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "open"
+            ]
+          }
         ]
       }
     },

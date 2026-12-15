@@ -48,6 +48,8 @@ source:
     "10c7499e6c2c21a0"
   "#image-generation":
     "c71828a1d99f3fb1"
+  "#live-voice":
+    "76501ba4043e9f77"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Suscripciones y asignación
@@ -430,6 +432,21 @@ Los planes Free de Codex no crean imágenes, y cuando se agota la asignación de
 Tu tripulación crea imágenes con Grok solo mientras el medidor de Grok muestre créditos compartidos disponibles.
 Desactiva un interruptor y tu tripulación no crea imágenes con él.
 Tab llega a cada interruptor y Espacio lo activa o desactiva.
+
+## Voz en vivo {#live-voice}
+
+En **Inteligencia**, **Modelos** termina con **Voz en vivo**: el modelo con el que habla tu primer oficial cuando lo [llamas](/es/the-first-mate/#talk-on-a-call).
+Enumera cada modelo de voz en vivo al que llegan tus inicios de sesión:
+
+- **Grok Voice** aparece mientras haya una suscripción de Grok conectada en esta computadora, y cada llamada cuenta para su asignación.
+- Los modelos en vivo de **Gemini** aparecen cuando agregas una clave de API de Gemini con **Agregar una clave de Gemini** en el menú de la fila. Infinitary guarda la clave en [Secretos](/es/secrets/) y enumera los modelos en vivo que Google ofrece a esa clave. Google cobra cada llamada a la cuenta de la clave.
+
+Elige **Modelos de voz en vivo** en el menú de la fila y escoge uno.
+La primera vez que escoges un modelo de Grok o de Google, una pantalla de aprobación dice qué envía una llamada y cuánto cuesta, y **Activar** la acepta.
+Infinitary hace entonces una breve llamada de prueba con palabras fijas, y se queda con el modelo solo si habló y además pidió hacer algo.
+Si la llamada de prueba falla, la fila dice por qué y conserva el modelo que tenías.
+**Desactivar las llamadas** en el mismo menú olvida la elección.
+Los minutos de llamada cuentan en **Uso** como el trabajo de tu tripulación.
 
 ## Conversaciones largas {#long-conversations}
 
