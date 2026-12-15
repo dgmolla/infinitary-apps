@@ -232,6 +232,9 @@ class SettingsScript private constructor(
 
         @Volatile private var shared: SettingsScript? = null
 
+        /** The app's one runner once a window made it, for the journey, which reads it without setting its language. */
+        internal val running: SettingsScript? get() = shared
+
         /** The app's one runner, set to speak the language `context`'s strings name. */
         fun shared(context: Context): SettingsScript =
             (shared ?: synchronized(this) { shared ?: SettingsScript(context.applicationContext).also { shared = it } })

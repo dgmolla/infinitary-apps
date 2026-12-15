@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -64,6 +65,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -289,10 +291,10 @@ internal fun AutomationPage(page: PhoneAutomationPage, settings: PhoneSettings, 
         page.empty?.let { NoteLine(it, palette.muted, tag = "automation-empty") }
         if (page.rules.isNotEmpty()) {
             Rows(page.rules) { rule ->
-                RuleRow(rule, enabled = changes && rule.id !in changing, open = { open(rule.id) }) { action -> act(rule.id, action) }
+                RuleRow(rule, enabled = changes, open = { open(rule.id) }) { action -> act(rule.id, action) }
             }
             Row {
-                PhoneButton(page.pauseAll.label, enabled = canPauseAll, tag = "automation-pause-all") { if (canPauseAll) confirming = true }
+                PhoneButton(page.pauseAll.label, enabled = page.pauseAll.enabled && changes, tag = "automation-pause-all") { if (canPauseAll) confirming = true }
             }
         }
         ProblemLine(problem)
@@ -391,7 +393,7 @@ internal fun RulePage(page: PhoneRulePage, settings: PhoneSettings, changes: Boo
         Facts(page.facts, "rule")
         page.action?.let { action ->
             Row {
-                PhoneButton(action.label, primary = action.id != "pause", enabled = changes && page.id !in changing, tag = "rule-${action.id}") {
+                PhoneButton(action.label, primary = action.id != "pause", enabled = changes, tag = "rule-${action.id}") {
                     if (!changes || page.id in changing) return@PhoneButton
                     val commit = action.commit
                     when {
@@ -443,7 +445,7 @@ private fun RunRow(run: PhoneRulePage.Run, ledTo: String, open: Boolean, toggle:
         }
         if (open) {
             SelectionContainer {
-                Text(run.prompt, style = PhoneFonts.mono, color = palette.text,
+                Text(run.prompt, style = PhoneFonts.mono.ownDirection(), color = palette.text,
                     modifier = Modifier.fillMaxWidth().background(palette.surface, RoundedCornerShape(PhoneTheme.controlRadius)).padding(PhoneTheme.space3))
             }
         }
@@ -465,7 +467,7 @@ internal fun RuleReviewPage(page: PhoneRulePage, review: PhoneRulePage.Review, s
         Facts(review.facts, "review")
         Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             PhoneButton(review.back, tag = "review-back", onClick = back)
-            PhoneButton(review.turnOn, primary = true, enabled = canTurnOn, tag = "review-turn-on") {
+            PhoneButton(review.turnOn, primary = true, enabled = review.canTurnOn && changes, tag = "review-turn-on") {
                 if (canTurnOn) turnOn()
             }
         }
@@ -651,6 +653,8 @@ internal fun ProjectPage(project: PhoneProjectsPage.Project, settings: PhoneSett
     val scope = rememberCoroutineScope()
     val changing by settings.changing.collectAsState()
     val problem by settings.problem.collectAsState()
+    // Its controls stay on while a change is on its way, as a switch's do, so a keyboard's focus stays where it was;
+    // `configure` ignores a press until the computer answers.
     val canChange = changes && project.id !in changing
     fun configure(vararg patch: Pair<String, kotlinx.serialization.json.JsonElement>) {
         if (canChange) scope.launch { settings.configure(project.id, PhoneJson.obj(*patch)) }
@@ -659,7 +663,7 @@ internal fun ProjectPage(project: PhoneProjectsPage.Project, settings: PhoneSett
         Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             PageName(project.name)
             project.path?.let { path ->
-                SelectionContainer { Text(path, style = PhoneFonts.mono, color = palette.muted, modifier = Modifier.testTag("project-path")) }
+                SelectionContainer { Text(path, style = PhoneFonts.mono.ownDirection(), color = palette.muted, modifier = Modifier.testTag("project-path")) }
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
@@ -670,7 +674,7 @@ internal fun ProjectPage(project: PhoneProjectsPage.Project, settings: PhoneSett
                 val on = choice.value == project.delivery.value
                 Row(
                     Modifier.fillMaxWidth().semantics { selected = on }
-                        .clickable(enabled = canChange, role = Role.RadioButton) { if (!on) configure("delivery" to JsonPrimitive(choice.value)) }
+                        .clickable(enabled = changes, role = Role.RadioButton) { if (!on) configure("delivery" to JsonPrimitive(choice.value)) }
                         .heightIn(min = 48.dp).padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space3)
                         .testTag("project-delivery-${choice.value}"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -696,7 +700,7 @@ internal fun ProjectPage(project: PhoneProjectsPage.Project, settings: PhoneSett
         project.decisionCards?.let { cards ->
             Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
                 ChoiceHeading(cards.title, cards.description)
-                Pills(cards.choices, cards.value, enabled = canChange, tag = "project-decision-cards") { configure("decisionCards" to JsonPrimitive(it)) }
+                Pills(cards.choices, cards.value, enabled = changes, tag = "project-decision-cards") { configure("decisionCards" to JsonPrimitive(it)) }
                 Text(cards.consents, style = PhoneFonts.caption, color = palette.secondary)
             }
         }
@@ -704,15 +708,15 @@ internal fun ProjectPage(project: PhoneProjectsPage.Project, settings: PhoneSett
             ChoiceHeading(project.rigor.title, project.rigor.description)
             val fixed = project.rigor.fixed
             if (fixed != null) Text(fixed, style = PhoneFonts.callout, color = palette.muted)
-            else Pills(project.rigor.choices, project.rigor.value, enabled = canChange, tag = "project-rigor") { configure("rigor" to JsonPrimitive(it)) }
+            else Pills(project.rigor.choices, project.rigor.value, enabled = changes, tag = "project-rigor") { configure("rigor" to JsonPrimitive(it)) }
         }
-        project.cost?.let { cost -> CostLimit(project.id, cost, canChange, ::configure) }
+        project.cost?.let { cost -> CostLimit(project.id, cost, changes, canChange, ::configure) }
         ProblemLine(problem)
     }
 }
 
 @Composable
-private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, canChange: Boolean, configure: (Array<out Pair<String, kotlinx.serialization.json.JsonElement>>) -> Unit) {
+private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, changes: Boolean, canChange: Boolean, configure: (Array<out Pair<String, kotlinx.serialization.json.JsonElement>>) -> Unit) {
     val palette = LocalPalette.current
     var amount by rememberSaveable(id) { mutableStateOf(amountWords(cost.usd)) }
     var editing by remember { mutableStateOf(false) }
@@ -724,7 +728,7 @@ private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, canChange: Boole
     }
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
         ChoiceHeading(cost.title, cost.description)
-        Pills(cost.choices, cost.value, enabled = canChange, tag = "project-cost") { value ->
+        Pills(cost.choices, cost.value, enabled = changes, tag = "project-cost") { value ->
             val limit = when (value) {
                 "follow" -> JsonNull
                 "none" -> PhoneJson.obj("none" to JsonPrimitive(true))
@@ -737,12 +741,12 @@ private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, canChange: Boole
                 Text("$", style = PhoneFonts.body, color = palette.muted)
                 Box(Modifier.widthIn(max = 140.dp).onFocusChanged { editing = it.hasFocus }) {
                     PhoneField(
-                        amount, { amount = it }, cost.amountLabel, tag = "project-cost-field", singleLine = true, enabled = canChange,
+                        amount, { amount = it }, cost.amountLabel, tag = "project-cost-field", singleLine = true, enabled = changes,
                         keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal), onDone = ::save, label = cost.amountLabel,
                     )
                 }
                 Spacer(Modifier.weight(1f))
-                PhoneButton(cost.save, enabled = canChange && entered != null && entered != cost.usd, tag = "project-cost-save", onClick = ::save)
+                PhoneButton(cost.save, enabled = changes && entered != null && entered != cost.usd, tag = "project-cost-save", onClick = ::save)
             }
         }
     }
@@ -810,19 +814,32 @@ private fun SettingsSwitch(on: Boolean, enabled: Boolean, name: String, tag: Str
 
 /**
  * A short set of choices as one segmented control: a tap picks a choice, and from a keyboard the set is one stop whose
- * left and right arrows step the choice, the ends holding, as the theme tiles do.
+ * left and right arrows step the choice, the ends holding, as the theme tiles do. When a word would not fit its share
+ * of the row, as at large text sizes, the choices stack one a line and up and down step them too, leaving the set
+ * past its ends.
  */
 @Composable
 private fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = true, tag: String, choose: (String) -> Unit) {
     val palette = LocalPalette.current
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(PhoneTheme.controlRadius)
-    fun step(by: Int) {
+    val style = PhoneFonts.subheadline
+    val measurer = rememberTextMeasurer()
+    fun step(by: Int): Boolean {
         val index = choices.indexOfFirst { it.value == value }
-        choices.getOrNull(index + by)?.takeIf { index >= 0 && enabled }?.let { choose(it.value) }
+        val next = choices.getOrNull(index + by)?.takeIf { index >= 0 && enabled } ?: return false
+        choose(next.value)
+        return true
     }
-    Row(
-        Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(shape).background(palette.panel, shape)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // Side by side each choice gets an equal share, and a word wider than its share would break inside itself.
+        val inset = with(LocalDensity.current) { (2.dp * 2 + PhoneTheme.space2 * 2 * choices.size).roundToPx() }
+        val share = (constraints.maxWidth - inset) / choices.size.coerceAtLeast(1)
+        val bold = style.copy(fontWeight = FontWeight.Medium)
+        val stacked = choices.any { choice ->
+            choice.label.split(' ').any { word -> measurer.measure(word, bold, maxLines = 1, softWrap = false).size.width > share }
+        }
+        val frame = Modifier.fillMaxWidth().clip(shape).background(palette.panel, shape)
             .border(if (focused) 1.5.dp else 1.dp, if (focused) palette.accent else palette.line, shape)
             .onFocusChanged { focused = it.isFocused }
             .onKeyEvent { event ->
@@ -830,15 +847,17 @@ private fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = 
                 when (event.key) {
                     Key.DirectionLeft -> { step(-1); true }
                     Key.DirectionRight -> { step(1); true }
+                    Key.DirectionUp -> stacked && step(-1)
+                    Key.DirectionDown -> stacked && step(1)
                     else -> false
                 }
             }
-            .focusable().padding(2.dp).testTag(tag),
-    ) {
-        for (choice in choices) {
+            .focusable().padding(2.dp).testTag(tag)
+        @Composable
+        fun Pill(choice: PhoneChoice, size: Modifier) {
             val on = choice.value == value
             Box(
-                Modifier.weight(1f).fillMaxHeight().heightIn(min = 36.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius - 2.dp))
+                size.heightIn(min = 36.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius - 2.dp))
                     .background(if (on) palette.raised else Color.Transparent)
                     .focusProperties { canFocus = false }
                     .semantics { selected = on }
@@ -847,10 +866,12 @@ private fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = 
                     .padding(horizontal = PhoneTheme.space2, vertical = 6.dp).testTag("$tag-${choice.value}"),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(choice.label, style = PhoneFonts.subheadline.copy(fontWeight = if (on) FontWeight.Medium else FontWeight.Normal),
+                Text(choice.label, style = style.copy(fontWeight = if (on) FontWeight.Medium else FontWeight.Normal),
                     color = if (on) palette.text else palette.secondary, textAlign = TextAlign.Center)
             }
         }
+        if (stacked) Column(frame) { for (choice in choices) Pill(choice, Modifier.fillMaxWidth()) }
+        else Row(frame.height(IntrinsicSize.Min)) { for (choice in choices) Pill(choice, Modifier.weight(1f).fillMaxHeight()) }
     }
 }
 
@@ -875,7 +896,7 @@ private fun Facts(facts: List<PhoneFact>, name: String) {
         ) {
             Text(fact.term, style = PhoneFonts.caption, color = palette.secondary)
             if (fact.prompt == true) SelectionContainer {
-                Text(fact.value, style = PhoneFonts.mono, color = palette.text,
+                Text(fact.value, style = PhoneFonts.mono.ownDirection(), color = palette.text,
                     modifier = Modifier.fillMaxWidth().background(palette.surface, RoundedCornerShape(PhoneTheme.controlRadius)).padding(PhoneTheme.space3))
             } else for (line in fact.lines ?: listOf(fact.value)) Text(line, style = PhoneFonts.body, color = palette.text)
         }
