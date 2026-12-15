@@ -39,9 +39,10 @@ import androidx.compose.ui.window.DialogWindowProvider
 import kotlinx.coroutines.launch
 
 /**
- * A sheet, the fourth floating surface: Material 3's bottom sheet, which follows predictive back. Frosted, its window
- * blurs what lies behind it and its panel lets the blur through its tint; otherwise, and whenever Android turns window
- * blur off, it draws the solid panel. Escape from a keyboard closes it. A sheet with one thing to do (`onEnter`) does it on
+ * A sheet, the fourth floating surface: Material 3's bottom sheet. Frosted, its window blurs what lies behind it and its
+ * panel lets the blur through its tint; otherwise, and whenever Android turns window blur off, it draws the solid panel.
+ * Back goes to the content's own back first, such as a page's Back to Settings, and otherwise slides the sheet away.
+ * Escape from a keyboard closes it. A sheet with one thing to do (`onEnter`) does it on
  * Enter or Space while the sheet itself holds focus, as the iPhone's keyboard owner does on Your computer in the sample.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -62,12 +63,14 @@ fun PhoneSheet(
     val holds = remember { mutableStateOf(false) }
     // The sheet is a window of its own, so only its content reads the focus manager that moves among its stops.
     val inside = remember { mutableStateOf<FocusManager?>(null) }
+    val closing = rememberCoroutineScope()
+    fun close() { closing.launch { state.hide() }.invokeOnCompletion { onClose() } }
     ModalBottomSheet(
         onDismissRequest = onClose,
         sheetState = state,
         // On Android 13 and later the sheet's own Back runs ahead of the keyboard's and of every BackHandler in the sheet:
         // it hid the sheet while the keyboard stayed up, and left the sheet hidden when the content meant Back to go back
-        // a page. Back goes through the content's handlers instead, the sheet's own one closing it, as Escape does.
+        // a page. Back goes through the content's handlers instead, the sheet's own one sliding it away.
         properties = ModalBottomSheetProperties(shouldDismissOnBackPress = false),
         containerColor = if (frosted) palette.panel.copy(alpha = 0.78f) else palette.panel,
         contentColor = palette.text,
@@ -102,7 +105,7 @@ fun PhoneSheet(
         val scope = rememberCoroutineScope()
         val typing = WindowInsets.isImeVisible && holds.value && !itself.value
         LaunchedEffect(typing) { if (typing && state.hasPartiallyExpandedState) scope.launch { state.expand() } }
-        BackHandler(onBack = onClose)
+        BackHandler(onBack = ::close)
         SheetBlur(frosted)
         content()
     }

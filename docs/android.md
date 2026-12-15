@@ -370,7 +370,9 @@ The parent page reaches native code only through a web message listener (`WebVie
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Every WebView of the app shares one renderer process, and every page's client claims its end (`WebRenderer`), so a renderer Android ends never ends the app: a panel's page is drawn afresh as a page that stopped answering is, and card bodies and pictures are drawn afresh at once.
 A panel as tall as its drawing counts toward the GPU's limit on the frost as a card body does ("Floating surfaces").
-A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens the list for `general`, Appearance, Integrations while the computer's Google row shows, or Devices while its row shows; any other section, the computer's own pages (Automation among them) included, or a page whose row is hidden, opens nothing and answers false.
+A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens the list for `general`, Appearance, Integrations while the computer's Google row shows, Devices while its row shows, and the computer's own Projects, Intelligence (`subscriptions`), Runbooks, Usage and Automation, by the desktop's section ids (`PhoneSettingsPlace`).
+An item opens an automation's own page in Automation or a project's in Projects, and any other item, a kept job's included, is ignored; one of the computer's pages opened before Settings read it waits for its answer.
+Any other section, such as Secrets or a plugin's, a page whose row is hidden, or one of the computer's pages on the sample, opens nothing and answers false.
 
 ### Files a panel shows
 
@@ -403,7 +405,7 @@ The open page reads again when the computer comes into reach and once the comput
 On a phone the computer lets only read, and out of reach, every page shows with its switches and buttons off.
 Signing in, and making, changing or deleting, stay on the computer, and each page's last line says where.
 Intelligence and Usage only show; Automation's rows offer Pause, Resume and Turn on… with the computer's review, and Pause all asks first; Projects opens a project to where its changes go, whether merging asks first, its decision cards, its rigor and its cost limit; Runbooks has the computer's switch for each.
-Every row, button, switch and choice is a keyboard stop: the arrows and Tab move among them, Enter or Space presses one, the left and right arrows step a choice, an automation's Right reaches its button, and Escape or Back goes back one page.
+Every row, button, switch and choice is a keyboard stop: the arrows and Tab move among them, Enter or Space presses one, the left and right arrows step a choice (up and down too once a large text size stacks its options one a line), an automation's Right reaches its button, and Escape or Back goes back one page.
 `PhoneSettingsTest` checks, on a real session over a stand-in computer, that a phone that may only read or is out of reach sends no change from any page, and that each page keeps its last reading out of reach; the settings-pages journey drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`), on a phone and the tablet.
 
 #### Google in Settings
@@ -621,7 +623,7 @@ So every WebView reaches the frost from a layer of its own, which the frost copi
 A WebView taller than the GPU's largest texture fits no layer, so Home and Panels draw the solid panel while they keep a card body or a panel's page that tall (`PhoneGpu`).
 Both looks are pictured in the checks.
 A sheet that opens half way goes whole once the software keyboard comes up for a field in it (`PhoneSheet`), since the keyboard would otherwise cover its lower half; it stays whole when the keyboard leaves.
-Back on a sheet goes to the sheet's own back, such as a page's Back to Settings, before it closes the sheet: Material's sheet would close itself on Android 13 and later ahead of the software keyboard and the page, so `PhoneSheet` turns that off and closes the sheet itself.
+Back on a sheet goes to the sheet's own back, such as a page's Back to Settings, before it slides the sheet away: Material's sheet would close itself on Android 13 and later ahead of the software keyboard and the page, so `PhoneSheet` turns that off and hides the sheet itself.
 From the sheet itself a hardware keyboard's up or down arrow enters the sheet at its first stop, and a focused control that leaves, as a page's rows do when another page opens, hands the focus back to the sheet.
 A scroll by TalkBack or another accessibility service moves only Settings' page, never the sheet: Material hands a scroll past the top on to the sheet, which would drag it down, even off the screen.
 The app keeps Infinitary's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.

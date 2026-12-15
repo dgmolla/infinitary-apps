@@ -100,6 +100,7 @@ import androidx.compose.ui.zIndex
 import com.getinfinitary.kit.PhoneMessageHint
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneMessages
+import com.getinfinitary.kit.PhoneSettingsPlace
 import com.getinfinitary.kit.PhoneNotice
 import com.getinfinitary.kit.PhoneOwnThemes
 import com.getinfinitary.kit.PhoneReach
@@ -203,7 +204,7 @@ fun PhoneWorkspace(
     var homeCard by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     // The Settings page a panel's pointing opened Settings at.
-    var settingsAt by remember { mutableStateOf<String?>(null) }
+    var settingsAt by remember { mutableStateOf<PhoneSettingsPlace?>(null) }
     // Whether the window is wide, as the layout below last measured it: on a compact phone a record stays set while
     // Home is shown, and Back or Escape there must not close a record nobody can see.
     var wideWindow by remember { mutableStateOf(false) }
@@ -311,16 +312,21 @@ fun PhoneWorkspace(
             PhoneHome.GlanceOpening.Place.Home -> { record = null; tab = PhoneTab.Home }
         }
     }
-    // Android's Settings has its list, Appearance, Integrations and Devices among the desktop's sections; any other, or a
-    // page whose row is hidden, opens nothing.
-    panels.onSettings = { section ->
-        when {
-            section == "general" -> { settingsAt = null; sheet = PhoneSheet.Settings; true }
-            section == "appearance" && appearance != null -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
-            section == "integrations" && google?.state?.value?.read == true -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
-            section == "devices" -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
-            else -> false
+    // Android's Settings has the desktop's sections the iPhone's has (`PhoneSettingsPlace`); any other, a page whose row
+    // is hidden, or one of the computer's own pages on the sample, which answers none, opens nothing. One of the
+    // computer's pages opened before Settings read it waits for its answer.
+    panels.onSettings = { section, item ->
+        val place = PhoneSettingsPlace.of(section, item)
+        val opens = when (place?.section) {
+            null -> false
+            PhoneSettingsPlace.Section.General -> true
+            PhoneSettingsPlace.Section.Appearance -> appearance != null
+            PhoneSettingsPlace.Section.Integrations -> google?.state?.value?.read == true
+            PhoneSettingsPlace.Section.Devices -> true
+            else -> !session.isSample
         }
+        if (opens) { settingsAt = place; sheet = PhoneSheet.Settings }
+        opens
     }
     // Until the panels are read, a window made again on Panels keeps its tab rather than closing it on an empty list.
     val panelsShown = panels.available || (!panels.settled && (tab == PhoneTab.Panels || rail == PhoneTab.Panels))

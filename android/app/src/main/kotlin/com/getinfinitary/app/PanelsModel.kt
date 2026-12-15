@@ -104,8 +104,8 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
 
     /** Where a panel's pointing goes: Home's message box, Settings, a task's record, a card on Home. */
     var onDraft: (String) -> Unit = {}
-    /** Opens Settings at a section the phone has, answering whether it did. */
-    var onSettings: (String) -> Boolean = { false }
+    /** Opens Settings at a section the phone has, and the rule or project its item names, answering whether it did. */
+    var onSettings: (section: String, item: String?) -> Boolean = { _, _ -> false }
     var onTask: (String) -> Unit = {}
 
     // State, so a card on Home drawn before the panels were read finds its panel and page once they are.
@@ -309,7 +309,7 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
             val text = payload["text"].text
             if (text.isNullOrEmpty()) false else { onDraft(text); true }
         }
-        "settings" -> payload["section"].text?.let(onSettings) ?: false
+        "settings" -> payload["section"].text?.let { onSettings(it, payload["item"].text) } ?: false
         "task", "record" -> {
             val id = payload["taskId"].text
             val board = session.taskBoard.value

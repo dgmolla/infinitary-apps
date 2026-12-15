@@ -81,8 +81,8 @@ import com.getinfinitary.kit.PhoneProjectsPage
 import com.getinfinitary.kit.PhoneRulePage
 import com.getinfinitary.kit.PhoneRunbooksPage
 import com.getinfinitary.kit.PhoneSettings
+import com.getinfinitary.kit.PhoneSettingsPlace
 import com.getinfinitary.kit.PhoneUsagePage
-import com.getinfinitary.kit.settingsHome
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -125,10 +125,10 @@ private sealed interface SettingsDetail : java.io.Serializable {
 fun SettingsSheet(
     home: PhoneHome, session: PhoneSession, appearance: PhoneAppearance?, google: PhoneGoogle?, frosted: Boolean,
     /**
-     * The desktop's section a panel opened Settings at: "appearance", "integrations" or "devices" opens that page while
-     * its row shows; otherwise the list.
+     * Where a panel opened Settings: Appearance, Integrations or Devices opens while its row shows, one of the computer's
+     * own pages once it is read, with the rule or project its item names; otherwise the list.
      */
-    opening: String? = null,
+    opening: PhoneSettingsPlace? = null,
     onClose: () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -142,16 +142,18 @@ fun SettingsSheet(
     var page by rememberSaveable {
         mutableStateOf(
             when {
-                opening == "appearance" && appearance != null -> SettingsPage.Appearance
-                opening == "integrations" && googleState?.read == true -> SettingsPage.Integrations
-                opening == "devices" -> SettingsPage.Devices
-                else -> SettingsPage.List
+                opening?.section == PhoneSettingsPlace.Section.Appearance && appearance != null -> SettingsPage.Appearance
+                opening?.section == PhoneSettingsPlace.Section.Integrations && googleState?.read == true -> SettingsPage.Integrations
+                opening?.section == PhoneSettingsPlace.Section.Devices -> SettingsPage.Devices
+                else -> SettingsPage.entries.firstOrNull { it.section != null && it.section.name == opening?.section?.name } ?: SettingsPage.List
             },
         )
     }
     val context = LocalContext.current
-    // A sample computer answers none of the computer's own pages, so it shows none of their rows.
-    val settings = remember(session) { if (session.isSample) null else PhoneSettings(session.settingsHome, SettingsScript.shared(context)) }
+    // The window's strings name the language the person picked; a window made again after they pick another words the
+    // next page in it.
+    remember(context) { SettingsScript.shared(context) }
+    val settings = remember(session) { home.settings(session) }
     var path by rememberSaveable { mutableStateOf(listOf<SettingsDetail>()) }
     val detail = path.lastOrNull()
     val settingsRead = settings?.read?.collectAsState()?.value == true
@@ -187,6 +189,17 @@ fun SettingsSheet(
     // Turning a draft on drops its review from the reading, which leaves the review page's own scope, so the sheet's scope waits for the answer.
     fun turnOn(id: String) {
         scope.launch { if (settings?.turnOn() == true && path.lastOrNull() == SettingsDetail.Review(id)) back() }
+    }
+    // A panel's item opens its rule's or project's page over the section it opened, once, not again in a window made anew.
+    var itemOpened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (itemOpened || page.section == null) return@LaunchedEffect
+        itemOpened = true
+        when (val item = opening?.detail) {
+            is PhoneSettingsPlace.Detail.Rule -> open(SettingsDetail.Rule(item.id))
+            is PhoneSettingsPlace.Detail.Project -> open(SettingsDetail.Project(item.id))
+            null -> {}
+        }
     }
     // Integrations shows once the computer answered its connections; one that cannot hides it.
     LaunchedEffect(google, reach) { if (reach == PhoneReach.InReach) google?.refresh() }
