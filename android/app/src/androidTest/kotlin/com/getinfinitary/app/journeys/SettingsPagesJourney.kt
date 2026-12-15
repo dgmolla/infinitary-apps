@@ -3,6 +3,7 @@ package com.getinfinitary.app.journeys
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.inspector.WindowInspector
 import androidx.javascriptengine.JavaScriptSandbox
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -14,6 +15,9 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.regex.Pattern
 
 /**
@@ -32,7 +36,8 @@ import java.util.regex.Pattern
  */
 @RunWith(AndroidJUnit4::class)
 class SettingsPagesJourney : TalkJourney() {
-    private val script get() = SettingsScript.shared(instrumentation.targetContext)
+    // The app's own runner as the app left it: reading it sets nothing, so the language it speaks is the app's doing.
+    private val script get() = requireNotNull(SettingsScript.running) { "The app made no Settings runner" }
 
     @After fun putTheTextSizeBack() {
         device.executeShellCommand("settings put system font_scale 1.0")
@@ -67,7 +72,7 @@ class SettingsPagesJourney : TalkJourney() {
         rowSays("usage", "19.00M tokens · Last 30 days")
         rowSays("automation", "1 active · 1 paused")
         toTop()
-        picture("settings-pages-light")
+        appearances("settings-pages", By.res("settings-computer"), "the Settings list")
         fact("The script ran in the sandbox where the system offers it, and in the web view otherwise") { engine() }
 
         intelligence()
@@ -156,7 +161,7 @@ class SettingsPagesJourney : TalkJourney() {
             requireThat(script.restarts > restarts, "The runner started no new sandbox: ${script.restarts} restarts")
             requireThat(script.way == "sandbox", "After its death the page was built in ${script.way}")
         }
-        picture("settings-intelligence-later")
+        still("settings-intelligence-later")
     }
 
     private fun automation(morning: String, weekly: String, draft: String, once: String) {
@@ -201,7 +206,7 @@ class SettingsPagesJourney : TalkJourney() {
         pressWhenOn(pauseAll)
         val confirm = requireVisible(By.res("automation-pause-all-confirm"), "Pause all's question")
         keeps("rules.weekly.state", "enabled")
-        picture("settings-pause-all")
+        still("settings-pause-all")
         confirm.click()
         sheetReveal(By.res("automation-resume-$weekly"), "Resume after Pause all", 20_000)
         keeps("rules.weekly.state", "paused")
@@ -218,7 +223,7 @@ class SettingsPagesJourney : TalkJourney() {
             sheetReveal(By.res("rule-history-empty"), "the rule's empty history", 20_000)
         }
         toTop()
-        picture("settings-rule")
+        appearances("settings-rule", By.res("rule-state"), "the rule's state")
         // Escape from a keyboard leaves the page, as Back does.
         key(KeyEvent.KEYCODE_ESCAPE)
         sheetReveal(pauseAll, "Automation after Escape")
@@ -235,7 +240,7 @@ class SettingsPagesJourney : TalkJourney() {
             sent.click()
             requireSoon("The run's prompt never opened") { "Remind me to send the release notes. It is " in wordsIn(device.findObject(run)) }
         }
-        picture("settings-rule-ran")
+        still("settings-rule-ran")
         // The phone's Back leaves the page, as the page's own Back does.
         back()
         sheetReveal(pauseAll, "Automation after Back")
@@ -252,7 +257,7 @@ class SettingsPagesJourney : TalkJourney() {
         }
         requireSoon("Turn on never lit", 20_000) { control(sheetReveal(turnOn, "the review's Turn on")).isEnabled }
         keeps("rules.draft.state", "draft")
-        picture("settings-review")
+        still("settings-review")
         keyTo(turnOn, KeyEvent.KEYCODE_TAB)
         key(KeyEvent.KEYCODE_ENTER)
         sheetReveal(By.res("automation-pause-$draft"), "Pause on the draft once it is on", 20_000)
@@ -296,7 +301,7 @@ class SettingsPagesJourney : TalkJourney() {
         requireThat(segment(rigor, "Default").chosen, "The project's rigor is Default")
         requireWordsIn(By.res("phone-settings-page-name"), "Website")
         toTop()
-        picture("settings-project")
+        appearances("settings-project", By.res("phone-settings-page-name"), "the project's name")
 
         // Every project starts at Ask me for its decision cards (the approved plan for issue #287). The arrows rest on
         // Decision cards, where the right arrow chooses Recommend defaults, then on Rigor, where it chooses Careful.
@@ -385,11 +390,34 @@ class SettingsPagesJourney : TalkJourney() {
             requireThat(device.findObject(first).isChecked, "The press turned a switch that is off")
             keeps("runbooks.sequences", "true")
         }
-        picture("settings-read-only")
+        still("settings-read-only")
+        backToList()
+        pressRow("automation")
+        fact("A phone that may only read shows Automation with its buttons off") {
+            sheetReveal(By.res("automation-pause-all"), "Pause all for a phone that only reads", 20_000)
+            requireSoon("Pause all stayed on for a phone that only reads") { !control(device.findObject(By.res("automation-pause-all"))).isEnabled }
+            toTop()
+            val actions = device.findObjects(By.res(RULE_ACTION))
+            requireThat(actions.isNotEmpty(), "No rule shows its button")
+            requireThat(actions.none { control(it).isEnabled }, "A rule's button stayed on for a phone that only reads")
+        }
+        backToList()
+        pressRow("projects")
+        pressWhenOn(By.res("project-phone-website"))
+        fact("A phone that may only read shows a project with its choices off") {
+            val rigor = sheetReveal(By.res("project-rigor"), "the project's rigor")
+            requireThat(!segment(By.res("project-rigor"), "Careful").isEnabled, "Rigor's choices stayed on for a phone that only reads, in $rigor")
+            requireThat(!control(sheetReveal(By.res("project-delivery-local-only"), "local merge")).isEnabled, "Where changes go stayed on")
+            requireThat(!control(sheetReveal(By.res("project-asks"), "Ask before merging")).isEnabled, "Ask before merging stayed on")
+        }
+        backToList()
+        pressRow("runbooks")
         home("offline")
-        home("online")
+        backInReach { home("online") }
         sheetReveal(first, "the first runbook")
-        requireSoon("The runbook's switch never came back on", OUT_OF_REACH_MS + REACH_MS) { device.findObject(first)?.isEnabled == true }
+        requireSoon("The runbook's switch never came back on once the phone could change things again", REACH_MS) {
+            device.findObject(first)?.isEnabled == true
+        }
     }
 
     /** Out of reach, the open page keeps its last reading and changes nothing until the computer comes back. */
@@ -401,10 +429,20 @@ class SettingsPagesJourney : TalkJourney() {
             requireThat(device.findObject(first).isChecked, "The page keeps its last reading")
             requireWordsIn(By.res("runbooks-foot"), "Test Mac mini", whole = false)
         }
-        picture("settings-away")
-        home("online")
+        still("settings-away")
+        backInReach { home("online") }
         sheetReveal(first, "the first runbook")
-        requireSoon("The runbook's switch never came back on", OUT_OF_REACH_MS + REACH_MS) { device.findObject(first)?.isEnabled == true }
+        requireSoon("The runbook's switch never came back on once back in reach", REACH_MS) { device.findObject(first)?.isEnabled == true }
+    }
+
+    /**
+     * Runs `restart` on the test home and waits until the phone has reached the home it starts, as TalkDraftsJourney's
+     * switchHome does: a switch's check then waits on the page alone, never on the phone's redial.
+     */
+    private fun backInReach(restart: () -> Unit) {
+        val before = readings().getInt("connections")
+        restart()
+        requireSoon("The phone never reached the test home again", OUT_OF_REACH_MS + REACH_MS) { readings().getInt("connections") > before }
     }
 
     /** At twice the text size every page still reads whole. */
@@ -413,16 +451,17 @@ class SettingsPagesJourney : TalkJourney() {
         device.waitForIdle()
         sheetReveal(By.res("settings-intelligence"), "Intelligence's row at twice the text size", 20_000)
         toTop()
-        picture("settings-pages-200")
+        still("settings-pages-200")
         pressRow("intelligence")
         sheetReveal(By.res("intelligence-account-acct_phone_personal"), "the first account at twice the text size")
-        picture("settings-intelligence-200")
+        still("settings-intelligence-200")
         backToList()
         pressRow("automation")
         sheetReveal(By.res("automation-pause-all"), "Pause all at twice the text size", 20_000)
         toTop()
-        picture("settings-automation-200")
+        still("settings-automation-200")
         backToList()
+        otherPages("200", "at twice the text size")
         device.executeShellCommand("settings put system font_scale 1.0")
         device.waitForIdle()
     }
@@ -440,18 +479,60 @@ class SettingsPagesJourney : TalkJourney() {
             requireSoon("Intelligence's row still reads English") { "accounts" !in wordsIn(device.findObject(row)) }
         }
         toTop()
-        picture("settings-pages-ar")
+        still("settings-pages-ar")
         pressRow("intelligence")
         sheetReveal(By.res("intelligence-summary"), "Intelligence's summary in Arabic")
-        picture("settings-intelligence-ar")
+        still("settings-intelligence-ar")
         backToList()
         pressRow("automation")
         sheetReveal(By.res("automation-pause-all"), "Pause all in Arabic", 20_000)
         toTop()
-        picture("settings-automation-ar")
+        still("settings-automation-ar")
         backToList()
+        otherPages("ar", "in Arabic")
         back()
         speak("")
+    }
+
+    /** Usage, Projects, a project, Runbooks and a rule's page, each pictured as `settings-<page>-<suffix>`. */
+    private fun otherPages(suffix: String, how: String) {
+        pressRow("usage")
+        sheetReveal(By.res("usage-total"), "Usage's total $how", 20_000)
+        toTop()
+        still("settings-usage-$suffix")
+        // At twice the text size the period's words no longer fit side by side on a phone's sheet: its choices stack, and
+        // up and down step them. The tablet's wider sheet keeps them in a row.
+        if (suffix == "200" && argument("shape") == "compact") fact("Up and down step a stacked period $how") {
+            val period = By.res("usage-period")
+            requireThat(segment(period, "Last 7 days").visibleBounds.top != segment(period, "All recorded time").visibleBounds.top,
+                "The period's choices stay side by side $how")
+            keyTo(period, KeyEvent.KEYCODE_TAB)
+            key(KeyEvent.KEYCODE_DPAD_UP)
+            requireSoon("Last 30 days never became the period", 20_000) { segment(period, "Last 30 days").chosen }
+            key(KeyEvent.KEYCODE_DPAD_DOWN)
+            requireSoon("All recorded time never came back", 20_000) { segment(period, "All recorded time").chosen }
+        }
+        backToList()
+        pressRow("projects")
+        sheetReveal(By.res("project-phone-website"), "the Website project $how", 20_000)
+        toTop()
+        still("settings-projects-$suffix")
+        pressWhenOn(By.res("project-phone-website"))
+        sheetReveal(By.res("project-rigor"), "the project's rigor $how")
+        toTop()
+        still("settings-project-$suffix")
+        backToList()
+        pressRow("runbooks")
+        sheetReveal(By.res("runbook-sequences"), "the first runbook $how", 20_000)
+        toTop()
+        still("settings-runbooks-$suffix")
+        backToList()
+        pressRow("automation")
+        pressWhenOn(By.res(Pattern.compile("automation-rule-.+")))
+        sheetReveal(By.res("rule-state"), "a rule's state $how", 20_000)
+        toTop()
+        still("settings-rule-$suffix")
+        backToList()
     }
 
     // ---- Helpers
@@ -569,6 +650,23 @@ class SettingsPagesJourney : TalkJourney() {
         }
     }
 
+    // A page's nodes are found once it is laid out, which on an emulator drawing in software can be a frame or more
+    // before the screen shows it: a picture taken then caught the page it left. Each picture waits until every window
+    // of the app has handed the display a frame drawn after this point.
+    private fun still(name: String) {
+        val committed = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            val windows = WindowInspector.getGlobalWindowViews()
+            val left = AtomicInteger(windows.size)
+            for (window in windows) {
+                window.viewTreeObserver.registerFrameCommitCallback { if (left.decrementAndGet() == 0) committed.countDown() }
+                window.invalidate()
+            }
+        }
+        requireThat(committed.await(WAIT_MS, TimeUnit.MILLISECONDS), "The app never drew a frame for $name")
+        picture(name)
+    }
+
     private fun toTop() {
         repeat(MOST_SCROLLS) {
             val page = sheetPage() ?: return
@@ -589,6 +687,8 @@ class SettingsPagesJourney : TalkJourney() {
 
     private companion object {
         const val MOST_SCROLLS = 12
+        /** A rule row's own button (`automation-<action>-<rule>`), never Pause all. */
+        val RULE_ACTION: Pattern = Pattern.compile("automation-(pause|resume|review|apply)-(?!all\\b).+")
         const val MOST_KEYS = 30
     }
 }

@@ -17,8 +17,8 @@ import org.junit.Test
  * The Settings pages' limits (docs/android.md, "Settings pages in the computer's words"), held by the real session over
  * a stand-in computer: a phone the computer lets only read, or one out of reach, sends no change from any page, and out
  * of reach every page keeps its last reading. The computer answers its Settings reads as the test home's seeded
- * Settings does (tests/helpers/phoneSettings.ts). The script stand-in answers only a draft's page, so turning it on has
- * a save to send; what the pages say is the script's, checked in the settings-pages journey.
+ * Settings does (tests/helpers/phoneSettings.ts). The script stand-in answers each page in its least shape and a draft's
+ * page, so turning it on has a save to send; what the pages say is the script's, checked in the settings-pages journey.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PhoneSettingsTest {
@@ -41,7 +41,25 @@ class PhoneSettingsTest {
             "canTurnOn" to true, "save" to mapOf("id" to "rule-friday", "name" to "Friday wrap-up", "enable" to true, "spec" to draft["spec"])),
         "history" to mapOf("title" to "History", "empty" to "No runs yet.", "ledTo" to "Led to", "read" to false, "runs" to emptyList<String>()),
     ))
-    private val script = PhoneSettingsScript { name, _ -> if (name == "automationRule") PhoneJson.write(draftPage) else error("No page $name") }
+    /** Each page in its least shape, its summary naming the page, so a reading kept or lost shows on every page. */
+    private val pages = mapOf(
+        "automationRule" to draftPage,
+        "intelligence" to StandInComputer.json(mapOf("summary" to "Intelligence read", "groups" to emptyList<String>(), "marks" to emptyList<String>(), "foot" to "")),
+        "automation" to StandInComputer.json(mapOf(
+            "summary" to "Automation read", "lead" to "", "rules" to emptyList<String>(), "foot" to "",
+            "pauseAll" to mapOf("label" to "Pause all", "ask" to "Pause all?", "enabled" to true),
+        )),
+        "usage" to StandInComputer.json(mapOf(
+            "summary" to "Usage read", "periods" to emptyList<String>(), "units" to emptyList<String>(), "period" to "30d", "unit" to "tokens",
+            "label" to "", "readouts" to emptyList<String>(), "foot" to "",
+            "daily" to mapOf("title" to "", "note" to "", "first" to "", "last" to "", "peak" to "", "bars" to emptyList<String>()),
+            "models" to mapOf("title" to "", "rows" to emptyList<String>()), "where" to mapOf("title" to "", "legend" to "", "rows" to emptyList<String>()),
+            "milestone" to mapOf("title" to "", "note" to ""),
+        )),
+        "projects" to StandInComputer.json(mapOf("summary" to "Projects read", "projects" to emptyList<String>(), "foot" to "")),
+        "runbooks" to StandInComputer.json(mapOf("summary" to "Runbooks read", "lead" to "", "groups" to emptyList<String>(), "foot" to "")),
+    )
+    private val script = PhoneSettingsScript { name, _ -> PhoneJson.write(pages[name] ?: error("No page $name")) }
 
     @Before fun words() = EnglishWords.use()
 
@@ -126,9 +144,16 @@ class PhoneSettingsTest {
     @Test fun outOfReachEveryPageKeepsItsLastReading() = runTest {
         val h = Harness(this)
         h.reach("full")
-        val rule = h.settings.rule.value
+        h.answering { h.settings.refresh() }
+        val read = readings(h.settings)
+        for ((page, reading) in read) assertNotNull("$page was read in reach", reading)
         h.lose()
         h.answering { h.settings.refresh() }
-        assertEquals(rule, h.settings.rule.value)
+        assertEquals(read, readings(h.settings))
     }
+
+    private fun readings(settings: PhoneSettings): Map<String, Any?> = mapOf(
+        "Intelligence" to settings.intelligence.value, "Automation" to settings.automation.value, "Usage" to settings.usage.value,
+        "Projects" to settings.projects.value, "Runbooks" to settings.runbooks.value, "the rule" to settings.rule.value,
+    )
 }
