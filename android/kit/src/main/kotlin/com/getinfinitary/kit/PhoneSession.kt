@@ -266,6 +266,11 @@ class PhoneSession(
     private val _homeWorksOwnThemes = MutableStateFlow(false)
     /** The computer works out the person's own themes for the phone (`own-themes-worked`). */
     val homeWorksOwnThemes: StateFlow<Boolean> = _homeWorksOwnThemes.asStateFlow()
+    private val _settingsRevision = MutableStateFlow(0)
+    /** Bumps when the computer says something a Settings page shows changed (`SETTINGS_PUSHES`), so the open page reads again. */
+    val settingsRevision: StateFlow<Int> = _settingsRevision.asStateFlow()
+    /** The computer previews an automation's dates from its own next run when named beside its schedule (`automation-preview-rule`). */
+    var homePreviewsRule = false; private set
 
     /**
      * A sign-in page the computer would open for its view, heard live, and a sign-in there that stopped waiting, heard
@@ -892,6 +897,7 @@ class PhoneSession(
         _homeTakesBack.value = PhoneContract.takeBackMessage in changes
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
+        homePreviewsRule = PhoneContract.automationPreviewRule in changes
         _servesPanels.value = folded || PhonePanelRequest.change in changes
         servesAppPanels = _servesPanels.value && PhonePanelRequest.appPanelsChange in changes
         val grants = _servesPanels.value && PhonePanelRequest.settingsChange in changes && _access.value == "full"
@@ -994,6 +1000,10 @@ class PhoneSession(
                     if (holding) held?.computers = list else _computers.value = list
                     if (!replayed && !holding) supersede(PhoneRequest.`computers`.raw)
                 }
+            }
+            // A replay ends in reach, where the open page reads again anyway.
+            if (!replayed && (channel in SETTINGS_PUSHES || (channel == "inf:event" && payload["type"].text in SETTINGS_EVENTS))) {
+                _settingsRevision.value += 1
             }
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
             if (_homeGroupsCrew.value && channel == "inf:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
