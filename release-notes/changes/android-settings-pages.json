@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-settings-pages",
+      "reason": "Adds the computer's own Projects, Intelligence, Runbooks, Usage and Automation pages to the Android app's Settings, as the iPhone has them, built by the computer's Settings script in Android's JavaScript sandbox; no Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}

@@ -355,7 +355,7 @@ The parent page reaches native code only through a web message listener (`WebVie
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Every WebView of the app shares one renderer process, and every page's client claims its end (`WebRenderer`), so a renderer Android ends never ends the app: a panel's page is drawn afresh as a page that stopped answering is, and card bodies and pictures are drawn afresh at once.
 A panel as tall as its drawing counts toward the GPU's limit on the frost as a card body does ("Floating surfaces").
-A panel's taps point at the phone's own things as on the iPhone; Android's Settings has Appearance, Integrations and Devices as its section pages, so `openSettings` opens the list for `general`, Appearance, Integrations while the computer's Google row shows, or Devices while its row shows, and any other section, Automation included, or a page whose row is hidden, opens nothing and answers false.
+A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens the list for `general`, Appearance, Integrations while the computer's Google row shows, or Devices while its row shows; any other section, the computer's own pages (Automation among them) included, or a page whose row is hidden, opens nothing and answers false.
 
 ### Files a panel shows
 
@@ -364,7 +364,7 @@ The strip under the panel, or under its card on Home, shows Waiting for your com
 
 ### Settings
 
-Settings opens from the bar's leading button: your computers with Leave and Forget and Add another computer ("Several computers"), Appearance, Notifications ("Card alerts"), Integrations once the computer in use answered its connections, Devices, and General, with the app's version and that computer's own update under it.
+Settings opens from the bar's leading button: your computers with Leave and Forget and Add another computer ("Several computers"), Appearance, the computer's own Projects, Intelligence, Runbooks, Usage and Automation once it has answered them ("Settings pages in the computer's words"), Notifications ("Card alerts"), Integrations once the computer in use answered its connections, Devices, and General, with the app's version and that computer's own update under it.
 General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy (`PhoneContract.privacyPolicyPage`) in the phone's browser, as the iPhone's General does (`docs/ios.md`, "Native shell and component ownership"); Google Play's Privacy policy declaration asks for that link inside the app as well as on the listing.
 Devices holds This phone, what it can do, and the Approves secret uses switch while the computer offers it, as the iPhone's does: a phone in reach whose changes the computer turned off reads only cards, Activity and tasks, and says which side to update.
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
@@ -373,6 +373,22 @@ Text size follows the system font scale into cards through `text-scale`, and the
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
 Under Language, Swipe to decide is this device's own switch, off by default and never sent to the computer ("Swipe to decide").
+
+#### Settings pages in the computer's words
+
+Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages, as on the iPhone (`docs/ios.md`, "Settings pages in the computer's words"): each row's line is the page's state, and each page draws what the computer's own script, `SettingsWords.generated.js`, builds from the computer's raw answers (`PhoneSettings`, `SettingsPages.kt`).
+The phone asks what the computer's own Settings asks, over the channels a paired view may ask, and hands the answers to the script as they came; no rule, verdict or sentence of these pages is written in Kotlin.
+`SettingsScript` runs the script in Android's JavaScriptSandbox (`androidx.javascriptengine`), a process of its own with no page, network or timer, where the system's WebView offers it and can run a script past the binder's transaction limit, which the 1.1 MB script is; both are checked when the script first runs.
+Where either is missing it runs the same script in a web view of its own that loads nothing, reaches no network and reads no file.
+A sandbox or renderer that dies is started again for the next page, and the page that met its death is built once more there.
+The script speaks the app's language (`catalog_language`), set before the first page and again after the person picks another.
+Settings reads all five as it opens, and a page the computer refuses stays off the list; out of reach each keeps its last reading.
+The open page reads again when the computer comes into reach and once the computer's words about accounts, allowance, projects or runbooks settle (`PhoneSession.settingsRevision`), and Usage on new work too; Intelligence also reads every ten seconds and Automation every thirty.
+On a phone the computer lets only read, and out of reach, every page shows with its switches and buttons off.
+Signing in, and making, changing or deleting, stay on the computer, and each page's last line says where.
+Intelligence and Usage only show; Automation's rows offer Pause, Resume and Turn on… with the computer's review, and Pause all asks first; Projects opens a project to where its changes go, whether merging asks first, its decision cards, its rigor and its cost limit; Runbooks has the computer's switch for each.
+Every row, button, switch and choice is a keyboard stop: the arrows and Tab move among them, Enter or Space presses one, the left and right arrows step a choice, an automation's Right reaches its button, and Escape or Back goes back one page.
+`PhoneSettingsTest` checks, on a real session over a stand-in computer, that a phone that may only read or is out of reach sends no change from any page, and that each page keeps its last reading out of reach; the settings-pages journey drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`), on a phone and the tablet.
 
 #### Google in Settings
 
@@ -532,6 +548,7 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Ctrl+C in the Crewmate tab | Stop |
 | Context-menu key on a row | Open record, Pin and the row's moves |
 | Arrow keys on the theme tiles | Pick a theme |
+| Left and right arrows on a Settings page's choice | Step the choice, such as Usage's period or a project's rigor |
 | Arrow keys, + and -, 0 on the crew scene | Pan, zoom, and back to the opening size |
 | Escape | Close the record or the sheet on top |
 
@@ -587,6 +604,9 @@ So every WebView reaches the frost from a layer of its own, which the frost copi
 A WebView taller than the GPU's largest texture fits no layer, so Home and Panels draw the solid panel while they keep a card body or a panel's page that tall (`PhoneGpu`).
 Both looks are pictured in the checks.
 A sheet that opens half way goes whole once the software keyboard comes up for a field in it (`PhoneSheet`), since the keyboard would otherwise cover its lower half; it stays whole when the keyboard leaves.
+Back on a sheet goes to the sheet's own back, such as a page's Back to Settings, before it closes the sheet: Material's sheet would close itself on Android 13 and later ahead of the software keyboard and the page, so `PhoneSheet` turns that off and closes the sheet itself.
+From the sheet itself a hardware keyboard's up or down arrow enters the sheet at its first stop, and a focused control that leaves, as a page's rows do when another page opens, hands the focus back to the sheet.
+A scroll by TalkBack or another accessibility service moves only Settings' page, never the sheet: Material hands a scroll past the top on to the sheet, which would drag it down, even off the screen.
 The app keeps Infinitary's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
 
 ## Quality without a phone of our own
@@ -767,7 +787,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `body-field` | `testCardBodyFieldKeyboard` | `BodyFieldJourney` |
 | `card-questions` | `testCardQuestionSteps` | `CardQuestionsJourney` |
 | `google` | `testGoogleSignInAndOut` | `GoogleJourney` |
-| `settings-pages` | `testSettingsPages` | Phase 3 |
+| `settings-pages` | `testSettingsPages` | `SettingsPagesJourney` |
 | `languages` | `testLanguages` | `LanguagesJourney` |
 | `sample` | `testSample` | `SampleJourney` |
 | `panels-files` | `testPanelFiles` | `PanelFilesJourney` |
