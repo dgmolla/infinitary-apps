@@ -67,7 +67,8 @@
     "keyboard-scrolling": 66485,
     "sample": 36950,
     "move-reach": 60000,
-    "push-doze": 60000
+    "push-doze": 60000,
+    "settings-pages": 88648
   },
   "phone-low": {
     "scene-tier": 99000
@@ -101,6 +102,7 @@
     "panels": 143562,
     "panels-files": 79727,
     "cards-swipe": 232437,
-    "keyboard-pinned": 64835
+    "keyboard-pinned": 64835,
+    "settings-pages": 87348
   }
 }

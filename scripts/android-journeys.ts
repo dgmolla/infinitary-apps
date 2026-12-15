@@ -84,10 +84,10 @@ async function alignFoldStates(scratch: string) {
   throw new Error("The framework did not come back within 3 minutes after the foldable's device states were renumbered");
 }
 
-async function startHome(scratch: string, live: boolean): Promise<{ child: ChildProcess; control: string }> {
+async function startHome(scratch: string, live: boolean, settings: boolean): Promise<{ child: ChildProcess; control: string }> {
   const output = join(scratch, "home.json");
   rmSync(output, { force: true });
-  const child = spawn(process.execPath, ["scripts/phone-test-home.ts", output], {
+  const child = spawn(process.execPath, ["scripts/phone-test-home.ts", output, ...(settings ? ["--settings"] : [])], {
     cwd: REPO,
     stdio: ["ignore", "inherit", "inherit"],
     env: live ? { ...process.env, INFINITARY_LIVE_PUSH_RELAY: "1" } : process.env,
@@ -300,7 +300,7 @@ async function main() {
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
-    const { child, control } = await startHome(scratch, row?.live === true);
+    const { child, control } = await startHome(scratch, row?.live === true, row?.settings === true);
     try {
       if (row?.kit) {
         const code = await runKitClass(testClass, control);

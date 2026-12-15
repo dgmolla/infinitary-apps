@@ -42,6 +42,11 @@ export type AndroidPartRow = {
    * stand-in relay, and the part runs only when a request names it: no default or affected request deals it.
    */
   live?: boolean;
+  /**
+   * The part reads the computer's own Settings pages, so the runner starts its home on the Settings data: four accounts
+   * with their allowance readings, two projects, recorded usage and four automations (`tests/helpers/phoneSettings.ts`).
+   */
+  settings?: boolean;
 } & (
   | { devices?: undefined; onlyOn?: undefined }
   | { devices: readonly AndroidTier[]; why: string; onlyOn?: true }
@@ -141,6 +146,10 @@ export const ANDROID_PARTS = [
   // Google Cloud's return checks and Sign out, against the test home's stand-in Google; then the computer's own update
   // under the message box, which the iPhone checks in talk-drafts.
   { name: "google", test: "com.getinfinitary.app.journeys.GoogleJourney", iphone: "google" },
+  // The computer's own Settings pages (docs/android.md, "Settings pages in the computer's words"): Intelligence,
+  // Automation, Usage, Projects and Runbooks in the words the computer's own script gives, with the changes the phone
+  // may make, the script's two engines and a restart after the sandbox dies.
+  { name: "settings-pages", test: "com.getinfinitary.app.journeys.SettingsPagesJourney", iphone: "settings-pages", settings: true, devices: ["tablet"], why: "the pages and their choices lay out at the tablet's width beside the wide layout's sidebar, and its keyboard reaches every row" },
   // The iPhone's Secrets and take over parts (docs/android.md, "Secrets approvals"): the emulator's screen lock PIN
   // answers the system's question where the simulator's Face ID does. The iPhone checks approvals in its rest part;
   // here they have a part of their own.

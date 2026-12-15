@@ -1,0 +1,594 @@
+package com.getinfinitary.app.journeys
+
+import android.os.SystemClock
+import android.view.KeyEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.javascriptengine.JavaScriptSandbox
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.UiObject2
+import com.getinfinitary.app.SettingsScript
+import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.util.regex.Pattern
+
+/**
+ * The `settings-pages` part (scripts/android-test-plan.ts), what the iPhone's `testSettingsPages` checks: Settings shows
+ * the computer's Projects, Intelligence, Runbooks, Usage and Automation in the computer's own words (docs/android.md,
+ * "Settings pages in the computer's words"), with the changes the phone may make, and signing in, making, changing and
+ * deleting stay on the computer.
+ *
+ * Data: the test home starts on the Settings data (`tests/helpers/phoneSettings.ts`): four accounts, the allowance
+ * readings of three, two projects, a few weeks of recorded usage and four automations, each written by the app's own
+ * writers. Completion: each page shows what the computer holds; each change made here is the computer's own afterwards
+ * (`settings-state`); a new allowance reading reaches the open page, after the sandbox the script runs in has died; the
+ * arrows, Tab and Enter reach and press every row; a phone that may only read, or that lost its computer, keeps the last
+ * reading with its buttons off; and the script built the same page in the sandbox as in the web view, in the app's
+ * language. Resources: this part's own emulator and test home; no account, sign-in or signing material.
+ */
+@RunWith(AndroidJUnit4::class)
+class SettingsPagesJourney : TalkJourney() {
+    private val script get() = SettingsScript.shared(instrumentation.targetContext)
+
+    @After fun putTheTextSizeBack() {
+        device.executeShellCommand("settings put system font_scale 1.0")
+    }
+
+    @Test fun showsTheComputersPages() {
+        launchFresh()
+        join()
+        val start = home("settings-state", method = "GET")
+        val rules = start.getJSONObject("rules")
+        val morning = rules.getJSONObject("morning").getString("id")
+        val weekly = rules.getJSONObject("weekly").getString("id")
+        val draft = rules.getJSONObject("draft").getString("id")
+        val once = rules.getJSONObject("once").getString("id")
+        val books = start.getJSONObject("runbooks")
+        val on = books.keys().asSequence().count { books.getBoolean(it) }
+
+        // The list: the computer's five sections between Appearance and Integrations, each row saying its state in the
+        // computer's words.
+        tap(By.res("settings-button"))
+        val names = listOf("computer", "appearance", "projects", "intelligence", "runbooks", "usage", "automation")
+        val rows = names.map { By.res("settings-$it") }
+        fact("The list shows the computer's sections in the computer's order") {
+            for (row in rows) sheetReveal(row, "the $row row", 30_000)
+            toTop()
+            val tops = rows.map { sheetReveal(it, "$it").visibleBounds.top }
+            requireThat(tops == tops.sorted(), "The rows stand in the order ${names.zip(tops)}")
+        }
+        rowSays("projects", "2 projects")
+        rowSays("intelligence", "4 accounts · 1 needs a sign-in")
+        rowSays("runbooks", "$on on · ${books.length() - on} off")
+        rowSays("usage", "19.00M tokens · Last 30 days")
+        rowSays("automation", "1 active · 1 paused")
+        toTop()
+        picture("settings-pages-light")
+        fact("The script ran in the sandbox where the system offers it, and in the web view otherwise") { engine() }
+
+        intelligence()
+        backToList()
+        pressRow("automation")
+        automation(morning, weekly, draft, once)
+        backToList()
+        pressRow("usage")
+        usage()
+        backToList()
+        pressRow("projects")
+        projects()
+        backToList()
+        pressRow("runbooks")
+        runbooks()
+        readOnly()
+        away()
+        backToList()
+        textSize()
+        arabic()
+        requireEveryFact()
+    }
+
+    /**
+     * The script's two ways give the same page: the page the shared runner last built is built again in a web view of its
+     * own, from the same answers, and the two agree word for word. The runner's way follows what the system offers. A
+     * process holds one sandbox at a time, so the journey reads only whether the system offers one: every system image the
+     * check runs on that offers it runs a script past the transaction limit too.
+     */
+    private fun engine() {
+        val context = instrumentation.targetContext
+        val sandboxed = JavaScriptSandbox.isSupported()
+        requireThat(script.way == if (sandboxed) "sandbox" else "web", "The pages were built in ${script.way}; the system offers the sandbox: $sandboxed")
+        val (name, input) = requireNotNull(script.lastAsked) { "The runner built no page" }
+        val shared = runBlocking { script.page(name, input) }
+        val web = SettingsScript.webOnly(context)
+        val other = runBlocking { web.page(name, input) }
+        requireThat(web.way == "web", "The second runner built its page in ${web.way}")
+        requireThat(shared == other, "The $name page differs between ${script.way} and the web view:\n$shared\n---\n$other")
+    }
+
+    private fun intelligence() {
+        pressRow("intelligence")
+        val summary = sheetReveal(By.res("intelligence-summary"), "Intelligence's summary")
+        requireThat(summary.text == "4 accounts · 1 needs a sign-in", "Intelligence's summary reads \"${summary.text}\"")
+        val accounts = listOf("personal", "work", "team", "metered").map { By.res("intelligence-account-acct_phone_$it") }
+        fact("Intelligence lists the accounts in the computer's order") {
+            val tops = accounts.map { sheetReveal(it, "$it").visibleBounds.top }
+            toTop()
+            requireThat(tops == tops.sorted(), "The accounts stand at $tops")
+        }
+        toTop()
+        fact("An account names its provider, its plan and its sign-in") {
+            requireSoon("The personal account's words") { wordsIn(sheetReveal(accounts[0], "the personal account")).let { "Personal" in it && "Plus · ada@example.com" in it } }
+        }
+        fact("A meter names its window and how much is left") {
+            requireThat(meter("session").startsWith("session, 74%"), "The session meter says \"${meter("session")}\"")
+            requireThat(meter("weekly").startsWith("weekly, 62%"), "The weekly meter says \"${meter("weekly")}\"")
+            // A stale reading keeps its last figure.
+            requireThat(meter("credits").startsWith("credits, 57%"), "The credits meter says \"${meter("credits")}\"")
+        }
+        fact("The account's one verdict shows") { sheetReveal(By.res("intelligence-verdict-acct_phone_personal"), "the personal account's verdict") }
+        fact("Signing in stays on the computer") {
+            val signIn = sheetReveal(By.res("intelligence-sign-in-acct_phone_work"), "the work account's sign-in line")
+            requireThat(signIn.text == "Sign in on Test Mac mini.", "The sign-in line reads \"${signIn.text}\"")
+            requireThat(count(By.clazz("android.widget.Switch")) == 0, "Nothing on Intelligence changes an account")
+            for (account in accounts) requireThat(sheetReveal(account, "$account").findObjects(By.clickable(true)).isEmpty(), "$account has something to press")
+            requireWordsIn(By.res("intelligence-foot"), "Sign-ins stay on Test Mac mini.", whole = false)
+        }
+        // INF-10022: a pay-per-use account with no allowance reader says what it spent this month.
+        fact("A pay-per-use account says what it spent this month") {
+            requireWordsIn(By.res("intelligence-state-acct_phone_metered"), "About $0.0036 this month, estimated · 1 reply had no price", whole = false)
+        }
+        toTop()
+        appearances("settings-intelligence", By.res("intelligence-summary"), "Intelligence's summary")
+
+        // The sandbox dies the way running out of memory ends it; the next reading, which Intelligence takes every ten
+        // seconds, starts it again and still shows the computer's new allowance on the open page.
+        val restarts = script.restarts
+        val killed = script.way == "sandbox" && runBlocking { script.exhaustSandbox() }
+        val later = home("settings-allowance").getInt("session")
+        fact("A new allowance reading reaches the open page") {
+            requireSoon("The session meter never said $later% left: \"${meter("session")}\"", 40_000) { meter("session").startsWith("session, $later%") }
+        }
+        if (killed) fact("The sandbox starts again after it dies") {
+            requireThat(script.restarts > restarts, "The runner started no new sandbox: ${script.restarts} restarts")
+            requireThat(script.way == "sandbox", "After its death the page was built in ${script.way}")
+        }
+        picture("settings-intelligence-later")
+    }
+
+    private fun automation(morning: String, weekly: String, draft: String, once: String) {
+        val pauseAll = By.res("automation-pause-all")
+        sheetReveal(pauseAll, "Pause all", 20_000)
+        toTop()
+        // Each row: its name, its schedule, then its next run under its term, or its state alone when it has none.
+        val rows = mapOf(
+            morning to listOf("Morning summary", "Every day at 8:00 AM", "Next run"),
+            weekly to listOf("Check for outdated packages", "Mondays at 9:30 AM", "Paused"),
+            draft to listOf("Friday wrap-up", "Fridays at 4:00 PM", "Draft"),
+            once to listOf("Release notes reminder", "Once, ", "Done"),
+        )
+        for ((id, words) in rows) fact("The $id rule's row") {
+            val said = wordsIn(sheetReveal(By.res("automation-rule-$id"), "the $id rule"))
+            for (one in words) requireThat(one in said, "\"$one\" is not in \"$said\"")
+        }
+        fact("Each rule offers what the computer offers") {
+            sheetReveal(By.res("automation-pause-$morning"), "Pause on the morning rule")
+            sheetReveal(By.res("automation-resume-$weekly"), "Resume on the weekly rule")
+            sheetReveal(By.res("automation-review-$draft"), "Review on the draft")
+            for (action in listOf("pause", "resume", "review")) requireThat(!exists(By.res("automation-$action-$once")), "A finished rule offers $action")
+        }
+        requireWordsIn(By.res("automation-foot"), "Test Mac mini", whole = false)
+        toTop()
+        appearances("settings-automation", pauseAll, "Pause all")
+
+        // Down rests on the first rule, Right on its Pause, and Enter presses it.
+        fact("The arrows reach a rule's Pause and Enter presses it") {
+            keyTo(By.res("automation-rule-$morning"), KeyEvent.KEYCODE_DPAD_DOWN)
+            keyTo(By.res("automation-pause-$morning"), KeyEvent.KEYCODE_DPAD_RIGHT)
+            key(KeyEvent.KEYCODE_ENTER)
+            sheetReveal(By.res("automation-resume-$morning"), "Resume after Pause", 20_000)
+            keeps("rules.morning.state", "paused")
+        }
+
+        pressWhenOn(By.res("automation-resume-$weekly"))
+        sheetReveal(By.res("automation-pause-$weekly"), "Pause after Resume", 20_000)
+        keeps("rules.weekly.state", "enabled")
+
+        // Pause all asks first; nothing changes until the question's own Pause all.
+        pressWhenOn(pauseAll)
+        val confirm = requireVisible(By.res("automation-pause-all-confirm"), "Pause all's question")
+        keeps("rules.weekly.state", "enabled")
+        picture("settings-pause-all")
+        confirm.click()
+        sheetReveal(By.res("automation-resume-$weekly"), "Resume after Pause all", 20_000)
+        keeps("rules.weekly.state", "paused")
+        keeps("rules.morning.state", "paused")
+
+        pressWhenOn(By.res("automation-rule-$morning"))
+        fact("A rule's page names it, its state, its facts and its prompt as the first mate gets it") {
+            requireWordsIn(By.res("rule-state"), "Paused")
+            requireWordsIn(By.res("phone-settings-page-name"), "Morning summary")
+            sheetReveal(By.text("Website"), "the rule's project")
+            val prompt = wordsIn(sheetReveal(By.res("rule-prompt"), "the rule's prompt", 20_000))
+            requireThat("Summarize what changed in the project since yesterday. It is " in prompt && "{{" !in prompt, "The prompt reads \"$prompt\"")
+            sheetReveal(By.res("rule-resume"), "the rule's Resume")
+            sheetReveal(By.res("rule-history-empty"), "the rule's empty history", 20_000)
+        }
+        toTop()
+        picture("settings-rule")
+        // Escape from a keyboard leaves the page, as Back does.
+        key(KeyEvent.KEYCODE_ESCAPE)
+        sheetReveal(pauseAll, "Automation after Escape")
+
+        pressWhenOn(By.res("automation-rule-$once"))
+        fact("A rule that ran shows each run, its prompt folded until asked for") {
+            requireWordsIn(By.res("rule-state"), "Done")
+            requireWordsIn(By.res("phone-settings-page-name"), "Release notes reminder")
+            val prompt = wordsIn(sheetReveal(By.res("rule-prompt"), "the rule's prompt", 20_000))
+            requireThat("Remind me to send the release notes. It is " in prompt && "{{" !in prompt, "The prompt reads \"$prompt\"")
+            val sent = sheetReveal(By.res(Pattern.compile("rule-run-prompt-[0-9]+")), "a run's prompt", 20_000)
+            val run = By.res(Pattern.compile("rule-run-[0-9]+"))
+            requireThat("Remind me to send the release notes." !in wordsIn(device.findObject(run)), "The prompt stays folded until asked for")
+            sent.click()
+            requireSoon("The run's prompt never opened") { "Remind me to send the release notes. It is " in wordsIn(device.findObject(run)) }
+        }
+        picture("settings-rule-ran")
+        // The phone's Back leaves the page, as the page's own Back does.
+        back()
+        sheetReveal(pauseAll, "Automation after Back")
+
+        // A draft turns on only from the computer's review: Tab rests on Back, then on Turn on, and Enter presses it.
+        pressWhenOn(By.res("automation-review-$draft"))
+        val turnOn = By.res("review-turn-on")
+        sheetReveal(turnOn, "the review's Turn on")
+        fact("The review names the draft, its next runs and Back") {
+            requireWordsIn(By.res("phone-settings-page-name"), "Turn on this automation?")
+            requireWordsIn(By.res("review-rule"), "Friday wrap-up")
+            sheetReveal(By.text("Next runs"), "the review's Next runs", 20_000)
+            sheetReveal(By.res("review-back"), "the review's Back")
+        }
+        requireSoon("Turn on never lit", 20_000) { control(sheetReveal(turnOn, "the review's Turn on")).isEnabled }
+        keeps("rules.draft.state", "draft")
+        picture("settings-review")
+        keyTo(turnOn, KeyEvent.KEYCODE_TAB)
+        key(KeyEvent.KEYCODE_ENTER)
+        sheetReveal(By.res("automation-pause-$draft"), "Pause on the draft once it is on", 20_000)
+        keeps("rules.draft.state", "enabled")
+        // Making, changing and deleting a rule stay on the computer.
+        for (words in listOf("New automation", "Edit", "Delete")) requireThat(!exists(By.text(words)), "Automation offers $words")
+    }
+
+    private fun usage() {
+        val total = By.res("usage-total")
+        sheetReveal(total, "Usage's total")
+        requireWordsIn(total, "19.00M", whole = false)
+        fact("Usage names where the tokens went and the milestone") {
+            requireWordsIn(By.res("usage-where-firstmate"), "First mate", whole = false)
+            requireWordsIn(By.res("usage-milestone"), "8 tasks finished", whole = false)
+            requireThat(count(By.clazz("android.widget.Switch")) == 0, "Usage only shows")
+        }
+        toTop()
+        appearances("settings-usage", total, "Usage's total")
+        choose(By.res("usage-unit"), "Estimated $")
+        requireWordsIn(total, "$29.54", whole = false)
+        // The period is one stop: the right arrow moves it one along.
+        fact("The arrows move the period") {
+            requireThat(segment(By.res("usage-period"), "Last 30 days").chosen, "Last 30 days is the period")
+            keyTo(By.res("usage-period"), KeyEvent.KEYCODE_TAB)
+            key(KeyEvent.KEYCODE_DPAD_RIGHT)
+            requireSoon("All recorded time never became the period", 20_000) { segment(By.res("usage-period"), "All recorded time").chosen }
+            requireWordsIn(total, "$29.54", whole = false)
+        }
+    }
+
+    private fun projects() {
+        val website = By.res("project-phone-website")
+        requireWordsIn(website, "Website", whole = false)
+        requireWordsIn(By.res("project-phone-app"), "Field notes", whole = false)
+        requireWordsIn(By.res("projects-foot"), "Test Mac mini", whole = false)
+        appearances("settings-projects", website, "the Website project")
+        pressWhenOn(website)
+        val rigor = By.res("project-rigor")
+        sheetReveal(rigor, "the project's rigor")
+        requireThat(segment(rigor, "Default").chosen, "The project's rigor is Default")
+        requireWordsIn(By.res("phone-settings-page-name"), "Website")
+        toTop()
+        picture("settings-project")
+
+        // Every project starts at Ask me for its decision cards (the approved plan for issue #287). The arrows rest on
+        // Decision cards, where the right arrow chooses Recommend defaults, then on Rigor, where it chooses Careful.
+        val cards = By.res("project-decision-cards")
+        requireThat(segment(cards, "Ask me").chosen, "Decision cards start at Ask me")
+        fact("The arrows choose a project's decision cards and rigor") {
+            keyTo(cards, KeyEvent.KEYCODE_DPAD_DOWN)
+            key(KeyEvent.KEYCODE_DPAD_RIGHT)
+            requireSoon("Recommend defaults never became the choice", 20_000) { segment(cards, "Recommend defaults").chosen }
+            keeps("projects.phone-website.decisionCards", "recommend")
+            requireSoon("Rigor never took input again", 20_000) { segment(rigor, "Careful").isEnabled }
+            keyTo(rigor, KeyEvent.KEYCODE_DPAD_DOWN)
+            key(KeyEvent.KEYCODE_DPAD_RIGHT)
+            requireSoon("Careful never became the rigor", 20_000) { segment(rigor, "Careful").chosen }
+            keeps("projects.phone-website.rigor", "reviewed")
+        }
+
+        // Every control of a project waits while one of its changes waits for the computer's answer, so each tap after a
+        // change waits for its control to take input.
+        val asks = By.res("project-asks")
+        requireThat(sheetReveal(asks, "Ask before merging").isChecked, "It asks before merging")
+        pressWhenOn(asks)
+        requireSoon("Ask before merging never turned off", 20_000) { device.findObject(asks)?.isChecked == false }
+        keeps("projects.phone-website.autonomy", "true")
+
+        val local = By.res("project-delivery-local-only")
+        pressWhenOn(local)
+        requireSoon("Local only never became the place", 20_000) { device.findObject(local)?.chosen == true }
+        keeps("projects.phone-website.delivery", "local-only")
+
+        // A cost limit of its own starts at the app's amount; a typed one is kept as typed.
+        choose(By.res("project-cost"), "Own amount")
+        val amount = By.res("project-cost-field")
+        sheetReveal(amount, "the amount field", 20_000)
+        val save = By.res("project-cost-save")
+        requireThat(!control(sheetReveal(save, "Save")).isEnabled, "Nothing to save until the amount changes")
+        type(amount, "75")
+        pressWhenOn(save)
+        keeps("projects.phone-website.costLimit.usd", "75")
+        requireSoon("Save never went off after the computer kept the amount", 20_000) { !control(sheetReveal(save, "Save")).isEnabled }
+        requireThat(!exists(By.res("phone-settings-problem")), "A change did not go through")
+        if (device.executeShellCommand("dumpsys input_method").contains("mInputShown=true")) back()
+        pressWhenOn(By.res("settings-back"))
+        sheetReveal(website, "Projects after Back")
+    }
+
+    private fun runbooks() {
+        val first = By.res("runbook-sequences")
+        val second = By.res("runbook-delivery")
+        requireThat(sheetReveal(second, "the delivery runbook").isChecked, "The delivery runbook is on")
+        requireWordsIn(By.res("runbooks-foot"), "Test Mac mini", whole = false)
+        toTop()
+        appearances("settings-runbooks", first, "the first runbook")
+        pressWhenOn(second)
+        requireSoon("The delivery runbook never turned off", 20_000) { device.findObject(second)?.isChecked == false }
+        keeps("runbooks.delivery", "false")
+        // Down rests on the first runbook, and Enter turns its switch, each time once its last change was answered.
+        fact("The arrows reach a runbook and Enter turns it") {
+            keyTo(first, KeyEvent.KEYCODE_DPAD_DOWN)
+            key(KeyEvent.KEYCODE_ENTER)
+            requireSoon("The first runbook never turned off", 20_000) { device.findObject(first)?.isChecked == false }
+            keeps("runbooks.sequences", "false")
+            waitUntilEnabled(first, "the first runbook's switch")
+            key(KeyEvent.KEYCODE_ENTER)
+            requireSoon("The first runbook never turned on", 20_000) { device.findObject(first)?.isChecked == true }
+            keeps("runbooks.sequences", "true")
+        }
+    }
+
+    /**
+     * A computer that this phone may only read: the pages still show, and every switch and button is off. The test home
+     * then takes the phone back as a computer of its own version.
+     */
+    private fun readOnly() {
+        val first = By.res("runbook-sequences")
+        home("read-only")
+        fact("A phone that may only read shows the pages with their buttons off") {
+            requireSoon("The runbook's switch stayed on for a phone that only reads", OUT_OF_REACH_MS + REACH_MS) {
+                device.findObject(first)?.let { !it.isEnabled } == true
+            }
+            requireThat(device.findObject(first).isChecked, "The page keeps the computer's reading")
+            // A switch that is off takes no press, so nothing is on its way once the press is drawn; PhoneSettingsTest
+            // owns that no page sends a change from such a phone.
+            pressWhenShown(first)
+            device.waitForIdle()
+            requireThat(device.findObject(first).isChecked, "The press turned a switch that is off")
+            keeps("runbooks.sequences", "true")
+        }
+        picture("settings-read-only")
+        home("offline")
+        home("online")
+        sheetReveal(first, "the first runbook")
+        requireSoon("The runbook's switch never came back on", OUT_OF_REACH_MS + REACH_MS) { device.findObject(first)?.isEnabled == true }
+    }
+
+    /** Out of reach, the open page keeps its last reading and changes nothing until the computer comes back. */
+    private fun away() {
+        val first = By.res("runbook-sequences")
+        home("offline")
+        fact("Out of reach the page keeps its last reading, its switches off") {
+            requireSoon("The runbook's switch stayed on out of reach", OUT_OF_REACH_MS + REACH_MS) { device.findObject(first)?.let { !it.isEnabled } == true }
+            requireThat(device.findObject(first).isChecked, "The page keeps its last reading")
+            requireWordsIn(By.res("runbooks-foot"), "Test Mac mini", whole = false)
+        }
+        picture("settings-away")
+        home("online")
+        sheetReveal(first, "the first runbook")
+        requireSoon("The runbook's switch never came back on", OUT_OF_REACH_MS + REACH_MS) { device.findObject(first)?.isEnabled == true }
+    }
+
+    /** At twice the text size every page still reads whole. */
+    private fun textSize() {
+        device.executeShellCommand("settings put system font_scale 2.0")
+        device.waitForIdle()
+        sheetReveal(By.res("settings-intelligence"), "Intelligence's row at twice the text size", 20_000)
+        toTop()
+        picture("settings-pages-200")
+        pressRow("intelligence")
+        sheetReveal(By.res("intelligence-account-acct_phone_personal"), "the first account at twice the text size")
+        picture("settings-intelligence-200")
+        backToList()
+        pressRow("automation")
+        sheetReveal(By.res("automation-pause-all"), "Pause all at twice the text size", 20_000)
+        toTop()
+        picture("settings-automation-200")
+        backToList()
+        device.executeShellCommand("settings put system font_scale 1.0")
+        device.waitForIdle()
+    }
+
+    /** In Arabic the script words every page in Arabic, and the pages run right to left. */
+    private fun arabic() {
+        back()
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed")
+        speak("ar")
+        tap(By.res("settings-button"))
+        val row = By.res("settings-intelligence")
+        sheetReveal(row, "Intelligence's row in Arabic", 30_000)
+        fact("The script speaks the app's language") {
+            requireThat(script.language == "ar", "The script speaks ${script.language}")
+            requireSoon("Intelligence's row still reads English") { "accounts" !in wordsIn(device.findObject(row)) }
+        }
+        toTop()
+        picture("settings-pages-ar")
+        pressRow("intelligence")
+        sheetReveal(By.res("intelligence-summary"), "Intelligence's summary in Arabic")
+        picture("settings-intelligence-ar")
+        backToList()
+        pressRow("automation")
+        sheetReveal(By.res("automation-pause-all"), "Pause all in Arabic", 20_000)
+        toTop()
+        picture("settings-automation-ar")
+        backToList()
+        back()
+        speak("")
+    }
+
+    // ---- Helpers
+
+    private fun meter(id: String): String =
+        runCatching {
+            // The meter's tag and its spoken words sit on two nodes of the same place, the words on the inner one.
+            val meter = sheetReveal(By.res("intelligence-meter-$id"), "the $id meter")
+            meter.contentDescription ?: meter.findObject(By.desc(Pattern.compile(".+")))?.contentDescription.orEmpty()
+        }.getOrDefault("")
+
+    private fun rowSays(name: String, words: String) = fact("The $name row says \"$words\"") {
+        requireSoon("The $name row reads \"${wordsIn(device.findObject(By.res("settings-$name")))}\"", 20_000) {
+            words in wordsIn(sheetReveal(By.res("settings-$name"), "the $name row"))
+        }
+    }
+
+    private fun requireWordsIn(selector: BySelector, words: String, whole: Boolean = true) {
+        requireSoon("$selector reads \"${runCatching { wordsIn(device.findObject(selector)) }.getOrDefault("")}\", not \"$words\"", 20_000) {
+            val said = wordsIn(sheetReveal(selector, "$selector"))
+            if (whole) said == words else words in said
+        }
+    }
+
+    /** A choice of a segmented control by its words. */
+    // Compose reports a selected radio button as checked, a selected tab as selected.
+    private val UiObject2.chosen get() = isChecked || isSelected
+
+    // A chosen segment reads as not clickable, so the segment is found by its own tag, never by walking up to a clickable node.
+    private fun segment(control: BySelector, words: String): UiObject2 {
+        val choices = requireVisible(By.copy(control).hasDescendant(By.text(words)), "$words in $control")
+        return choices.findObject(By.res(Pattern.compile(Pattern.quote(choices.resourceName) + "-.+")).hasDescendant(By.text(words)))
+            ?: throw AssertionError("$words in $control has no segment of its own\n${dump()}")
+    }
+
+    private fun choose(control: BySelector, words: String) {
+        sheetReveal(control, "$control")
+        requireSoon("$words in $control never took input", 20_000) { segment(control, words).isEnabled }
+        segment(control, words).click()
+        requireSoon("$words never became the choice in $control", 20_000) { segment(control, words).chosen }
+    }
+
+    private fun pressRow(name: String) {
+        toTop()
+        pressWhenOn(By.res("settings-$name"))
+        requireVisible(By.res("settings-back"), "the $name page", 20_000)
+    }
+
+    // The list has no Back, so pressing Back while one shows never goes past the list.
+    private fun backToList() {
+        repeat(3) {
+            // A Back found as its page leaves is gone by the press.
+            runCatching { device.findObject(By.res("settings-back"))?.click() }
+            device.waitForIdle()
+        }
+        sheetReveal(By.res("settings-computer"), "the Settings list")
+    }
+
+    /** Presses something once it shows and takes input. */
+    private fun pressWhenOn(selector: BySelector) {
+        sheetReveal(selector, "$selector", 20_000)
+        requireSoon("$selector never took input", 20_000) { device.findObject(selector)?.let { control(it).isEnabled } == true }
+        device.findObject(selector).click()
+    }
+
+    private fun pressWhenShown(selector: BySelector) {
+        sheetReveal(selector, "$selector").click()
+    }
+
+    /** What the computer holds at a dotted path of `settings-state`, read once the page showed the change. */
+    private fun keeps(path: String, expected: String) {
+        var kept: String? = null
+        requireSoon("The computer keeps $path = $kept, not $expected", 20_000) {
+            var value: Any? = home("settings-state", method = "GET")
+            for (part in path.split(".")) value = (value as? JSONObject)?.opt(part)
+            kept = when (value) {
+                is Double -> if (value == Math.rint(value)) value.toLong().toString() else value.toString()
+                else -> value?.toString()
+            }
+            kept == expected
+        }
+    }
+
+    private fun key(code: Int) {
+        device.pressKeyCode(code)
+        device.waitForIdle()
+    }
+
+    /** Presses `code` until `selector` holds the keyboard's focus, as a person steps with the arrows or Tab. */
+    private fun keyTo(selector: BySelector, code: Int) {
+        repeat(MOST_KEYS) {
+            if (runCatching { focusedIn(selector) }.getOrNull() == true) return
+            key(code)
+        }
+        requireThat(focusedIn(selector), "${KeyEvent.keyCodeToString(code)} never reached $selector")
+    }
+
+    // A switch's row is tagged around the switch, which is the part that takes the focus.
+    private fun focusedIn(selector: BySelector): Boolean =
+        device.findObject(selector)?.let { it.isFocused || it.findObject(By.focused(true)) != null } == true
+
+    /** Finds `selector` in Settings: from the page's top, it scrolls the page down by its accessibility action. */
+    private fun sheetReveal(selector: BySelector, why: String, timeout: Long = WAIT_MS): UiObject2 {
+        val deadline = SystemClock.uptimeMillis() + timeout
+        while (true) {
+            waitFor(selector, 500)?.let { return it }
+            toTop()
+            for (step in 0 until MOST_SCROLLS) {
+                device.findObject(selector)?.let { return it }
+                val page = sheetPage() ?: break
+                if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) break
+                device.waitForIdle()
+            }
+            if (SystemClock.uptimeMillis() > deadline) return requireVisible(selector, why, 1_000)
+        }
+    }
+
+    private fun toTop() {
+        repeat(MOST_SCROLLS) {
+            val page = sheetPage() ?: return
+            if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return
+            device.waitForIdle()
+        }
+    }
+
+    private fun sheetPage(): AccessibilityNodeInfo? {
+        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+            node ?: return null
+            if (node.viewIdResourceName == "settings-sheet") return node
+            for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
+            return null
+        }
+        return instrumentation.uiAutomation.windows.firstNotNullOfOrNull { find(it.root) }
+    }
+
+    private companion object {
+        const val MOST_SCROLLS = 12
+        const val MOST_KEYS = 30
+    }
+}
