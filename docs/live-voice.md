@@ -24,7 +24,7 @@ A pick is kept only after two things:
 2. **One test call.**
    The model is sent fixed words (`TEST_CALL_WORDS`, `src/core/prompts/liveVoiceCall.ts`) and passes once it both spoke and called `work` within `TEST_CALL_MS`.
    A model that answered without both is marked as one that cannot call, and the earlier pick stays.
-   Silence until the limit marks nothing: it reads as the provider not answering.
+   A test call that ends or runs out with neither, and a provider closing the connection during setup, mark nothing: a quota close or an expired token reads the same way, so they say nothing about the model.
 
 **Turn calls off** forgets the pick; approvals stay.
 
@@ -60,7 +60,7 @@ A spoken message is never the captain's own text, so the own-words actions stay 
 
 - A reply answers every open request whose message opened no later than the message it answers; the newest of them is spoken, and the rest are added without a reply of their own, so the voice speaks once.
 - A request whose message never opened is answered at once with the failed result.
-- A request still open after `WORK_WAIT_MS` is answered with the slow result, which says the answer will be on a card.
+- A request still open after `WORK_WAIT_MS` is answered with the slow result, which says the answer will come in the conversation, where the first mate's later reply lands.
 - A failed first mate turn answers every open request with the failed result.
 
 `src/core/call/callBridge.test.ts` checks this over every order of two requests and their replies, failures and waits up to five events.

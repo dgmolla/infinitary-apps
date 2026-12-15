@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "3d26d463e8199b30"
+    "f2935d3ec2b507b2"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -104,7 +104,7 @@ Thuyền phó nghe bạn, trả lời thành tiếng và biết thẻ nào đang
 Khi bạn nhờ làm việc gì, thuyền phó làm như với một tin nhắn gõ, và báo cho bạn khi xong.
 Mọi thứ dài, và mọi lựa chọn, thuyền phó đặt lên một thẻ để bạn đọc.
 Một hành động chờ chính cú nhấp của bạn, chẳng hạn một lần gộp, vẫn chờ cú nhấp đó trên thẻ của nó.
-Lời bạn nói trong cuộc gọi đi vào cuộc trò chuyện dưới dạng văn bản, được đánh dấu là lời nói. Bản thân âm thanh không bao giờ được giữ lại.
+Lời bạn nói trong cuộc gọi đi vào cuộc trò chuyện dưới dạng văn bản. Bản thân âm thanh không bao giờ được giữ lại.
 
 ### Trả lời trên thẻ {#answer-it-on-a-card}
 

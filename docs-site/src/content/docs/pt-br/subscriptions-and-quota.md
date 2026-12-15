@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "76501ba4043e9f77"
+    "2391647b04b5ce7f"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Assinaturas e franquia
@@ -446,7 +446,7 @@ Na primeira vez que você escolhe um modelo do Grok ou do Google, uma tela de ap
 O Infinitary então faz uma ligação de teste curta com palavras fixas, e só fica com o modelo se ele tanto falou quanto pediu para fazer algo.
 Se a ligação de teste falhar, a linha diz por quê e mantém o modelo que você tinha.
 **Desativar as ligações** no mesmo menu esquece a escolha.
-Os minutos de ligação contam em **Uso** como o trabalho da sua tripulação.
+O que uma ligação usa, conforme o provedor informa, conta em **Uso** como o trabalho da sua tripulação.
 
 ## Conversas longas {#long-conversations}
 

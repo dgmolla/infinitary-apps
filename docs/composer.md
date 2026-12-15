@@ -367,7 +367,8 @@ A key the window takes before the page, such as ⌘L or a size key, never reache
 The window losing focus ends a press too, so a right ⌘+Tab to another app records nothing.
 Off disables the picker but keeps its key, leaves key events alone, and changes the hint to "message your first mate".
 The core persists both choices across launches.
-Off discards capture and pending transcription, hides voice notices, and denies microphone access in the main process.
+Off discards capture and pending transcription, hides voice notices, and denies microphone access in the main process, except to a window while it holds a call with the first mate (`docs/live-voice.md`, "Audio").
+While a call is on, the dictation key does nothing.
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
 A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
 

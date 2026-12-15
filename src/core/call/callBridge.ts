@@ -70,12 +70,12 @@ export class CallBridge {
     );
   }
 
-  /** One request waited too long: it hears that the answer goes on a card. */
+  /** One request waited too long: it hears that the answer will come in the conversation. */
   slow(id: string): WorkResult[] {
     return this.alone(id, WORK_SLOW_RESULT);
   }
 
-  /** One request never reached the first mate: it alone hears that it failed. */
+  /** One request never reached the first mate, or its message failed to send: it alone hears that it failed. */
   unsent(id: string): WorkResult[] {
     return this.alone(id, WORK_FAILED_RESULT);
   }

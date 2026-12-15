@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "3d26d463e8199b30"
+    "f2935d3ec2b507b2"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -104,7 +104,7 @@ Dein erster Offizier hört dich, antwortet laut und weiß, welche Karte du gerad
 Bittest du um etwas, erledigt er es wie bei einer getippten Nachricht und sagt dir, wenn es erledigt ist.
 Alles Lange und jede Entscheidung legt er dir zum Lesen auf eine Karte.
 Eine Aktion, die auf deinen eigenen Klick wartet, etwa ein Zusammenführen, wartet auf ihrer Karte weiter darauf.
-Deine Worte bei einem Anruf kommen als Text in deine Unterhaltung, als gesprochen markiert. Der Ton selbst wird nie gespeichert.
+Deine Worte bei einem Anruf kommen als Text in deine Unterhaltung. Der Ton selbst wird nie gespeichert.
 
 ### Auf einer Karte antworten {#answer-it-on-a-card}
 

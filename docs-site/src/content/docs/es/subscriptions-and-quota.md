@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "76501ba4043e9f77"
+    "2391647b04b5ce7f"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Suscripciones y asignación
@@ -446,7 +446,7 @@ La primera vez que escoges un modelo de Grok o de Google, una pantalla de aproba
 Infinitary hace entonces una breve llamada de prueba con palabras fijas, y se queda con el modelo solo si habló y además pidió hacer algo.
 Si la llamada de prueba falla, la fila dice por qué y conserva el modelo que tenías.
 **Desactivar las llamadas** en el mismo menú olvida la elección.
-Los minutos de llamada cuentan en **Uso** como el trabajo de tu tripulación.
+Lo que usa una llamada, según lo informa su proveedor, cuenta en **Uso** como el trabajo de tu tripulación.
 
 ## Conversaciones largas {#long-conversations}
 

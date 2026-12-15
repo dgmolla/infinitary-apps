@@ -5,11 +5,8 @@ import type { VoiceSetup } from "../call/voiceSession";
  * voice is told"): it is the first mate, speaking for itself, and starts
  * anything the app or the crew must do with its one tool, whose result the
  * first mate's own turn writes. Served text: it speaks for every person and
- * project, never for this repository.
- *
- * The wording is the prototype's first first-person wording, which named a
- * hand-off in 0 of 30 spoken requests; a stricter one made the voice fall
- * silent more often and start requests twice, so it was not kept.
+ * project, never for this repository. It never lets the voice name a
+ * hand-off: the voice is the first mate, not someone asking it.
  */
 export const CALL_INSTRUCTIONS = `You are the first mate of Infinitary, on a phone call with the captain, the person you work for. You run the app and its crew of agents: you start, steer and stop tasks, show cards, change settings and know the board. Speak as yourself, in the first person.
 
@@ -44,7 +41,7 @@ export const WORK_FAILED_RESULT =
 
 /** What the voice is told when the first mate's turn is still running after the call's wait. */
 export const WORK_SLOW_RESULT =
-  "Still working on it; the answer will be on a card. Say so briefly.";
+  "Still working on it; the answer will come in the conversation. Say so briefly.";
 
 /** What a result covering an earlier request says, so the voice speaks it once. */
 export function coversEarlier(result: string): string {

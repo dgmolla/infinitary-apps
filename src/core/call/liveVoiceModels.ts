@@ -315,7 +315,10 @@ export class LiveVoiceModels {
     try {
       return await open();
     } catch (error) {
-      if (error instanceof VoiceRefused) throw new NoVoice({ outcome: "refused" });
+      // A close during setup is also how a provider ends a session for quota
+      // or an expired token, so it says nothing about the model.
+      if (error instanceof VoiceRefused)
+        throw new NoVoice({ outcome: "unreachable", reason: "network" });
       const words = error instanceof Error ? error.message : "";
       if (error instanceof VoiceUnreachable && words === REFUSED_SETUP)
         throw new NoVoice({ outcome: "refused" });
@@ -389,9 +392,9 @@ export class LiveVoiceModels {
     clearTimeout(timer);
     session.close();
     if (spoke && worked) return { outcome: "passed" };
-    // Silence until the limit says nothing about the model, so it marks nothing.
-    return late && !spoke && !worked
-      ? { outcome: "unreachable", reason: "timeout" }
-      : { outcome: "refused" };
+    // A call that ended or ran out with neither speech nor work says nothing
+    // about the model, so it marks nothing.
+    if (!spoke && !worked) return { outcome: "unreachable", reason: late ? "timeout" : "network" };
+    return { outcome: "refused" };
   }
 }

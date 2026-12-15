@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "76501ba4043e9f77"
+    "2391647b04b5ce7f"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Gói đăng ký và hạn mức
@@ -446,7 +446,7 @@ Lần đầu bạn chọn một mô hình của Grok hoặc của Google, một 
 Sau đó Infinitary thực hiện một cuộc gọi thử ngắn với những lời cố định, và chỉ giữ mô hình nếu nó vừa nói vừa yêu cầu làm một việc gì đó.
 Nếu cuộc gọi thử thất bại, hàng đó cho biết lý do và giữ mô hình bạn đã có.
 **Tắt cuộc gọi** trong cùng menu sẽ quên lựa chọn.
-Số phút gọi được tính trong **Sử dụng** như công việc của thủy thủ đoàn.
+Những gì một cuộc gọi sử dụng, theo báo cáo của nhà cung cấp, được tính trong **Sử dụng** như công việc của thủy thủ đoàn.
 
 ## Cuộc trò chuyện dài {#long-conversations}
 

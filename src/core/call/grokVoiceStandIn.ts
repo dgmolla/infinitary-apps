@@ -26,6 +26,8 @@ export class GrokVoiceStandIn {
   closes = 0;
   /** Refuse the next session with this HTTP status, as xAI does a bad sign-in. */
   refuseWith: number | undefined;
+  /** Closes each session at its setup with this code instead of accepting it, as xAI does at a quota limit. */
+  closeAtSetup: number | undefined;
 
   async start(): Promise<string> {
     const server = new WebSocketServer({
@@ -106,6 +108,10 @@ export class GrokVoiceStandIn {
     const message = JSON.parse(text) as StandInMessage;
     this.received.push(message);
     if (message.type === "session.update") {
+      if (this.closeAtSetup) {
+        socket.close(this.closeAtSetup);
+        return;
+      }
       socket.send(JSON.stringify({ type: "session.updated" }));
       return;
     }

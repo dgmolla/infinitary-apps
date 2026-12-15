@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
 import type { SecretConsumer } from "@shared/secrets";
 import type { IntegrationKeys } from "../integrations/secrets";
+import { readBoundedBody } from "../quota/http";
 import type { SecretBroker } from "../secrets/brokers";
 import { canonical, sha256 } from "../secrets/custody";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -126,11 +127,6 @@ function rejectedKey(status: number, body: string): boolean {
   return status === 400 && body.includes("API_KEY_INVALID");
 }
 
-async function readBounded(response: Response): Promise<string> {
-  const text = await response.text();
-  return text.length > MAX_REPLY_BYTES ? "" : text;
-}
-
 /** The live models in Google's list: those that take a bidirectional session. */
 export function geminiLiveModels(body: unknown): GeminiLiveModel[] {
   const models = (body as { models?: unknown[] } | undefined)?.models ?? [];
@@ -178,7 +174,9 @@ async function run(
             redirect: "error",
             signal: AbortSignal.timeout(15_000),
           });
-    const text = await readBounded(response);
+    const text = new TextDecoder().decode(
+      await readBoundedBody(response, MAX_REPLY_BYTES, undefined),
+    );
     if (!response.ok)
       return {
         ok: false,

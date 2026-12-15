@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "3d26d463e8199b30"
+    "f2935d3ec2b507b2"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -104,7 +104,7 @@ O seu imediato ouve você, responde em voz alta e sabe qual cartão está na sua
 Quando você pede que algo seja feito, ele faz como faria para uma mensagem digitada, e avisa quando terminar.
 Tudo o que for longo, e qualquer escolha, ele coloca em um cartão para você ler.
 Uma ação que espera o seu próprio clique, como uma mesclagem, continua esperando por ele no seu cartão.
-As suas palavras em uma ligação entram na sua conversa como texto, marcadas como faladas. O som em si nunca é guardado.
+As suas palavras em uma ligação entram na sua conversa como texto. O som em si nunca é guardado.
 
 ### Responder em um cartão {#answer-it-on-a-card}
 

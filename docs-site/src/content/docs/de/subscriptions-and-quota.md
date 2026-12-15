@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "76501ba4043e9f77"
+    "2391647b04b5ce7f"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abos und Kontingent
@@ -446,7 +446,7 @@ Wählst du zum ersten Mal ein Modell von Grok oder von Google, sagt ein Bestäti
 Infinitary führt dann einen kurzen Testanruf mit festen Worten und behält das Modell nur, wenn es sowohl gesprochen als auch darum gebeten hat, etwas zu tun.
 Schlägt der Testanruf fehl, sagt die Zeile, warum, und behält das Modell, das du hattest.
 **Anrufe ausschalten** im selben Menü vergisst die Auswahl.
-Anrufminuten zählen unter **Nutzung** wie die Arbeit deiner Crew.
+Was ein Anruf verbraucht, wie sein Anbieter es meldet, zählt unter **Nutzung** wie die Arbeit deiner Crew.
 
 ## Lange Unterhaltungen {#long-conversations}
 

@@ -79,7 +79,7 @@ Your first mate hears you, answers out loud, and knows which card is in front of
 When you ask for something to be done, it does it as it would for a typed message, and tells you when it is done.
 Anything long, and any choice, it puts on a card for you to read.
 An action that waits for your own click, such as a merge, still waits for it on its card.
-Your words on a call go into your conversation as text, marked as spoken. The sound itself is never kept.
+Your words on a call go into your conversation as text. The sound itself is never kept.
 
 ### Answer it on a card
 

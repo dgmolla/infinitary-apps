@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "76501ba4043e9f77"
+    "2391647b04b5ce7f"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abonnements et allocation
@@ -446,7 +446,7 @@ La première fois que vous choisissez un modèle de Grok ou de Google, un écran
 Infinitary passe alors un court appel de test avec des mots fixes, et ne garde le modèle que s’il a à la fois parlé et demandé à faire quelque chose.
 Si l’appel de test échoue, la ligne dit pourquoi et garde le modèle que vous aviez.
 **Désactiver les appels** dans le même menu oublie le choix.
-Les minutes d’appel comptent sous **Utilisation** comme le travail de votre équipage.
+Ce qu’un appel utilise, tel que son fournisseur le déclare, compte sous **Utilisation** comme le travail de votre équipage.
 
 ## Longues conversations {#long-conversations}
 

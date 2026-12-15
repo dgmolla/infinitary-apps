@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "3d26d463e8199b30"
+    "f2935d3ec2b507b2"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -104,7 +104,7 @@ Votre second vous entend, répond à voix haute et sait quelle carte se trouve d
 Quand vous demandez que quelque chose soit fait, il le fait comme pour un message tapé, et vous dit quand c’est fait.
 Il met tout ce qui est long, et chaque choix, sur une carte que vous lirez.
 Une action qui attend votre propre clic, comme une fusion, l’attend toujours sur sa carte.
-Vos paroles pendant un appel entrent dans votre conversation sous forme de texte, marquées comme dites à l’oral. Le son lui-même n’est jamais conservé.
+Vos paroles pendant un appel entrent dans votre conversation sous forme de texte. Le son lui-même n’est jamais conservé.
 
 ### Lui répondre sur une carte {#answer-it-on-a-card}
 

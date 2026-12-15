@@ -261,6 +261,38 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  it("answers only its own request when its message fails to send, leaving earlier ones open", async () => {
+    let sends = 0;
+    calls = new Calls({
+      voices: models,
+      firstMate: {
+        converse: (turn) => {
+          turn.onAsk(`ask-${++sends}`);
+          // The first message stays with the first mate; the second fails to send.
+          return sends === 1 ? new Promise(() => {}) : Promise.reject(new Error("send failed"));
+        },
+      },
+      card: (id) => CARDS.get(id),
+      onEvent: () => () => {},
+      recordUsage: () => {},
+    });
+    const callId = await startCall();
+    const first = standIn.askForWork("Show me the board");
+    await until(() => sends === 1 || undefined, "the first request reached the first mate");
+    const second = standIn.askForWork("Start the release");
+    const resultFor = (id: string) =>
+      standIn.received.find(
+        (message) =>
+          message.type === "conversation.item.create" &&
+          (message.item as { call_id?: string }).call_id === id,
+      );
+
+    const output = await until(() => resultFor(second), "a result for the failed request");
+    expect((output.item as { output: string }).output).toBe(WORK_FAILED_RESULT);
+    expect(resultFor(first)).toBeUndefined();
+    calls.end(callId);
+  });
+
   it("carries the captain's speech to the voice and the voice's speech to the window", async () => {
     const callId = await startCall();
     const pcm = Buffer.from([1, 0, 2, 0, 3, 0]).toString("base64");
@@ -349,5 +381,16 @@ describe("picking a live voice model", () => {
     });
     expect(view.check).toEqual({ outcome: "unreachable", reason: "sign-in" });
     expect(settings.getLiveVoice().pick).toBeNull();
+  });
+
+  it("marks nothing about the model when xAI closes the connection during setup", async () => {
+    standIn.closeAtSetup = 1011;
+    const view = await models.set({
+      pick: { source: "xai", model: GROK_VOICE_MODEL },
+      approve: LIVE_VOICE_APPROVAL_VERSION,
+    });
+    expect(view.check).toEqual({ outcome: "unreachable", reason: "network" });
+    expect(settings.getLiveVoice().pick).toBeNull();
+    expect(settings.getLiveVoiceRefusals()).toEqual([]);
   });
 });

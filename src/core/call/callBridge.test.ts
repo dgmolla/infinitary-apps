@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coversEarlier, WORK_FAILED_RESULT } from "../prompts/liveVoiceCall";
+import { coversEarlier, WORK_FAILED_RESULT, WORK_SLOW_RESULT } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
 
 /**
@@ -95,7 +95,8 @@ function run(events: Event[]): void {
         batch.map((result) => result.id),
         context,
       ).toEqual(made.includes(id) && !answered.has(id) ? [id] : []);
-      if (batch[0]) take(batch, batch[0].result, context);
+      if (batch[0])
+        take(batch, event.kind === "slow" ? WORK_SLOW_RESULT : WORK_FAILED_RESULT, context);
     }
     expect(bridge.open, context).toBe(made.length - answered.size);
   });

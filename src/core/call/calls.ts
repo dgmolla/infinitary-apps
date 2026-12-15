@@ -6,7 +6,7 @@ import type { CallEnd, CallLive, CallStarted } from "@shared/liveVoice";
 import { CALL_SETUP, cardNoteText } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
-import type { VoiceEvents } from "./voiceSession";
+import type { VoiceEvents, VoiceUsage } from "./voiceSession";
 
 /**
  * A call with the first mate (docs/live-voice.md): the live voice model the
@@ -53,7 +53,7 @@ export type CallsOptions = {
     taskId: string;
     accountId?: string;
     model: { provider: string; id: string };
-    usage: { input?: number; output?: number };
+    usage: VoiceUsage;
   }): void;
   workWaitMs?: number;
 };
@@ -210,7 +210,7 @@ export class Calls {
             askId = id;
           },
         })
-        .catch(() => this.send(call, call.bridge.failed()));
+        .catch(() => this.send(call, call.bridge.unsent(request.id)));
     }
     call.bridge.requested(request.id, askId);
     if (!askId) {

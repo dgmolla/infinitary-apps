@@ -393,7 +393,7 @@ The first time you pick a model from Grok or from Google, an approval screen say
 Infinitary then holds one short test call with fixed words, and keeps the model only if it both spoke and asked to do something.
 If the test call fails, the row says why and keeps the model you had.
 **Turn calls off** in the same menu forgets the pick.
-Call minutes count under **Usage** like your crew's work.
+What a call uses, as its provider reports it, counts under **Usage** like your crew's work.
 
 ## Long conversations
 

@@ -26,7 +26,8 @@ export type VoiceEvents = {
   closed(how: "provider-closed" | "failed", detail?: string): void;
 };
 
-export type VoiceUsage = { input?: number; output?: number };
+/** `reasoning` is thinking tokens, already included in `output`, as the usage record keeps them. */
+export type VoiceUsage = { input?: number; output?: number; reasoning?: number };
 
 export type VoiceSession = {
   /** A piece of the captain's speech: 16 kHz 16-bit mono. */
@@ -88,6 +89,9 @@ function untilReady(
       socket.off("error", onError);
       socket.off("open", onOpen);
       if (error) {
+        // Closing a socket still connecting makes ws emit 'error' on a later
+        // tick; without a listener that is an uncaught exception.
+        socket.on("error", () => {});
         try {
           socket.close();
         } catch {
@@ -379,15 +383,21 @@ export async function openGeminiVoice(input: {
         });
     }
     const usage = message.usageMetadata as Record<string, unknown> | undefined;
-    if (usage)
+    if (usage) {
+      const prompt = count(usage.promptTokenCount);
+      const response = count(usage.responseTokenCount);
+      // Gemini bills thinking as output but reports it apart from the response.
+      const thoughts = count(usage.thoughtsTokenCount);
+      const output =
+        response === undefined && thoughts === undefined
+          ? undefined
+          : (response ?? 0) + (thoughts ?? 0);
       input.events.usage({
-        ...(count(usage.promptTokenCount) !== undefined
-          ? { input: count(usage.promptTokenCount) }
-          : {}),
-        ...(count(usage.responseTokenCount) !== undefined
-          ? { output: count(usage.responseTokenCount) }
-          : {}),
+        ...(prompt !== undefined ? { input: prompt } : {}),
+        ...(output !== undefined ? { output } : {}),
+        ...(thoughts !== undefined ? { reasoning: thoughts } : {}),
       });
+    }
   });
   socket.on("close", () => {
     if (closed) return;
