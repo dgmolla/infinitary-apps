@@ -77,7 +77,7 @@ The main process allows the window's microphone during a call even with dictatio
 The person's spoken words reach the record as the messages the first mate answers, marked spoken; the first mate's replies are its own replies.
 The provider's transcript of the call stays in the window's memory for captions and goes with it.
 A call's tokens land in usage with the task id `live-voice-call`, and a test call's with `live-voice-check`, on the Grok account or as Google's model, so both count as other work (`docs/usage.md`).
-Usage holds only what the provider reports: a call's minutes are not recorded, and a provider that reports no tokens, as Grok Voice did in every measured call, leaves nothing in usage.
+Usage holds only what the provider reports: a call's minutes are not recorded, and a provider that reports no tokens, as Grok Voice does, leaves nothing in usage.
 
 ## Stand-ins
 
