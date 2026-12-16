@@ -447,7 +447,14 @@ class SettingsPagesJourney : TalkJourney() {
 
     /** At twice the text size every page still reads whole. */
     private fun textSize() {
+        // The activity is made again for the new text size, so the pictures wait until the list is drawn at twice the size:
+        // one taken sooner catches the old window fading out over the new.
+        toTop()
+        val plain = sheetReveal(By.res("settings-computer"), "the computer's row at the plain text size").visibleBounds.height()
         device.executeShellCommand("settings put system font_scale 2.0")
+        requireSoon("The text never grew to twice its size, in the one window left", 20_000) {
+            sheetWindows() == 1 && device.findObject(By.res("settings-computer"))?.visibleBounds?.height()?.let { it > plain } == true
+        }
         device.waitForIdle()
         sheetReveal(By.res("settings-intelligence"), "Intelligence's row at twice the text size", 20_000)
         toTop()
@@ -696,14 +703,16 @@ class SettingsPagesJourney : TalkJourney() {
         }
     }
 
-    private fun sheetPage(): AccessibilityNodeInfo? {
-        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-            node ?: return null
-            if (node.viewIdResourceName == "settings-sheet") return node
-            for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
-            return null
-        }
-        return instrumentation.uiAutomation.windows.firstNotNullOfOrNull { find(it.root) }
+    private fun sheetPage(): AccessibilityNodeInfo? = instrumentation.uiAutomation.windows.firstNotNullOfOrNull { findSheet(it.root) }
+
+    /** How many windows show Settings: two while an activity made again for a new configuration replaces the old one. */
+    private fun sheetWindows(): Int = instrumentation.uiAutomation.windows.count { findSheet(it.root) != null }
+
+    private fun findSheet(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+        node ?: return null
+        if (node.viewIdResourceName == "settings-sheet") return node
+        for (index in 0 until node.childCount) findSheet(node.getChild(index))?.let { return it }
+        return null
     }
 
     private companion object {
