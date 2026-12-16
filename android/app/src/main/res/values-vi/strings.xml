@@ -3972,6 +3972,7 @@
     <string name="phoneSettingsDevices">Thiết bị</string>
     <string name="phoneSettingsFoldSplit">Chia đôi tại nếp gấp</string>
     <string name="phoneSettingsFoldSplitScope">Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên iPad.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên máy tính bảng.</string>
     <string name="phoneSettingsGeneral">Cài đặt chung</string>
     <string name="phoneSettingsGoogleSignedIn">Đã đăng nhập</string>
     <string name="phoneSettingsGoogleSignedOut">Chưa đăng nhập</string>

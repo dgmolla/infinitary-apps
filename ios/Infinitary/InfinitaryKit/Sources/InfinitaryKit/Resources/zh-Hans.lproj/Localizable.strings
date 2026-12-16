@@ -3543,6 +3543,7 @@
 "phoneSettingsDevices" = "设备";
 "phoneSettingsFoldSplit" = "在折痕处分开";
 "phoneSettingsFoldSplitScope" = "像书一样展开时，这部手机在折痕一侧显示任务和动态，另一侧显示主页。关闭后按 iPad 的方式排布。";
+"phoneSettingsFoldSplitScopeAndroid" = "像书一样展开时，这部手机在折痕一侧显示任务和动态，另一侧显示主页。关闭后按平板电脑的方式排布。";
 "phoneSettingsGeneral" = "通用";
 "phoneSettingsGoogleSignedIn" = "已登录";
 "phoneSettingsGoogleSignedOut" = "未登录";

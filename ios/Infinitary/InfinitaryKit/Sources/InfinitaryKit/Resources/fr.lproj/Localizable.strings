@@ -3543,6 +3543,7 @@
 "phoneSettingsDevices" = "Appareils";
 "phoneSettingsFoldSplit" = "Séparer au pli";
 "phoneSettingsFoldSplitScope" = "Ouvert comme un livre, ce téléphone affiche Tâches et Activité d’un côté du pli et Accueil de l’autre. Désactivez-le pour une disposition comme sur un iPad.";
+"phoneSettingsFoldSplitScopeAndroid" = "Ouvert comme un livre, ce téléphone affiche Tâches et Activité d’un côté du pli et Accueil de l’autre. Désactivez-le pour une disposition comme sur une tablette.";
 "phoneSettingsGeneral" = "Général";
 "phoneSettingsGoogleSignedIn" = "Connecté";
 "phoneSettingsGoogleSignedOut" = "Non connecté";

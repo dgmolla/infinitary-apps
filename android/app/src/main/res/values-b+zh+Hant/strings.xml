@@ -3972,6 +3972,7 @@
     <string name="phoneSettingsDevices">裝置</string>
     <string name="phoneSettingsFoldSplit">在摺痕處分開</string>
     <string name="phoneSettingsFoldSplitScope">像書一樣展開時，這支手機會在摺痕一側顯示「任務」和「動態」，另一側顯示「首頁」。關閉後會以 iPad 的方式排列。</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">像書一樣展開時，這支手機會在摺痕一側顯示「任務」和「動態」，另一側顯示「首頁」。關閉後會以平板電腦的方式排列。</string>
     <string name="phoneSettingsGeneral">一般</string>
     <string name="phoneSettingsGoogleSignedIn">已登入</string>
     <string name="phoneSettingsGoogleSignedOut">未登入</string>

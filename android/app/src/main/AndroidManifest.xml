@@ -21,10 +21,16 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.Infinitary">
+        <!-- Google Play's adaptive rules: the window fills any display, split screen and free-form included, and a turn, a fold
+             or a resize changes the window without making it again, so the card, its scroll, the draft, typed text, the
+             keyboard and playback stay (docs/android.md, "Tablets and foldables"). A new language or theme still makes it
+             again. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

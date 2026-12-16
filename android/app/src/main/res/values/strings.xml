@@ -4114,6 +4114,7 @@
     <string name="phoneSettingsDevices">Devices</string>
     <string name="phoneSettingsFoldSplit">Split at the fold</string>
     <string name="phoneSettingsFoldSplitScope">Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as an iPad does.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as a tablet does.</string>
     <string name="phoneSettingsGeneral">General</string>
     <string name="phoneSettingsGoogleSignedIn">Signed in</string>
     <string name="phoneSettingsGoogleSignedOut">Not signed in</string>

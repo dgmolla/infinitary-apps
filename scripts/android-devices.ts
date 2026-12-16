@@ -150,6 +150,22 @@ export function patchConfig(text: string, settings: Record<string, string | numb
 
 export type FoldPose = "closed" | "half" | "open";
 
+/** Where the emulator foldable's device states live; the device state service reads this copy at start. */
+export const FOLD_STATES_FILE = "/data/system/devicestate/device_state_configuration.xml";
+
+/**
+ * The emulator numbers a foldable's device states from 1 (CLOSED, HALF_OPENED, OPENED), while the Google APIs system
+ * image's `config_device_state_postures` counts from 0 as Pixel foldables do (0 closed, 1 half open, 2 open). Off by one,
+ * the open emulator reads as closed and Jetpack WindowManager reports no fold to an app. Renumbering the states from 0
+ * gives each pose its own posture; states already counted from 0 stay as they are.
+ */
+export function foldStatesFromZero(xml: string): string {
+  const ids = [...xml.matchAll(/<identifier>(\d+)<\/identifier>/g)].map((match) => Number(match[1]));
+  if (ids.length === 0 || Math.min(...ids) === 0) return xml;
+  const shift = Math.min(...ids);
+  return xml.replace(/<identifier>(\d+)<\/identifier>/g, (_, id: string) => `<identifier>${Number(id) - shift}</identifier>`);
+}
+
 /** The emulator console words that put a foldable in each pose: `adb emu fold`, `adb emu posture 2` and `adb emu unfold`. */
 export function foldCommand(pose: FoldPose): string[] {
   switch (pose) {

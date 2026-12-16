@@ -221,6 +221,7 @@ internal fun CardBack(
                 Spacer(Modifier.weight(1f))
                 Text(PhoneCardWords.threadCount(messages.size).uppercase(), style = PhoneFonts.micro, color = palette.muted,
                     modifier = Modifier.testTag("thread-count"))
+                CardSizeButton()
                 // A tap the back's scroll or the row took still puts the card aside, as on the face (`tapThroughScroll`).
                 IconButton(onClick = onAside, enabled = asideEnabled, modifier = Modifier.size(48.dp)
                     .tapThroughScroll(enabled = asideEnabled, onTap = onAside).testTag("card-aside")

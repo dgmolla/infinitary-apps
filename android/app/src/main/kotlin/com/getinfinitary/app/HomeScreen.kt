@@ -231,8 +231,6 @@ fun onStage(cards: List<PhoneCard>): List<PhoneCard> =
     cards.filter { (it.awaiting == null || it.sentBackAt != null) && !it.minimized && !it.isPast }
 
 internal val TOP_BAR = 56.dp
-/** A wide window's sidebar of Tasks, Activity and Panels, beside the Home column. */
-internal val SIDEBAR_WIDTH = 380.dp
 
 /** Frosted surfaces need Android 12 and window blur on; Battery Saver and the developer option turn it off. */
 @Composable
@@ -408,7 +406,7 @@ private fun CardRow(
             pageSpacing = 8.dp,
             beyondViewportPageCount = neighbours,
             flingBehavior = PagerDefaults.flingBehavior(pager),
-            modifier = Modifier.weight(1f).widthIn(max = 576.dp).testTag("card-row"),
+            modifier = Modifier.weight(1f).widthIn(max = LocalCardRowWidth.current).testTag("card-row"),
         ) { index ->
             val card = stage[index]
             key(card.id) {
@@ -767,11 +765,12 @@ internal fun CardPage(
         if (typingHere) typing.card = card.id
         onDispose { if (typing.card == card.id) typing.card = null }
     }
-    KeepCardPlace(scroll, typingHere) { bodySpan }
-    // Turning the phone makes the activity again, which drops the focus: a reply that held the keyboard as the window went
-    // takes it back once the new window holds the focus. After a turn the system opens the reply's input more than once,
-    // and drops a show asked while it does, at moments the app cannot see; so the keyboard is asked for again every 20
-    // frames until it shows, the reply loses the focus, or 120 frames have passed.
+    KeepCardPlace(scroll, typingHere, holdsKeyboard = typingHere && keyboardUp) { bodySpan }
+    // A window made again, as for a new language, drops the focus: a reply that held the keyboard as the window went takes
+    // it back once the new window holds the focus. A turn, a fold or a resize keeps the window (the manifest's
+    // configChanges). After the window is made again the system opens the reply's input more than once, and drops a show
+    // asked while it does, at moments the app cannot see; so the keyboard is asked for again every 20 frames until it
+    // shows, the reply loses the focus, or 120 frames have passed.
     var replyHeld by rememberSaveable { mutableStateOf(false) }
     val replyResumes = remember { replyHeld }
     SideEffect { replyHeld = replyFocused && keyboardUp }

@@ -4,6 +4,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -88,6 +94,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.getinfinitary.kit.PhoneMessageHint
@@ -210,6 +217,16 @@ fun PhoneWorkspace(
     var filterFromKeys by remember { mutableStateOf(false) }
     fun openFilter(fromKeys: Boolean) { filterFromKeys = fromKeys; sheet = PhoneSheet.Filter }
     val draft = rememberMessageDraft()
+    // This device's own layout choices (docs/android.md, "Tablets and foldables").
+    val foldPrefs = LocalFoldPrefs.current ?: remember { PhoneFoldPrefs(MemorySaved()) }
+    val split by foldPrefs.split.collectAsState()
+    val maximizedChoice by foldPrefs.maximized.collectAsState()
+    val panelsChoice by foldPrefs.panels.collectAsState()
+    val windowFolds = LocalFolds.current
+    // Whether a field in the panel holds the focus: Tasks' search, a record's steer box or a panel's page.
+    var panelFocused by remember { mutableStateOf(false) }
+    // The card the stage shows, which the message box names as its hint.
+    var inView by remember { mutableStateOf<PhoneCard?>(null) }
     val pagerKeys = remember { PagerKeys() }
     val swipe = appearance?.swipeToDecide?.collectAsState()?.value == true
     // A press of the find key asks the list to open its search and take focus, even when Tasks is already shown; the list
@@ -378,16 +395,45 @@ fun PhoneWorkspace(
             }
         }.onFocusChanged { holdsFocus = it.hasFocus }.focusRequester(keys).focusable(),
     ) {
-        val wide = PhoneLayout.wide(maxWidth.value.toInt(), maxHeight.value.toInt())
+        // The window's room decides the layout, never the kind of device: one placement for every pose, so a turn or a fold
+        // moves the card, the draft and the panel without making them again (`PhonePages`).
+        val onItsSide = maxHeight < PhoneLayout.REGULAR_HEIGHT.dp
+        val imeUp = WindowInsets.isImeVisible
+        // A window short of the regular height always lays out one column, so the strip's tab is the one shown there.
+        val barAside = onItsSide && tab == PhoneTab.Home && imeUp
+        val bars = WindowInsets.safeDrawing.exclude(WindowInsets.ime)
+        val direction = LocalLayoutDirection.current
+        val inset = { px: Int -> px / density.density }
+        val contentLeft = inset(bars.getLeft(density, direction))
+        val contentTop = inset(bars.getTop(density)) + (if (barAside) 0f else TOP_BAR.value) + underBar.value
+        val contentWidth = maxWidth.value - contentLeft - inset(bars.getRight(density, direction))
+        val contentHeight = maxHeight.value - contentTop - inset(bars.getBottom(density))
+        val keyboard = inset((WindowInsets.ime.getBottom(density) - bars.getBottom(density)).coerceAtLeast(0))
+        val room = PhonePages.Room(
+            maxWidth.value, maxHeight.value, contentWidth, contentHeight,
+            windowFolds.map { fold ->
+                val box = fold.bounds
+                PhoneFold(PageRect(box.left / density.density - contentLeft, box.top / density.density - contentTop, box.right / density.density - contentLeft, box.bottom / density.density - contentTop), fold.halfOpened)
+            },
+        ).let { if (direction == LayoutDirection.Rtl) it.mirrored() else it }
+        val asked = PhonePages.Choices(
+            split = split, panelsShown = panelsChoice, maximized = maximizedChoice, cardShown = homeStage.isNotEmpty(),
+            typing = imeUp && !panelFocused, panelTyping = imeUp && panelFocused,
+        )
+        val pages = PhonePages.pages(room, asked)
+        val wide = PhonePages.sidebar(pages)
+        val choices = asked.copy(recordShown = wide && record != null)
+        val maximized = PhonePages.maximized(pages, choices)
+        // Whether the panel is folded away in the pose under the keyboard's: typing never brings a folded panel back.
+        val folded = PhonePages.panelsFolded(pages, room, choices.copy(typing = false, panelTyping = false))
+            && pages !is PhonePages.Pages.PanelTyping
         val shown = if (wide) PhoneTab.Home else tab
         val onHome = shown == PhoneTab.Home
         LaunchedEffect(homeCard, onHome, conversation.opened) {
             if (conversation.homeShows(homeCard, onHome) && sheet == PhoneSheet.None) sheet = PhoneSheet.Conversation
         }
         // A phone on its side leaves Home about two lines above the keyboard, so while the keyboard is up there the bar,
-        // and the reach line and the focus row under it, step aside for the field and come back as it closes.
-        val onItsSide = maxHeight < PhoneLayout.REGULAR_HEIGHT.dp
-        val barAside = onItsSide && shown == PhoneTab.Home && WindowInsets.isImeVisible
+        // and the reach line and the focus row under it, step aside for the field and come back as it closes (`barAside`).
         // The status bar steps aside with it, as an iPhone on its side shows none, which leaves a three-line reply room
         // above the keyboard; a swipe from the screen's edge shows it for a moment.
         val activity = LocalActivity.current
@@ -402,7 +448,7 @@ fun PhoneWorkspace(
         }
         SideEffect {
             wideWindow = wide
-            panels.visible = if (wide) rail == PhoneTab.Panels && record == null else shown == PhoneTab.Panels
+            panels.visible = if (wide) rail == PhoneTab.Panels && record == null && !folded && !maximized else shown == PhoneTab.Panels
         }
         val overScene = sceneRecord?.takeIf { !wide && shown == PhoneTab.Home }
         val recordShown = record != null && (wide || tab != PhoneTab.Home) || overScene != null
@@ -418,7 +464,8 @@ fun PhoneWorkspace(
         // Open task in a crewmate's summary: the sidebar's record on a wide window, else the record over Home.
         // A card's task key opens its record where Home opens one from the scene; an asked line's card comes forward on Home.
         fun cardOpeners(task: (String) -> Unit) = CardOpeners(task) { id -> openCardOnHome(id, session, focus, scope) }
-        fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id } else sceneRecord = id }
+        // A record in the panel's place restores a maximized card, so the record shows beside it.
+        fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id; if (maximizedChoice) foldPrefs.maximize(false) } else sceneRecord = id }
         fun openConversation() { conversation.afresh(); sheet = PhoneSheet.Conversation }
 
         // On a wide window a record takes the whole sidebar's place, whichever list opened it.
@@ -439,26 +486,36 @@ fun PhoneWorkspace(
             }
         }
 
-        Column(Modifier.fillMaxSize().hazeSource(haze).safeDrawingPadding()) {
+        // The keyboard is left to the pages, which place each part above it or under it.
+        Column(Modifier.fillMaxSize().hazeSource(haze).windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))) {
             Spacer(Modifier.height(if (barAside) 0.dp else TOP_BAR))
             Column(Modifier.fillMaxWidth().stepAside(barAside).onSizeChanged { underBar = with(density) { it.height.toDp() } }) {
                 // The sample says so on the same line, with Leave the sample beside it.
                 if (session.isSample) SampleLine(home::leaveSample) else ReachLine(session, reach) { sheet = PhoneSheet.Computer }
                 FocusRow(session, focus) { openFilter(fromKeys = false) }
             }
-            if (wide) {
-                Row(Modifier.weight(1f).fillMaxWidth()) {
-                    Column(Modifier.width(SIDEBAR_WIDTH).fillMaxHeight().background(palette.panel).testTag("phone-sidebar")) {
-                        if (record == null) {
+            val homeShown = wide || shown == PhoneTab.Home
+            val panelShown = if (wide) !folded && !maximized else shown != PhoneTab.Home
+            val cardTyping = imeUp && typing.card != null
+            val homeWaits = pages is PhonePages.Pages.PanelTyping
+            val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
+            PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth()) {
+                if (panelShown) {
+                    DisposableEffect(Unit) { onDispose { panelFocused = false } }
+                    Column(
+                        Modifier.layoutId(PagePart.Panel).waits(pages is PhonePages.Pages.Typing).onFocusChanged { panelFocused = it.hasFocus }
+                            .then(if (wide) Modifier.background(palette.panel).testTag("phone-sidebar") else Modifier),
+                    ) {
+                        if (wide && record == null) {
                             SingleChoiceSegmentedButtonRow(
                                 Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2)
                                     .testTag("sidebar-picker"),
                             ) {
-                                val choices = tabs.filter { it != PhoneTab.Home }
-                                choices.forEachIndexed { index, choice ->
+                                val picks = tabs.filter { it != PhoneTab.Home }
+                                picks.forEachIndexed { index, choice ->
                                     SegmentedButton(
                                         selected = rail == choice, onClick = { rail = choice },
-                                        shape = SegmentedButtonDefaults.itemShape(index, choices.size),
+                                        shape = SegmentedButtonDefaults.itemShape(index, picks.size),
                                         colors = SegmentedButtonDefaults.colors(
                                             activeContainerColor = palette.accentDim, activeContentColor = palette.text,
                                             inactiveContainerColor = palette.panel, inactiveContentColor = palette.secondary,
@@ -470,17 +527,29 @@ fun PhoneWorkspace(
                                 }
                             }
                         }
-                        side(rail, Modifier.weight(1f).fillMaxWidth())
+                        side(if (wide) rail else shown, Modifier.weight(1f).fillMaxWidth())
                     }
-                    CompositionLocalProvider(LocalCardOpeners provides cardOpeners(::openFromScene)) {
-                        HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, swipe, Modifier.weight(1f))
+                    if (wide) Box(Modifier.layoutId(PagePart.Divider).background(palette.line))
+                }
+                if (homeShown) CompositionLocalProvider(
+                    LocalWorkspaceFocus provides keys,
+                    LocalCardOpeners provides cardOpeners(::openFromScene),
+                    LocalCardSize provides sizeControl,
+                    LocalCardRowWidth provides if (maximized) contentWidth.coerceAtLeast(0f).dp else LocalCardRowWidth.current,
+                ) {
+                    // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
+                    // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
+                    Box(Modifier.layoutId(PagePart.Stage).zIndex(1f).waits(homeWaits)) {
+                        HomeStage(session, homeStage, bodies, scene, focus.focus, Modifier.fillMaxSize(), panels, pagerKeys, frosted, ::openFromScene, keeper, { pastId = null }, typing, fieldPhotos, pagerAside = cardTyping || (imeUp && onItsSide), snug = imeUp && onItsSide,
+                            greetingDraft = { words -> draft.put(words) }, swipe = swipe) { card ->
+                            inView = card
+                            homeCard = card?.takeIf { it.panelEntryId == null }?.id
+                        }
+                    }
+                    if (!maximized) Box(Modifier.layoutId(PagePart.Composer).waits(homeWaits).stepAside(cardTyping)) {
+                        MessageBox(session, draft, focus.focus, cardUp = homeStage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask) }, haze, frosted, over("message-box", 24.dp), ::openConversation, pastCard = past?.id, onItsSide = onItsSide, short = imeUp && onItsSide, aside = cardTyping)
                     }
                 }
-            } else when (shown) {
-                PhoneTab.Home -> CompositionLocalProvider(LocalCardOpeners provides cardOpeners(::openFromScene)) {
-                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, swipe, Modifier.weight(1f))
-                }
-                else -> side(shown, Modifier.weight(1f).fillMaxWidth())
             }
         }
 
@@ -501,6 +570,17 @@ fun PhoneWorkspace(
                     },
             ) {
                 Icon(PhoneIcons.settings, contentDescription = null, tint = palette.text, modifier = Modifier.size(20.dp))
+            }
+            // Fold panels or Show panels, beside Settings wherever a panel shares the window with a card.
+            if (PhonePages.panelsButton(pages, choices)) {
+                val words = if (folded) PhoneMessages.`shellCardShowPanels`() else PhoneMessages.`shellCardFoldPanels`()
+                IconButton(
+                    onClick = { foldPrefs.panels(shown = folded) },
+                    modifier = Modifier.padding(start = PhoneTheme.space2).size(48.dp).floating(haze, CircleShape, palette, frosted, over("toggle-phone-panels", 24.dp))
+                        .testTag("toggle-phone-panels").semantics { contentDescription = words },
+                ) {
+                    Icon(if (folded) PhoneIcons.panelOpen else PhoneIcons.panelClose, contentDescription = null, tint = palette.text, modifier = Modifier.size(20.dp))
+                }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 if (!wide) TabStrip(tabs, tab, haze, frosted, over("tabs", 24.dp)) { picked ->
@@ -555,7 +635,7 @@ fun PhoneWorkspace(
                 newCard, haze, frosted,
                 open = { focus.letThrough(newCard.cardId); session.show(newCard.cardId); session.dismissNotice(newCard) },
                 dismiss = { session.dismissNotice(newCard) },
-                modifier = Modifier.safeDrawingPadding().padding(top = TOP_BAR + underBar + PhoneTheme.space2, start = if (wide) SIDEBAR_WIDTH else 0.dp)
+                modifier = Modifier.safeDrawingPadding().padding(top = TOP_BAR + underBar + PhoneTheme.space2, start = ((pages as? PhonePages.Pages.Beside)?.stage?.takeIf { !folded && !maximized } ?: 0f).dp)
                     .fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally),
             )
         }
@@ -610,64 +690,6 @@ internal fun NewCardNotice(notice: PhoneNotice, haze: HazeState, frosted: Boolea
     ) {
         Text((if (notice.reply) PhoneMessages.`phoneNoticeReply`() else PhoneMessages.`phoneNoticeNewCard`()).uppercase(), style = PhoneFonts.micro, color = palette.accent, maxLines = 1, softWrap = false)
         Text(notice.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-/**
- * Home: the stage's row of cards and, under it, the message box with its last two rounds, or the newest alone over a
- * card. While a card's reply or a text box in its body holds the keyboard, the pager and the message box step aside, the
- * box keeping its draft and photos, and the card grows down to 8 dp above the keyboard; they come back as the keyboard
- * closes. On a phone on its side (`onItsSide`) the message box draws no last rounds, and whenever the keyboard is up the
- * pager steps aside, the message box shortens and the card drops the 8 dp above and under it.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun HomeColumn(
-    session: PhoneSession,
-    panels: PanelsModel,
-    draft: MessageDraft,
-    stage: List<PhoneCard>,
-    /** The past card standing alone on the stage, which a message sent beside it names. */
-    past: String?,
-    onHidePast: () -> Unit,
-    bodies: MutableMap<String, Int>,
-    keeper: CardBodyKeeper,
-    fieldPhotos: CardFieldPhotos,
-    scene: CrewSceneHost,
-    focus: String?,
-    recordTask: () -> String?,
-    haze: HazeState,
-    frosted: Boolean,
-    over: OverScene?,
-    pagerKeys: PagerKeys,
-    openConversation: () -> Unit,
-    /** The computer's card in view, or null with none or a panel's own card. */
-    onCardInView: (String?) -> Unit,
-    openTask: (String) -> Unit,
-    typing: CardTyping,
-    onItsSide: Boolean,
-    /** The workspace's focus, which takes the focus back from a field whose keyboard a card or the message box puts down. */
-    keys: FocusRequester,
-    /** Swipe to decide is on, so the stage shows its cards as a deck. */
-    swipe: Boolean,
-    modifier: Modifier,
-) {
-    var inView by remember { mutableStateOf<com.getinfinitary.kit.PhoneCard?>(null) }
-    val keyboardUp = WindowInsets.isImeVisible
-    val cardTyping = keyboardUp && typing.card != null
-    CompositionLocalProvider(LocalWorkspaceFocus provides keys) {
-        Column(modifier.fillMaxHeight().imePadding()) {
-            // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
-            // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
-            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide,
-                greetingDraft = { words -> draft.put(words) }, swipe = swipe) { card ->
-                inView = card
-                onCardInView(card?.takeIf { it.panelEntryId == null }?.id)
-            }
-            Box(Modifier.stepAside(cardTyping)) {
-                MessageBox(session, draft, focus, cardUp = stage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past, onItsSide = onItsSide, short = keyboardUp && onItsSide, aside = cardTyping)
-            }
-        }
     }
 }
 

@@ -16,7 +16,8 @@ import kotlin.math.abs
 
 /**
  * The `cards-turn-place` part (scripts/android-test-plan.ts): a Home card keeps its place through a turn of the phone and a
- * new look (`docs/android.md`, "Home"), each of which makes the app's window again. INF-13708, from INF-13689's emulator
+ * new look (`docs/android.md`, "Home"). A new look makes the app's window again; a turn keeps the window and lays it out
+ * again (`android:configChanges`, docs/android.md, "Tablets and foldables"). INF-13708, from INF-13689's emulator
  * reading on main: with a card read at its Send, `cmd uimode night yes` moved the queued notes' count from 197 to 295 px
  * and left Send off the screen, and a turn and back did the same. The iPhone keeps its window through both, so this part
  * is Android's alone.
@@ -80,10 +81,10 @@ class CardsTurnPlaceJourney : CardLayoutJourney() {
         remade(card, "the look turned light", drawn) { device.executeShellCommand("cmd uimode night no") }
         check("the look turned light")
         try {
-            remade(card, "the turn onto its side", drawn) { device.setOrientationLeft() }
+            remade(card, "the turn onto its side", drawn, remakes = false) { device.setOrientationLeft() }
             picture("turn-place-$step-2-on-its-side")
             onItsSide(card, step)?.let { problems += it }
-            remade(card, "the turn back upright", drawn) { device.setOrientationNatural() }
+            remade(card, "the turn back upright", drawn, remakes = false) { device.setOrientationNatural() }
         } finally {
             device.unfreezeRotation()
         }
@@ -109,14 +110,18 @@ class CardsTurnPlaceJourney : CardLayoutJourney() {
     }
 
     /**
-     * Runs `change`, which makes the window again, then waits for the new window's card to show `drawn` and rest. A card
-     * that came back somewhere else may never show `drawn`; the checks after the wait name where it stands.
+     * Runs `change`, which makes the window again, or with `remakes` false turns the screen under the same window, then
+     * waits for the card to show `drawn` and rest. A card that came back somewhere else may never show `drawn`; the checks
+     * after the wait name where it stands.
      */
-    private fun remade(card: Listed, why: String, drawn: BySelector, change: () -> Unit) {
+    private fun remade(card: Listed, why: String, drawn: BySelector, remakes: Boolean = true, change: () -> Unit) {
         val before = resumed()
+        val rotation = device.displayRotation
         change()
-        if (!CardNodes.waitUntil(REACH_MS) { resumed().let { it != null && it !== before } })
+        if (remakes && !CardNodes.waitUntil(REACH_MS) { resumed().let { it != null && it !== before } })
             fail("The window was never made again after $why\n${dump()}")
+        if (!remakes && !CardNodes.waitUntil(REACH_MS) { device.displayRotation != rotation })
+            fail("The screen never turned after $why\n${dump()}")
         waitFor(By.res("card-${card.id}").hasDescendant(drawn), REACH_MS)
         settled(card)
     }

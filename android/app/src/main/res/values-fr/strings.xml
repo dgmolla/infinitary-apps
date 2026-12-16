@@ -4256,6 +4256,7 @@
     <string name="phoneSettingsDevices">Appareils</string>
     <string name="phoneSettingsFoldSplit">Séparer au pli</string>
     <string name="phoneSettingsFoldSplitScope">Ouvert comme un livre, ce téléphone affiche Tâches et Activité d’un côté du pli et Accueil de l’autre. Désactivez-le pour une disposition comme sur un iPad.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Ouvert comme un livre, ce téléphone affiche Tâches et Activité d’un côté du pli et Accueil de l’autre. Désactivez-le pour une disposition comme sur une tablette.</string>
     <string name="phoneSettingsGeneral">Général</string>
     <string name="phoneSettingsGoogleSignedIn">Connecté</string>
     <string name="phoneSettingsGoogleSignedOut">Non connecté</string>

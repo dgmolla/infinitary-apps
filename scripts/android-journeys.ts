@@ -21,12 +21,18 @@
  * the times `scripts/android-part-times.json` keeps.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { adb as consoleAdb, startDeviceControl } from "./android-device-control.ts";
-import { ANDROID_SHAPE_SPECS, type AndroidShape, BASE_SHAPE } from "./android-devices.ts";
+import {
+  ANDROID_SHAPE_SPECS,
+  type AndroidShape,
+  BASE_SHAPE,
+  FOLD_STATES_FILE,
+  foldStatesFromZero,
+} from "./android-devices.ts";
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
@@ -49,6 +55,32 @@ function adb(...args: string[]) {
   const result = spawnSync("adb", args, { encoding: "utf8" });
   if (result.status !== 0) throw new Error(`adb ${args.join(" ")} failed: ${result.stderr || result.stdout}`);
   return result.stdout;
+}
+
+/**
+ * Gives the foldable emulator's device states the numbers its system image maps to postures (`foldStatesFromZero`), then
+ * restarts the framework so the device state service reads them. Root is needed to write the service's file; the
+ * Google APIs image allows it. `sys.boot_completed` is cleared first so the wait sees this start, not the first boot.
+ */
+async function alignFoldStates(scratch: string) {
+  adb("root");
+  adb("wait-for-device");
+  const xml = adb("shell", `cat ${FOLD_STATES_FILE}`);
+  const aligned = foldStatesFromZero(xml);
+  if (aligned === xml) return;
+  const local = join(scratch, "device_state_configuration.xml");
+  writeFileSync(local, aligned);
+  adb("push", local, FOLD_STATES_FILE);
+  adb("shell", "setprop sys.boot_completed 0 && stop && start");
+  for (let waited = 0; waited < 180_000; waited += 2000) {
+    await sleep(2000);
+    const booted = spawnSync("adb", ["shell", "getprop", "sys.boot_completed"], { encoding: "utf8" }).stdout.trim() === "1";
+    if (booted && /mCommittedState=Optional\[DeviceState\{identifier=\d/.test(adb("shell", "dumpsys", "device_state"))) {
+      console.log("The foldable's device states now count from 0");
+      return;
+    }
+  }
+  throw new Error("The framework did not come back within 3 minutes after the foldable's device states were renumbered");
 }
 
 async function startHome(scratch: string, live: boolean): Promise<{ child: ChildProcess; control: string }> {
@@ -193,8 +225,9 @@ async function main() {
   }
   const shape = (process.env.ANDROID_SHAPE ?? BASE_SHAPE) as AndroidShape;
   if (shape !== BASE_SHAPE && !(shape in ANDROID_SHAPE_SPECS)) throw new Error(`No emulator shape is named ${shape}`);
-  const deviceControl = await startDeviceControl();
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
+  if (shape === "foldable") await alignFoldStates(scratch);
+  const deviceControl = await startDeviceControl();
   const times: Record<string, number> = {};
   const failed: string[] = [];
   for (const testClass of classes) {

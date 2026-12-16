@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-tablets-and-foldables",
+      "reason": "On Android tablets and foldables, the app takes the iPad's and the iPhone Duo's layouts: the sidebar reaching the fold, the card above a fold across the window, Split at the fold, Fold panels, Maximize card, the record in the panel's place, and mouse zoom in the crew scene; no Android build reaches anyone until the Play setup's first upload, so nobody sees it yet."
+    }
+  ]
+}

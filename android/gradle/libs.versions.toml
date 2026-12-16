@@ -37,6 +37,8 @@ firebase-bom = "35.3.0"
 biometric = "1.4.0"
 # The home screen widget (docs/android.md, "The home screen widget"), drawn as RemoteViews by Jetpack Glance.
 glance = "1.2.0"
+# Folds and hinges for the tablet and foldable layouts (docs/android.md, "Tablets and foldables").
+window = "1.5.1"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
@@ -80,6 +82,7 @@ firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
 biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 glance-appwidget-testing = { module = "androidx.glance:glance-appwidget-testing", version.ref = "glance" }
+window = { module = "androidx.window:window", version.ref = "window" }
 
 [plugins]
 android-test = { id = "com.android.test", version.ref = "agp" }

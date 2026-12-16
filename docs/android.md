@@ -175,9 +175,9 @@ One tapped while the computer is out of reach comes back with the session's chan
 A scroll still in progress takes the next press to stop itself, and a swipe that moves nothing leaves one behind for a frame or two: the card's fling at its edge, then the row's pager settling the leftover speed.
 The minus hears a press its card or the row took that way as its own tap once the finger lifts where it pressed (`tapThroughScroll`), so a tap on it right after a swipe still puts the card aside or shows the refusal.
 A change runs on the session's own scope, so a card that leaves at the tap still hears its outcome.
-A card the computer opens again under its id, a new opening with a new lifecycle (`docs/card-evidence.md`), opens at its top, as the iPhone draws it anew: the pager keeps each page's place under the card's id and opening, so a revision in place, a refusal bringing a card back, a page paged back to and a new window, which a turn of the phone or a new look makes, keep it.
+A card the computer opens again under its id, a new opening with a new lifecycle (`docs/card-evidence.md`), opens at its top, as the iPhone draws it anew: the pager keeps each page's place under the card's id and opening, so a revision in place, a refusal bringing a card back, a page paged back to, a new window, which a new look makes, and a turn, a fold or a resize, which keep the window, keep it.
 The place is the part of the card at its view's top, the head, body or foot, and how far through that part, or the card's end while it rests there (`KeepCardPlace`, the kit's `PhoneCardScroll`).
-A page made again stands its body at the body's last height until the body draws, and follows its place as the card's layout comes in until the card's own scroll or a field taking focus, so on its side the phone shows the same part of the body at the top and turned back it shows the place the card was read at (the Android check's `cards-turn-place` part).
+A page made again stands its body at the body's last height until the body draws, and follows its place as the card's layout comes in until the card's own scroll or a field taking focus; a page whose window changed size follows the place it showed at the last size the same way, so on its side the phone shows the same part of the body at the top and turned back it shows the place the card was read at (the Android check's `cards-turn-place` part).
 Critique on a ready plan card (#426) answers nothing, as on the Mac: its tap sends the choice with no intent (`PhoneSession.pressInPlace`), so the card stays on the row and the computer redraws it in place, and a refusal shows in the change notice.
 Replies keep their drafts per card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
 A card's field takes photos from the library through Android's Photo Picker, its Add photos button inside the field's leading end, within the pictures the computer takes; they wait as chips above the field, kept per card while the app runs.
@@ -306,6 +306,21 @@ The first read after joining or a reload learns the cards without announcing the
 A task's record open over Tasks or Activity shows no pill either, since its back chevron sits where the pill would: the pill shows once the record closes, as the iPhone's record sheet covers its pill until it is put away.
 A card whose author answered a reply typed under it comes back with Reply in the pill instead of New card, and shows on Home too while another card is on the stage, on a wide window at the top of the Home column beside the sidebar as on the iPad; it leaves by itself after five seconds unless TalkBack's touch exploration is on.
 
+### Tablets and foldables
+
+A tablet and a foldable take the iPad's and the iPhone Duo's layouts (`docs/ios.md`, "Native shell and component ownership"), and the window's room decides which, never the kind of device (`PhonePages`).
+A window at least 600 by 480 dp is regular; a regular window wider than tall shows the sidebar beside Home, and any other window with no fold shows one column with the strip.
+The app reads each fold from Jetpack WindowManager (`androidx.window`, `PhoneFolds.kt`): its bounds in the window and whether it is half folded.
+Open like a book, a fold running down a regular window that leaves each page at least a compact phone's 320 dp makes the sidebar reach the fold, so Tasks and Activity fill the page left of the fold and Home the page right of it, with the message box at the foot of the sidebar's page; this holds where the inner screen is taller than wide, as on the emulator's 7.6 inch foldable and a Galaxy Z Fold.
+Open on its side or half folded, in a regular window of any shape with a fold across it, the card stays on the page above the fold and the panel with the message box goes to the page below.
+While Home types there, the message box rides the keyboard and the panel waits hidden; while a panel's own field types, the panel takes the page above the fold and Home waits hidden, so each keeps its state for when the keyboard goes.
+With a card up, a flat foldable whose fold the layout heeds folds the panel away by default, a half folded one keeps it, and a tablet folds it only when the stage beside it cannot fit the card's 560 dp column; Fold panels and Show panels beside Settings change it, and the choice lasts across cards and starts.
+Maximize card on the card's bar gives the card the whole window and hides the message box, and Restore brings them back; a task's record opens in the panel's place wherever a panel shares the window, and Tasks above it, or Ctrl+[, goes back.
+Split at the fold under Settings → Appearance turns the fold's pages off, as on the iPhone ("Settings").
+One layout places every pose (`PhonePagesBox`), and the activity handles a turn, a fold and a resize itself (`android:configChanges`), so the card, its scroll, the drafts, typed text, a held keyboard and playback stay through each.
+The app fills the display edge to edge, sets no fixed orientation or aspect ratio and is resizable, so it runs in split screen and a free-form window, which Google Play's large-screen rules ask of every app from April 2027.
+`PhonePagesTest` checks the layout's rules over every window size, fold, pose and choice up to its bound, and the `fold` part drives the foldable closed, open and half folded ("The emulator tiers").
+
 ### The message box and the Conversation
 
 The message box floats over Home with the last two rounds above it, the older one dimmed and fading once the newest round is complete: a completed reply, or any card round; while a card is on the stage only the newest round shows, as on the iPhone.
@@ -369,6 +384,7 @@ General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the p
 Devices holds This phone, what it can do, and the Approves secret uses switch while the computer offers it, as the iPhone's does: a phone in reach whose changes the computer turned off reads only cards, Activity and tasks, and says which side to update.
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
 Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `inf:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
+On a device that has reported a fold, Appearance ends with Split at the fold, this device's own switch, saved on the phone and never sent to the computer: it starts on, and off the layout heeds no fold, so an open foldable lays out as a tablet of its shape does ("Tablets and foldables").
 Text size follows the system font scale into cards through `text-scale`, and the language is Android's per-app language on Android 13 and later and the phone's language before that.
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
@@ -533,6 +549,7 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Context-menu key on a row | Open record, Pin and the row's moves |
 | Arrow keys on the theme tiles | Pick a theme |
 | Arrow keys, + and -, 0 on the crew scene | Pan, zoom, and back to the opening size |
+| Ctrl+[ in a task's record | Back to Tasks |
 | Escape | Close the record or the sheet on top |
 
 The Meta key works in place of Ctrl, except for Stop, and every control is reached with Tab and pressed with Enter or Space.
@@ -554,7 +571,7 @@ Each crewmate and program the last frame drew is a part a person can press, this
 A press opens the crewmate's summary in a sheet, as the iPhone's `PhoneCrewSummary` (`CrewSummary`): the board row at once, then the task record's own read polled each second, in the desktop's words, with a program's parts counted; a key in it shows that task in the same sheet, and Open task opens the task's record over Home, or in the sidebar on a wide window.
 While a summary is open the scene stands still, its brackets on the crewmate, and the scene lights that crewmate's project.
 With more than one group on the scene each computer's name sits under its formation, Activity unknown under one out of reach, and a press on the name lists that computer's crew.
-A pinch shows more of the scene and stops at the opening size, and Ctrl+Shift+C browses the crew from the keyboard, as Shift-Command-C does on the iPhone ("Keyboard").
+A pinch, or a mouse wheel about the pointer, shows more of the scene and stops at the opening size; a right-click on the empty scene goes back to it, as 0 does, and Ctrl+Shift+C browses the crew from the keyboard, as Shift-Command-C does on the iPhone ("Keyboard").
 As on the iPhone, the first character a person sees after joining greets them, the scene a person's own presses uncover by emptying the stage fidgets once, and every shown character plays the emotes the computer's first mate plays.
 The level it settles at is kept in the app's preferences for the next start and handed to the computer's diagnostics where sharing is on (`docs/sharing.md`).
 
@@ -618,15 +635,16 @@ Each shape's AVD lives in `ANDROID_AVD_HOME` so the emulator action starts it ra
 Each shape sets `hw.ramSize` and `hw.lcd.vsync`, and the phones their screen by hand; `scene-tier` checks the guest's memory and width class against the shape before it judges the scene, so a mislabeled emulator fails instead of passing a level it never earned.
 
 `ANDROID_PARTS` gives a row a `devices` list and a `why` for each entry, as `PHONE_PARTS` does.
-The tablet runs the parts whose iPhone parts also run on an iPad, except the ones `TABLET_WAITING` in `scripts/android-test-plan.ts` names with what stops each (`tests/android-devices.test.ts` compares the lists).
+The tablet runs the parts whose iPhone parts also run on an iPad, except any `TABLET_WAITING` in `scripts/android-test-plan.ts` names with what stops it (`tests/android-devices.test.ts` compares the lists).
 A wide screen has a sidebar picker and a card row narrower than half the screen, so the shared journeys read the tab, the window's orientation and the card page the stage shows through `tabRes`, `isWide` and `shownOf`, the widest card page on screen, rather than the phone's strip or a share of the screen's width.
 A tablet's natural pose is wide and on its side it is compact, so a part that checks both layouts, such as `talk-tasks`, turns it.
-`scene-tier` runs on all five and `fold-control` on the foldable only, and neither runs on `compact`.
+`scene-tier` runs on all five, `fold` and `fold-control` on the foldable only, and none of them on `compact`.
 A shape's parts go to jobs of their own, since a job boots one emulator, and `scripts/android-part-times.json` records each part's time per shape, falling back to the `compact` time for a part not yet recorded on a shape.
 The journeys job's name does not change; the shape is in the matrix and the job summary.
 
-`FoldControlJourney` folds, half folds and unfolds the foldable.
+`FoldControlJourney` folds, half folds and unfolds the foldable, and `FoldJourney` reads Home's layout in each pose, half folded turned on its side among them.
 The journey asks `scripts/android-device-control.ts`, which the runner forwards to the emulator, to run `adb emu fold`, `adb emu posture 2` and `adb emu unfold` on the host, and waits for the system's committed device state to change.
+The emulator numbers the foldable's device states from 1 while the Google APIs image maps postures from 0 as a Pixel foldable does, so the open emulator would read as closed and report no fold; before the foldable's journeys `scripts/android-journeys.ts` renumbers the states from 0 as root and restarts the framework (`foldStatesFromZero`).
 The foldable's postures are 1 closed, 2 half-opened and 3 opened; the emulator also lists 4 flipped and 5 tent, which the app does not treat differently.
 
 ### What a pass proves
@@ -772,7 +790,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `sample` | `testSample` | `SampleJourney` |
 | `panels-files` | `testPanelFiles` | `PanelFilesJourney` |
 | `panels` | `testPanelsTab` | `PanelsTabJourney` |
-| `fold` | `testLayoutFollowsTheFold` | Phase 3 |
+| `fold` | `testLayoutFollowsTheFold` | `FoldJourney` |
 | `take-over` | `testTakeOverFromThePhone` | `TakeOverJourney` |
 | `move-reach` | `testMoveReachFromThePhone` | `MoveReachJourney` |
 | `push` | `testCardPushes` | `PushJourney` |

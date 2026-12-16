@@ -57,6 +57,9 @@ class MainActivity : ComponentActivity() {
         (application as PhoneApp).approvalPrompt.attach(approvals)
         setContent {
             val appearance = (application as PhoneApp).appearance
+            val foldPrefs = (application as PhoneApp).foldPrefs
+            val folds = rememberFolds(this, foldPrefs)
+            CompositionLocalProvider(LocalFolds provides folds, LocalFoldPrefs provides foldPrefs) {
             PhoneLook(appearance = appearance) {
                 // The system bars' icons follow the look on screen, not only the system's own setting.
                 val dark = LocalDark.current
@@ -104,6 +107,7 @@ class MainActivity : ComponentActivity() {
                     }
                     (screen as? PhoneHome.Screen.Joined)?.session?.takeIf { !it.isSample }?.let { CardAlertAsk(alerts.pushes, it) }
                 }
+            }
             }
         }
     }

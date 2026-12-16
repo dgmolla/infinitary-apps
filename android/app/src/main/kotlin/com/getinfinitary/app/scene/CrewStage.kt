@@ -56,6 +56,8 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -87,7 +89,8 @@ import kotlinx.coroutines.delay
 
 /**
  * The empty card stage: the crew's formations, their orbits scaled so eight crewmates fit an upright phone, as on the
- * iPhone. Touch pans and pinches the scene, and a tap on a crewmate or program opens its summary; from a keyboard the
+ * iPhone. Touch pans and pinches the scene, and a tap on a crewmate or program opens its summary; a mouse wheel zooms about
+ * the pointer and a right-click on the empty scene returns to full size; from a keyboard the
  * stage is one Tab stop whose arrow keys pan it, + and - zoom and 0 returns to full size, and Ctrl+Shift+C browses the
  * crew: Tab selects each crewmate in turn, Space opens its summary and Escape stops. While a summary is open the scene
  * stands still, so its brackets stay put. The scene itself draws under the whole window (`SceneSurface`, placed by Home),
@@ -260,13 +263,32 @@ fun CrewStage(
                 // A tap opens the crewmate the frame on screen drew under the finger as it landed, since the crew keep
                 // moving until it lifts. A drag or pinch consumes the moves and so is never a tap; a name over the scene
                 // takes its own press first.
+                // A right-click opens a crewmate as a tap does; on the empty scene it returns to the opening size, as 0 does.
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = true)
+                    val secondary = currentEvent.buttons.isSecondaryPressed
                     waitForUpOrCancellation() ?: return@awaitEachGesture
                     val current = pan.viewport ?: return@awaitEachGesture
                     val at = with(density) { Pt(down.position.x.toDp().value + pan.point.x, down.position.y.toDp().value + pan.point.y) }
                     val drawn = PhoneSceneTouches.targets(host.painter.crew.frame(at = down.uptimeMillis / 1000.0), latest, current.offset, current.scale)
-                    PhoneSceneTouches.target(at, drawn)?.let { open(it.task, it.computer) }
+                    val hit = PhoneSceneTouches.target(at, drawn)
+                    when {
+                        hit != null -> open(hit.task, hit.computer)
+                        secondary -> zoomTo(PhoneSceneTouches.resetZoom(current, pan.point))
+                    }
+                }
+            }
+            .pointerInput(host) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        if (event.type != PointerEventType.Scroll) continue
+                        val change = event.changes.firstOrNull() ?: continue
+                        val current = pan.viewport ?: continue
+                        val at = with(density) { Pt(change.position.x.toDp().value.toDouble(), change.position.y.toDp().value.toDouble()) }
+                        zoomTo(PhoneSceneTouches.wheel(change.scrollDelta.y.toDouble(), current, pan.point, at))
+                        change.consume()
+                    }
                 }
             }
             .onFocusChanged { focused = it.isFocused; if (!it.hasFocus) stopBrowsing() }

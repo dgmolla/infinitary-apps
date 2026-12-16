@@ -734,6 +734,7 @@
   "phoneSettingsDevices": "الأجهزة",
   "phoneSettingsFoldSplit": "التقسيم عند الطيّة",
   "phoneSettingsFoldSplitScope": "عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على iPad.",
+  "phoneSettingsFoldSplitScopeAndroid": "عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على جهاز لوحي.",
   "phoneSettingsGeneral": "عام",
   "phoneSettingsGoogleSignedIn": "تم تسجيل الدخول",
   "phoneSettingsGoogleSignedOut": "لم يُسجَّل الدخول",

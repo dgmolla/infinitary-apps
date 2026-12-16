@@ -4114,6 +4114,7 @@
     <string name="phoneSettingsDevices">Geräte</string>
     <string name="phoneSettingsFoldSplit">An der Falz teilen</string>
     <string name="phoneSettingsFoldSplitScope">Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein iPad anordnet.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein Tablet anordnet.</string>
     <string name="phoneSettingsGeneral">Allgemein</string>
     <string name="phoneSettingsGoogleSignedIn">Angemeldet</string>
     <string name="phoneSettingsGoogleSignedOut">Nicht angemeldet</string>

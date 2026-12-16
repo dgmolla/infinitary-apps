@@ -4398,6 +4398,7 @@
     <string name="phoneSettingsDevices">Устройства</string>
     <string name="phoneSettingsFoldSplit">Разделять по сгибу</string>
     <string name="phoneSettingsFoldSplitScope">Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на iPad.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на планшете.</string>
     <string name="phoneSettingsGeneral">Основные</string>
     <string name="phoneSettingsGoogleSignedIn">Вход выполнен</string>
     <string name="phoneSettingsGoogleSignedOut">Вход не выполнен</string>

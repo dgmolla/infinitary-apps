@@ -152,7 +152,7 @@ export const ANDROID_PARTS = [
   { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true, devices: ["tablet"], why: "Your computer opens as a sheet half the tablet's height, which must open whole as the keyboard comes up for its address field" },
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
-  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
+  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "turning a tablet moves Home between the wide and compact layouts, and a reply holding the keyboard must keep it through the turn" },
   { name: "keyboard-ways-out", test: "com.getinfinitary.app.journeys.KeyboardWaysOutJourney", iphone: "keyboard-ways-out", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.getinfinitary.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "the tablet's keyboard takes about half its wide window, and a flick of the card above it must close the keyboard" },
@@ -161,6 +161,7 @@ export const ANDROID_PARTS = [
   // the tiers alone, since the base emulator is no tier.
   { name: "scene-tier", test: "com.getinfinitary.app.journeys.SceneTierJourney", devices: ["phone-low", "phone-mid", "phone-high", "foldable", "tablet"], why: "each tier's memory, screen size and refresh rate set the level the crew scene holds, and no other shape shows one", onlyOn: true },
   // The emulator's fold, half fold and unfold, driven from a journey through the runner's device control.
+  { name: "fold", test: "com.getinfinitary.app.journeys.FoldJourney", iphone: "fold", devices: ["foldable"], why: "only the foldable opens like a book, closes and half folds, which move Home between the sidebar at the fold, one column and the card above the fold", onlyOn: true },
   { name: "fold-control", test: "com.getinfinitary.app.journeys.FoldControlJourney", devices: ["foldable"], why: "only the foldable folds, and the runner's device control must put it in each pose the fold parts later need", onlyOn: true },
   // The first screen's sample (docs/android.md, "The sample"): its made-up cards, tasks and Activity, and both ways out.
   { name: "sample", test: "com.getinfinitary.app.journeys.SampleJourney", iphone: "sample", devices: ["tablet"], why: "the sample's line under the bar and its Settings show in the tablet's wide layout too" },
@@ -276,9 +277,7 @@ export const UNRECORDED_PART_MS = 5 * 60_000;
  * The parts whose iPhone parts run on an iPad but not yet on the tablet shape, each with what stops it (docs/android.md,
  * "The emulator tiers"): the run of a tablet part fails on the emulator until the part or the app's wide layout changes.
  */
-export const TABLET_WAITING: Readonly<Record<string, string>> = {
-  "keyboard-pinned": "turning the tablet between the wide and compact layouts makes Home again, so a reply that held the keyboard loses it"
-};
+export const TABLET_WAITING: Readonly<Record<string, string>> = {};
 
 export type AndroidPartTimes = Partial<Record<AndroidShape, Record<string, number>>>;
 

@@ -4256,6 +4256,7 @@
     <string name="phoneSettingsDevices">Dispositivos</string>
     <string name="phoneSettingsFoldSplit">Dividir en el pliegue</string>
     <string name="phoneSettingsFoldSplitScope">Abierto como un libro, este teléfono muestra Tareas y Actividad a un lado del pliegue e Inicio al otro. Desactívalo para que se organice como un iPad.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Abierto como un libro, este teléfono muestra Tareas y Actividad a un lado del pliegue e Inicio al otro. Desactívalo para que se organice como una tableta.</string>
     <string name="phoneSettingsGeneral">General</string>
     <string name="phoneSettingsGoogleSignedIn">Sesión iniciada</string>
     <string name="phoneSettingsGoogleSignedOut">Sin sesión iniciada</string>

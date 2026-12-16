@@ -66,6 +66,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -253,6 +254,8 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             when {
                 event.key == Key.Escape -> { onClose(); true }
+                // Back to Tasks, as Command-[ on the iPhone's record in the panel's place: the card beside it keeps its own keys.
+                event.key == Key.LeftBracket && (event.isCtrlPressed || event.isMetaPressed) && !event.isShiftPressed -> { onClose(); true }
                 // Ctrl+C stops a working crewmate anywhere in the Crewmate tab, as the iPhone's shortcut does; in the
                 // steer box it still copies.
                 event.key == Key.C && event.isCtrlPressed && tab == "crewmate" && !steerFocused &&
@@ -262,10 +265,18 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
         }.onFocusChanged { holdsFocus = it.hasFocus }.focusRequester(keys).focusable(),
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
-                onClick = onClose,
-                modifier = Modifier.size(48.dp).testTag("record-back").semantics { contentDescription = PhoneMessages.`phoneTabTasks`() },
-            ) { Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.accent, modifier = Modifier.size(20.dp)) }
+            // The way back names the list it returns to, as the iPhone's record in the panel's place does.
+            Row(
+                Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
+                    .clickable(role = Role.Button, onClick = onClose).padding(end = PhoneTheme.space3).testTag("record-back")
+                    .semantics(mergeDescendants = true) { contentDescription = PhoneMessages.`phoneTabTasks`() },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                    Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.accent, modifier = Modifier.size(20.dp))
+                }
+                Text(PhoneMessages.`phoneTabTasks`(), style = PhoneFonts.callout, color = palette.accent)
+            }
         }
         if (task == null) {
             Text(readProblem ?: PhoneMessages.`phoneRecordReading`(), style = PhoneFonts.callout, color = palette.secondary,

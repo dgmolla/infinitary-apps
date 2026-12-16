@@ -260,6 +260,7 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
         }
     }
     SwipeToDecide(appearance, device)
+    LocalFoldPrefs.current?.let { FoldSplit(it) }
 }
 
 /**
@@ -290,6 +291,34 @@ private fun SwipeToDecide(appearance: PhoneAppearance, device: String) {
         }
         Text(PhoneMessages.`phoneSettingsSwipeToDecideScope`(`device` = device), style = PhoneFonts.callout, color = palette.secondary)
     }
+}
+
+/**
+ * Split at the fold, this device's own switch (docs/android.md, "Tablets and foldables"): on from the start, shown once the
+ * device has shown a fold, and saved beside Theme, never sent to the computer. Off, the layout heeds no fold, so an open
+ * foldable lays out as a tablet does.
+ */
+@Composable
+private fun FoldSplit(prefs: PhoneFoldPrefs) {
+    val palette = LocalPalette.current
+    val seen by prefs.seen.collectAsState()
+    val split by prefs.split.collectAsState()
+    if (!seen) return
+    val words = PhoneMessages.`phoneSettingsFoldSplit`()
+    Spacer(Modifier.height(PhoneTheme.space2))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(words, style = PhoneFonts.headline, color = palette.text, modifier = Modifier.weight(1f))
+        Switch(
+            checked = split,
+            onCheckedChange = prefs::split,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = palette.onAccent, checkedTrackColor = palette.accent,
+                uncheckedThumbColor = palette.secondary, uncheckedTrackColor = palette.panel, uncheckedBorderColor = palette.lineStrong,
+            ),
+            modifier = Modifier.testTag("phone-fold-split").semantics { contentDescription = words },
+        )
+    }
+    Text(PhoneMessages.`phoneSettingsFoldSplitScopeAndroid`(), style = PhoneFonts.callout, color = palette.secondary)
 }
 
 /**

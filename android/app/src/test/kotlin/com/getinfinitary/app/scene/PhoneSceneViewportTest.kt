@@ -24,4 +24,16 @@ class PhoneSceneViewportTest {
         val (back, _) = fitted.zooming(100.0, fitPoint, anchor)
         assertEquals(1.0, back.scale, 0.0)
     }
+
+    @Test
+    fun aMouseWheelNotchZoomsAboutThePointerAndANotchBackReturns() {
+        // The goal for tablets and foldables: the crew scene zooms with a mouse wheel, as the desktop's does.
+        val full = PhoneSceneViewport(PenSize(1200.0, 560.0), Pt(420.0, 280.0), PenSize(400.0, 500.0), 1)
+        val pointer = Pt(300.0, 250.0)
+        val (away, point) = PhoneSceneTouches.wheel(1.0, full, full.centered, pointer)
+        assertEquals(0.8, away.scale, 0.000001)
+        assertEquals(116.0, point.x, 0.000001)
+        val (back, _) = PhoneSceneTouches.wheel(-1.0, away, point, pointer)
+        assertEquals(1.0, back.scale, 0.000001)
+    }
 }

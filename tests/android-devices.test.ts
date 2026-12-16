@@ -5,6 +5,7 @@ import {
   ANDROID_TIERS,
   avdSettings,
   foldCommand,
+  foldStatesFromZero,
   holdsFloor,
   patchConfig,
   poseOfPath,
@@ -119,6 +120,35 @@ describe("folding the emulator", () => {
   it("reads a journey's path as a pose and refuses any other", () => {
     expect(["/fold", "/half-fold", "/unfold"].map(poseOfPath)).toEqual(["closed", "half", "open"]);
     expect(poseOfPath("/rotate")).toBeUndefined();
+  });
+
+  // The 7.6in Foldable's own states, as the emulator passed them to Android 16's Google APIs image, whose
+  // config_device_state_postures reads 0:1, 1:2, 2:3 (closed, half open, open) like a Pixel foldable's.
+  const sensor = (min: number, max: number) =>
+    `<conditions><sensor><type>android.sensor.hinge_angle</type><name>Goldfish hinge sensor0 (in degrees)</name><value><min-inclusive>${min}</min-inclusive><max-inclusive>${max}</max-inclusive></value></sensor></conditions>`;
+  const emulatorStates =
+    "<device-state-config>" +
+    `<device-state><identifier>1</identifier><name>CLOSED</name>${sensor(0, 30)}</device-state>` +
+    `<device-state><identifier>2</identifier><name>HALF_OPENED</name>${sensor(30, 150)}</device-state>` +
+    `<device-state><identifier>3</identifier><name>OPENED</name>${sensor(150, 180)}</device-state>` +
+    "</device-state-config>";
+  const states = (xml: string) =>
+    [...xml.matchAll(/<identifier>(\d+)<\/identifier><name>(\w+)<\/name>/g)].map(
+      (match) => `${match[1]} ${match[2]}`,
+    );
+
+  it("numbers the foldable's states from 0, so open reads as the image's open posture and not closed", () => {
+    expect(states(foldStatesFromZero(emulatorStates))).toEqual([
+      "0 CLOSED",
+      "1 HALF_OPENED",
+      "2 OPENED",
+    ]);
+    expect(foldStatesFromZero(emulatorStates)).toContain(sensor(150, 180));
+  });
+
+  it("leaves states already counted from 0 as they are, so a second run changes nothing", () => {
+    const once = foldStatesFromZero(emulatorStates);
+    expect(foldStatesFromZero(once)).toBe(once);
   });
 });
 

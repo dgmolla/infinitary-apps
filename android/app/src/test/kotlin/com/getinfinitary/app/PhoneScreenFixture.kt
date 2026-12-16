@@ -7,6 +7,7 @@ import android.content.ContentValues
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
@@ -74,13 +75,18 @@ abstract class PhoneScreenFixture {
         measures: (() -> Boolean)? = null,
         windows: () -> Int = { 0 },
         access: String = "full",
+        /** The window's folds, in its pixels, as Jetpack WindowManager would report them, and this device's layout choices. */
+        folds: List<WindowFold> = emptyList(),
+        foldPrefs: PhoneFoldPrefs? = null,
     ): PhoneSession {
         val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
         val workspace = @Composable {
-            PhoneLook(dark = dark, appearance = appearance) {
-                val home = PhoneHome(context, scope, "1.0.0")
-                if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
+            CompositionLocalProvider(LocalFolds provides folds, LocalFoldPrefs provides foldPrefs) {
+                PhoneLook(dark = dark, appearance = appearance) {
+                    val home = PhoneHome(context, scope, "1.0.0")
+                    if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
+                }
             }
         }
         // Another number is another window over the same session, with nothing the last one saved.

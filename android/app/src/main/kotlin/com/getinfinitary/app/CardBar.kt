@@ -90,6 +90,7 @@ internal fun CardBar(session: PhoneSession, card: PhoneCard, enabled: Boolean, o
                 )
             }
         }
+        CardSizeButton()
         // The card's one leave control: it puts the card aside, waiting on its task's row, or hides a past card. A tap
         // the card's scroll or the row took still lands (`tapThroughScroll`).
         IconButton(

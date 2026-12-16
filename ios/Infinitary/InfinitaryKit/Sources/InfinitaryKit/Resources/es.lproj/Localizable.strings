@@ -3543,6 +3543,7 @@
 "phoneSettingsDevices" = "Dispositivos";
 "phoneSettingsFoldSplit" = "Dividir en el pliegue";
 "phoneSettingsFoldSplitScope" = "Abierto como un libro, este teléfono muestra Tareas y Actividad a un lado del pliegue e Inicio al otro. Desactívalo para que se organice como un iPad.";
+"phoneSettingsFoldSplitScopeAndroid" = "Abierto como un libro, este teléfono muestra Tareas y Actividad a un lado del pliegue e Inicio al otro. Desactívalo para que se organice como una tableta.";
 "phoneSettingsGeneral" = "General";
 "phoneSettingsGoogleSignedIn" = "Sesión iniciada";
 "phoneSettingsGoogleSignedOut" = "Sin sesión iniciada";

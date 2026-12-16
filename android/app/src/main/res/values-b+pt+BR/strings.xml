@@ -4256,6 +4256,7 @@
     <string name="phoneSettingsDevices">Dispositivos</string>
     <string name="phoneSettingsFoldSplit">Dividir na dobra</string>
     <string name="phoneSettingsFoldSplitScope">Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um iPad.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um tablet.</string>
     <string name="phoneSettingsGeneral">Geral</string>
     <string name="phoneSettingsGoogleSignedIn">Login feito</string>
     <string name="phoneSettingsGoogleSignedOut">Sem login</string>

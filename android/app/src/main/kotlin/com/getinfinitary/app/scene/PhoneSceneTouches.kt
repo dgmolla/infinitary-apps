@@ -111,6 +111,13 @@ object PhoneSceneTouches {
     fun zoom(factor: Double, viewport: PhoneSceneViewport, pan: Pt): Pair<PhoneSceneViewport, Pt> =
         viewport.zooming(factor, pan, Pt(viewport.size.width / 2, viewport.size.height / 2))
 
+    /**
+     * A mouse wheel's zoom about the pointer `at`: each notch toward the person (`notches` below zero) is 1.25 times
+     * nearer, each notch away 1.25 times farther, so a notch in and a notch out land where they began.
+     */
+    fun wheel(notches: Double, viewport: PhoneSceneViewport, pan: Pt, at: Pt): Pair<PhoneSceneViewport, Pt> =
+        viewport.zooming(Math.pow(1.25, -notches), pan, at)
+
     /** The 0 key: back to full size, home centered. */
     fun resetZoom(viewport: PhoneSceneViewport, pan: Pt): Pair<PhoneSceneViewport, Pt> {
         val (full, _) = viewport.zooming(1 / viewport.scale, pan, Pt.ZERO)

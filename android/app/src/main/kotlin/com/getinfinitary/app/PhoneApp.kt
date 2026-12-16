@@ -23,6 +23,8 @@ class PhoneApp : Application() {
     /** The home screen widget's record, which the app and sealed pushes write (docs/android.md, "The home screen widget"). */
     lateinit var glance: PhoneGlanceWriter
         private set
+    lateinit var foldPrefs: PhoneFoldPrefs
+        private set
     /** The system's question before each Secrets approval, asked in whichever window is on screen. */
     val approvalPrompt = ApprovalPrompt()
     /** This phone's one Secrets approval key, which every computer it joined enrolls on its own. */
@@ -35,6 +37,7 @@ class PhoneApp : Application() {
         CardFileViewer.store(this).sweep()
         PhoneFormats.skeletons = { skeleton, locale -> android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton) }
         appearance = PhoneAppearance(PreferencesSaved(this))
+        foldPrefs = PhoneFoldPrefs(PreferencesSaved(this))
         alerts = CardAlerts(this)
         val scope = MainScope()
         // Each write of the widget's record redraws the widget and offers its waiting cards as app shortcuts.

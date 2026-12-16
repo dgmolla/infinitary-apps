@@ -4682,6 +4682,7 @@
     <string name="phoneSettingsDevices">الأجهزة</string>
     <string name="phoneSettingsFoldSplit">التقسيم عند الطيّة</string>
     <string name="phoneSettingsFoldSplitScope">عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على iPad.</string>
+    <string name="phoneSettingsFoldSplitScopeAndroid">عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على جهاز لوحي.</string>
     <string name="phoneSettingsGeneral">عام</string>
     <string name="phoneSettingsGoogleSignedIn">تم تسجيل الدخول</string>
     <string name="phoneSettingsGoogleSignedOut">لم يُسجَّل الدخول</string>

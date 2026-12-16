@@ -3543,6 +3543,7 @@
 "phoneSettingsDevices" = "Geräte";
 "phoneSettingsFoldSplit" = "An der Falz teilen";
 "phoneSettingsFoldSplitScope" = "Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein iPad anordnet.";
+"phoneSettingsFoldSplitScopeAndroid" = "Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein Tablet anordnet.";
 "phoneSettingsGeneral" = "Allgemein";
 "phoneSettingsGoogleSignedIn" = "Angemeldet";
 "phoneSettingsGoogleSignedOut" = "Nicht angemeldet";

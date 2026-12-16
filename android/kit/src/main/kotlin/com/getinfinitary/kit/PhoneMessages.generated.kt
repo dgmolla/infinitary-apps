@@ -3690,6 +3690,7 @@ object PhoneMessages {
     fun `phoneSettingsDevices`(): String = PhoneWords.format("phoneSettingsDevices", listOf())
     fun `phoneSettingsFoldSplit`(): String = PhoneWords.format("phoneSettingsFoldSplit", listOf())
     fun `phoneSettingsFoldSplitScope`(): String = PhoneWords.format("phoneSettingsFoldSplitScope", listOf())
+    fun `phoneSettingsFoldSplitScopeAndroid`(): String = PhoneWords.format("phoneSettingsFoldSplitScopeAndroid", listOf())
     fun `phoneSettingsGeneral`(): String = PhoneWords.format("phoneSettingsGeneral", listOf())
     fun `phoneSettingsGoogleSignedIn`(): String = PhoneWords.format("phoneSettingsGoogleSignedIn", listOf())
     fun `phoneSettingsGoogleSignedOut`(): String = PhoneWords.format("phoneSettingsGoogleSignedOut", listOf())
