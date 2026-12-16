@@ -18,6 +18,7 @@ import com.getinfinitary.kit.text
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -143,7 +144,11 @@ class SettingsScript private constructor(
             suspend fun start(context: Context, setup: String): SandboxEngine? {
                 if (!JavaScriptSandbox.isSupported()) return null
                 val sandbox = try {
-                    JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await()
+                    // A cancelled connect unbinds without clearing the library's own bound flag, so every later connect
+                    // in the process fails with "Binding to already bound service" and pages stay in the web view. A
+                    // page closed while its sandbox connects waits for the connect instead; the load below, cancelled,
+                    // closes the sandbox, which clears the flag.
+                    withContext(NonCancellable) { JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await() }
                 } catch (error: Exception) {
                     if (error is kotlinx.coroutines.CancellationException) throw error
                     Log.w(TAG, "No JavaScriptSandbox: ${error.message}")
