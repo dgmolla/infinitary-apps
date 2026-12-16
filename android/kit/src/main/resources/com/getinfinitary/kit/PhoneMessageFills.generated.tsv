@@ -5755,6 +5755,14 @@ settingsLocalSeatModelDescription	model
 settingsLocalSeatModelLabel		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
+settingsMacAppsAccount		
+settingsMacAppsLabelAccess		
+settingsMacAppsLabelObserve		
+settingsMacAppsLabelPress		
+settingsMacAppsLabelScreenshot		
+settingsMacAppsLabelStatus		
+settingsMacAppsLabelType		
+settingsMacAppsName		
 settingsMenuPaused		
 settingsModelsAutomaticChoice		
 settingsModelsDormantPins		

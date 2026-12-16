@@ -5541,6 +5541,14 @@
 "settingsLocalSeatModelLabel" = "Modelo local";
 "settingsLocalSeatRun" = "Rodar seu imediato em um modelo local";
 "settingsLocalSeatSaveFailed" = "Não foi possível salvar o ajuste do modelo local. Tente de novo.";
+"settingsMacAppsAccount" = "este Mac";
+"settingsMacAppsLabelAccess" = "Pedir ao macOS o acesso do assistente";
+"settingsMacAppsLabelObserve" = "Ler as janelas de um app";
+"settingsMacAppsLabelPress" = "Pressionar um botão em um app";
+"settingsMacAppsLabelScreenshot" = "Capturar a janela de um app";
+"settingsMacAppsLabelStatus" = "Ver o que o assistente do Mac pode fazer";
+"settingsMacAppsLabelType" = "Preencher um campo em um app";
+"settingsMacAppsName" = "Apps do Mac";
 "settingsMenuPaused" = "Pausada";
 "settingsModelsAutomaticChoice" = "O Infinitary escolhe um modelo para cada tarefa. Indique um modelo ou fixe os modelos que quer tentar primeiro.";
 "settingsModelsDormantPins" = "Estes modelos fixados estavam inativos antes da atualização. O Infinitary só os tenta se você os restaurar. Para voltar a deixar o Infinitary escolher o computador do projeto, selecione Automático em Projetos → Roda em.";

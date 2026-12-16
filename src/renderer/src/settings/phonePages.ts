@@ -1,9 +1,9 @@
 import type { AccountView } from "@shared/accounts";
-import {
-  type AutomationList,
-  type AutomationRule,
-  type AutomationRun,
-  type AutomationSave,
+import type {
+  AutomationList,
+  AutomationRule,
+  AutomationRun,
+  AutomationSave,
 } from "@shared/automation";
 import {
   automationDateWords,

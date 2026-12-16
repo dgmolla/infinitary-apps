@@ -6404,6 +6404,14 @@
     <string name="settingsLocalSeatModelLabel">Lokales Modell</string>
     <string name="settingsLocalSeatRun">Deinen ersten Offizier mit einem lokalen Modell laufen lassen</string>
     <string name="settingsLocalSeatSaveFailed">Die Einstellung für das lokale Modell konnte nicht gespeichert werden. Versuch es noch einmal.</string>
+    <string name="settingsMacAppsAccount">dieser Mac</string>
+    <string name="settingsMacAppsLabelAccess">macOS um den Zugriff des Helfers bitten</string>
+    <string name="settingsMacAppsLabelObserve">Fenster einer App lesen</string>
+    <string name="settingsMacAppsLabelPress">Schaltfläche in einer App drücken</string>
+    <string name="settingsMacAppsLabelScreenshot">Fenster einer App aufnehmen</string>
+    <string name="settingsMacAppsLabelStatus">Ansehen, was der Mac-Helfer kann</string>
+    <string name="settingsMacAppsLabelType">Feld in einer App ausfüllen</string>
+    <string name="settingsMacAppsName">Mac-Apps</string>
     <string name="settingsMenuPaused">Pausiert</string>
     <string name="settingsModelsAutomaticChoice">Infinitary wählt für jede Aufgabe ein Modell. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.</string>
     <string name="settingsModelsDormantPins">Diese angehefteten Modelle waren vor dem Update inaktiv. Infinitary versucht sie erst, wenn du sie wiederherstellst. Wähle unter Projekte → Läuft auf wieder „Automatisch“, damit Infinitary den Computer auswählt.</string>

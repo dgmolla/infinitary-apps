@@ -6189,6 +6189,14 @@
     <string name="settingsLocalSeatModelLabel">Mô hình cục bộ</string>
     <string name="settingsLocalSeatRun">Chạy thuyền phó trên mô hình cục bộ</string>
     <string name="settingsLocalSeatSaveFailed">Không thể lưu cài đặt mô hình cục bộ. Hãy thử lại.</string>
+    <string name="settingsMacAppsAccount">máy Mac này</string>
+    <string name="settingsMacAppsLabelAccess">Nhờ macOS cấp quyền cho trợ lý</string>
+    <string name="settingsMacAppsLabelObserve">Đọc cửa sổ của một ứng dụng</string>
+    <string name="settingsMacAppsLabelPress">Nhấn một nút trong ứng dụng</string>
+    <string name="settingsMacAppsLabelScreenshot">Chụp cửa sổ của một ứng dụng</string>
+    <string name="settingsMacAppsLabelStatus">Xem trợ lý Mac làm được gì</string>
+    <string name="settingsMacAppsLabelType">Điền vào một ô trong ứng dụng</string>
+    <string name="settingsMacAppsName">Ứng dụng Mac</string>
     <string name="settingsMenuPaused">Đang tạm dừng</string>
     <string name="settingsModelsAutomaticChoice">Infinitary tự chọn mô hình cho từng tác vụ. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.</string>
     <string name="settingsModelsDormantPins">Các mục ghim này đã tắt trước khi nâng cấp. Infinitary sẽ không thử chúng trừ khi bạn khôi phục. Để Infinitary tự chọn lại nơi chạy dự án, hãy chọn Tự động trong Dự án → Chạy trên.</string>

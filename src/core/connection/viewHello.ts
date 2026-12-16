@@ -20,6 +20,7 @@ import {
   FORGE_COMMIT_IDENTITY,
   HOME_ADDED_ADDRESSES,
   INTEGRATION_RUNS_AT,
+  MAC_APPS_INTEGRATION,
   MCP_COMMAND_EDIT,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
@@ -155,6 +156,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, MCP_COMMAND_EDIT) ? [] : ["runsRevision"]),
     // Where an MCP server's row runs, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, INTEGRATION_RUNS_AT) ? [] : ["runsAt"]),
+    // The Mac apps row, whose kind an older view's closed kind list cannot read: it is left out of what that view reads.
+    ...(listsChange(hello.changes, MAC_APPS_INTEGRATION) ? [] : ["macAppsKind"]),
     // A browser sign-in's attempt, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
     // An Android phone's system word, which an older view's strict device list cannot read.

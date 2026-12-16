@@ -1,9 +1,8 @@
-import { mkdtempSync, rmSync } from "node:fs";
 import { createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { afterEach, describe, expect, it } from "vitest";
-import { scratchDir } from "../../../../tests/helpers/scratchDirs";
+import { scratchDir, socketScratchDir } from "../../../../tests/helpers/scratchDirs";
 import { IntegrationOutcomeUnknown } from "../binding";
 import { IntegrationSettingsStore, IntegrationsService } from "../index";
 import { MAC_APPS_FENCE, macAppsIntegration, macHelperLink } from "./macApps";
@@ -20,13 +19,22 @@ const SAFARI_TREE =
   '[app] AXApplication "Safari"\n  [0] AXWindow "Inbox"\n    [0.1] AXButton "Send"';
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 
-type Seen = { op: string; app?: string; element?: string; role?: string; text?: string };
+type Seen = {
+  op: string;
+  app?: string;
+  element?: string;
+  role?: string;
+  label?: string;
+  text?: string;
+};
 
 function fakeHelper(options: { silent?: boolean } = {}) {
   const seen: Seen[] = [];
-  // A Unix socket's path holds about a hundred bytes, less than a scratch folder's.
-  const dir = mkdtempSync("/tmp/inf-mh-");
-  const socketPath = join(dir, "s");
+  const socketPath = join(socketScratchDir("inf-mh-"), "s");
+  let stopped: () => void = () => {};
+  const sawStop = new Promise<void>((resolve) => {
+    stopped = resolve;
+  });
   let server: Server | undefined;
   const sockets: Socket[] = [];
   const launch = async (path: string) => {
@@ -39,6 +47,7 @@ function fakeHelper(options: { silent?: boolean } = {}) {
           const request = JSON.parse(pending.slice(0, at)) as Seen & { id: number };
           pending = pending.slice(at + 1);
           seen.push(request);
+          if (request.op === "stop") stopped();
           if (options.silent || request.op === "stop") continue;
           const answer = (fields: object) =>
             socket.write(`${JSON.stringify({ id: request.id, ...fields })}\n`);
@@ -51,7 +60,10 @@ function fakeHelper(options: { silent?: boolean } = {}) {
             });
           else if (request.op === "observe") answer({ ok: true, text: SAFARI_TREE });
           else if (request.op === "screenshot") answer({ ok: true, png: PNG.toString("base64") });
-          else if (request.op === "press" && request.role !== "AXButton")
+          else if (
+            request.op === "press" &&
+            (request.role !== "AXButton" || request.label !== "Send")
+          )
             answer({
               ok: false,
               error: "That element changed since it was observed; observe the app again.",
@@ -62,14 +74,14 @@ function fakeHelper(options: { silent?: boolean } = {}) {
     });
     await new Promise<void>((resolve) => server?.listen(path, resolve));
   };
-  const link = macHelperLink({ socketPath, launch, timeoutMs: 300, tries: 4 });
+  const link = macHelperLink({ socketPath: () => socketPath, launch, timeoutMs: 300, tries: 4 });
   return {
     seen,
+    sawStop,
     link,
     stop: async () => {
       for (const socket of sockets) socket.destroy();
       await new Promise((resolve) => (server ? server.close(resolve) : resolve(undefined)));
-      rmSync(dir, { recursive: true, force: true });
     },
   };
 }
@@ -97,7 +109,7 @@ describe("the Mac apps binding", () => {
     const pressed = await binding.call(
       "mac-apps",
       "mac_press",
-      { app: "Safari", element: "0.1", role: "AXButton" },
+      { app: "Safari", element: "0.1", role: "AXButton", label: "Send" },
       caller,
     );
     expect(pressed.text).toBe("Pressed.");
@@ -110,7 +122,7 @@ describe("the Mac apps binding", () => {
     const stale = await binding.call(
       "mac-apps",
       "mac_press",
-      { app: "Safari", element: "0.1", role: "AXLink" },
+      { app: "Safari", element: "0.1", role: "AXButton", label: "Delete" },
       caller,
     );
     expect(stale).toEqual({
@@ -142,7 +154,7 @@ describe("the Mac apps binding", () => {
       binding.call(
         "mac-apps",
         "mac_press",
-        { app: "Safari", element: "0", role: "AXButton" },
+        { app: "Safari", element: "0", role: "AXButton", label: "Send" },
         { kind: "task", taskId: "t1" },
       ),
     ).rejects.toBeInstanceOf(IntegrationOutcomeUnknown);
@@ -153,13 +165,13 @@ describe("the Mac apps binding", () => {
     const binding = macAppsIntegration({ link: open.link });
     await binding.call("mac-apps", "mac_status", {}, { kind: "firstmate" });
     await binding.close?.();
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await open.sawStop;
     expect(open.seen.map((r) => r.op)).toEqual(["status", "stop"]);
   });
 
   it("answers a refusal, not a crash, when the helper cannot be started", async () => {
     const link = macHelperLink({
-      socketPath: "/tmp/inf-mh-never/s",
+      socketPath: () => "/tmp/inf-mh-never/s",
       launch: async () => {
         throw new Error("no such app");
       },
@@ -201,7 +213,7 @@ describe("Mac apps behind the integration approvals", () => {
       Array(6).fill("ask"),
     );
     const crew = service.forTask("task-1");
-    const input = { app: "Safari", element: "0.1", role: "AXButton" };
+    const input = { app: "Safari", element: "0.1", role: "AXButton", label: "Send" };
     await crew.call(
       "Mac apps",
       "mac_press",

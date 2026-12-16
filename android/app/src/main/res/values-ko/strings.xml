@@ -6189,6 +6189,14 @@
     <string name="settingsLocalSeatModelLabel">로컬 모델</string>
     <string name="settingsLocalSeatRun">일등항해사를 로컬 모델에서 실행</string>
     <string name="settingsLocalSeatSaveFailed">로컬 모델 설정을 저장할 수 없었어요. 다시 시도하세요.</string>
+    <string name="settingsMacAppsAccount">이 Mac</string>
+    <string name="settingsMacAppsLabelAccess">도우미의 접근 권한을 macOS에 요청</string>
+    <string name="settingsMacAppsLabelObserve">앱의 창 읽기</string>
+    <string name="settingsMacAppsLabelPress">앱의 버튼 누르기</string>
+    <string name="settingsMacAppsLabelScreenshot">앱 창 화면 캡처</string>
+    <string name="settingsMacAppsLabelStatus">Mac 도우미가 할 수 있는 일 보기</string>
+    <string name="settingsMacAppsLabelType">앱의 입력란 채우기</string>
+    <string name="settingsMacAppsName">Mac 앱</string>
     <string name="settingsMenuPaused">일시 정지됨</string>
     <string name="settingsModelsAutomaticChoice">Infinitary가 작업마다 모델을 골라요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.</string>
     <string name="settingsModelsDormantPins">이 모델들은 업데이트 전에 고정이 비활성화되어 있었어요. 복원하기 전에는 Infinitary가 이 모델을 시도하지 않아요. 프로젝트를 실행할 컴퓨터를 다시 자동으로 고르려면 프로젝트 → 실행 위치에서 자동을 선택하세요.</string>

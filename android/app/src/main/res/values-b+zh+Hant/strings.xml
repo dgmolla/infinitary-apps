@@ -6189,6 +6189,14 @@
     <string name="settingsLocalSeatModelLabel">本機模型</string>
     <string name="settingsLocalSeatRun">讓你的大副在本機模型上運作</string>
     <string name="settingsLocalSeatSaveFailed">無法儲存本機模型設定。請再試一次。</string>
+    <string name="settingsMacAppsAccount">這台 Mac</string>
+    <string name="settingsMacAppsLabelAccess">向 macOS 要求小幫手的權限</string>
+    <string name="settingsMacAppsLabelObserve">讀取 App 的視窗</string>
+    <string name="settingsMacAppsLabelPress">按下 App 中的按鈕</string>
+    <string name="settingsMacAppsLabelScreenshot">拍下 App 視窗的畫面</string>
+    <string name="settingsMacAppsLabelStatus">查看 Mac 小幫手能做什麼</string>
+    <string name="settingsMacAppsLabelType">填寫 App 中的欄位</string>
+    <string name="settingsMacAppsName">Mac App</string>
     <string name="settingsMenuPaused">已暫停</string>
     <string name="settingsModelsAutomaticChoice">Infinitary 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。</string>
     <string name="settingsModelsDormantPins">這些釘選的模型在更新前未啟用。除非你還原，Infinitary 不會嘗試它們。若要讓 Infinitary 再次選擇專案在哪台電腦執行，請在「專案 → 執行於」中選擇「自動」。</string>

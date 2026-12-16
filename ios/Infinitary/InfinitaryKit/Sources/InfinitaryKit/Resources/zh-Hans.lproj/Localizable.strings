@@ -5541,6 +5541,14 @@
 "settingsLocalSeatModelLabel" = "本地模型";
 "settingsLocalSeatRun" = "让你的大副在本地模型上运行";
 "settingsLocalSeatSaveFailed" = "无法保存本地模型设置。请重试。";
+"settingsMacAppsAccount" = "这台 Mac";
+"settingsMacAppsLabelAccess" = "请求 macOS 授予助手权限";
+"settingsMacAppsLabelObserve" = "读取应用的窗口";
+"settingsMacAppsLabelPress" = "按下应用中的按钮";
+"settingsMacAppsLabelScreenshot" = "给应用窗口截图";
+"settingsMacAppsLabelStatus" = "查看 Mac 助手能做什么";
+"settingsMacAppsLabelType" = "填写应用中的字段";
+"settingsMacAppsName" = "Mac 应用";
 "settingsMenuPaused" = "已暂停";
 "settingsModelsAutomaticChoice" = "Infinitary 会为每项任务选择模型。你也可以指定模型，或固定想优先尝试的模型。";
 "settingsModelsDormantPins" = "这些固定的模型在更新前未启用。恢复之前，Infinitary 不会尝试它们。要让 Infinitary 再次选择项目在哪台电脑上运行，请在“项目” → “运行于”中选择“自动”。";

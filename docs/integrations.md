@@ -59,6 +59,10 @@ An event may declare closed string filter fields (`filters`), with a name, label
 A field marked `required` is one the binding cannot look without, such as GitHub's repository: the Scheduler refuses a rule that leaves it empty, and discovery says so.
 An event may also declare `checkFilter`, which reads a rule's whole filter and answers why it cannot be saved, or nothing: the Scheduler refuses the save with those words, as Gmail's `message_received` does for search words that would leave the look's parentheses.
 
+## Mac apps
+
+The `mac-apps` kind lets a crewmate operate other Mac apps through a separate helper app; `docs/mac-apps.md` holds its design and what is not built.
+
 ## A stand-in
 
 An unpackaged run that names a folder in `INFINITARY_STAND_IN_INTEGRATION` connects the stand-in (`providers/standIn.ts`), which tells `item_arrived` for each line added to that folder's `items.jsonl`, `{"id": ..., "summary": ...}`.

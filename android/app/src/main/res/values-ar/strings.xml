@@ -7264,6 +7264,14 @@
     <string name="settingsLocalSeatModelLabel">النموذج المحلي</string>
     <string name="settingsLocalSeatRun">تشغيل نائب القبطان على نموذج محلي</string>
     <string name="settingsLocalSeatSaveFailed">تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.</string>
+    <string name="settingsMacAppsAccount">هذا الـ Mac</string>
+    <string name="settingsMacAppsLabelAccess">طلب صلاحية المساعد من macOS</string>
+    <string name="settingsMacAppsLabelObserve">قراءة نوافذ تطبيق</string>
+    <string name="settingsMacAppsLabelPress">الضغط على زر في تطبيق</string>
+    <string name="settingsMacAppsLabelScreenshot">التقاط صورة لنافذة تطبيق</string>
+    <string name="settingsMacAppsLabelStatus">عرض ما يستطيع مساعد Mac فعله</string>
+    <string name="settingsMacAppsLabelType">تعبئة حقل في تطبيق</string>
+    <string name="settingsMacAppsName">تطبيقات Mac</string>
     <string name="settingsMenuPaused">متوقف مؤقتًا</string>
     <string name="settingsModelsAutomaticChoice">يختار Infinitary نموذجًا لكل مهمة. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.</string>
     <string name="settingsModelsDormantPins">لم تكن هذه النماذج المثبّتة مفعّلة قبل التحديث. لن يجرّبها Infinitary حتى تستعيدها. ليختار Infinitary حاسوب المشروع مجددًا، اختر «تلقائي» في المشاريع ← التشغيل على.</string>

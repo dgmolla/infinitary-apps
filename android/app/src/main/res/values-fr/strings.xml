@@ -6619,6 +6619,14 @@
     <string name="settingsLocalSeatModelLabel">Modèle local</string>
     <string name="settingsLocalSeatRun">Faire tourner votre second sur un modèle local</string>
     <string name="settingsLocalSeatSaveFailed">Le réglage du modèle local n’a pas pu être enregistré. Réessayez.</string>
+    <string name="settingsMacAppsAccount">ce Mac</string>
+    <string name="settingsMacAppsLabelAccess">Demander à macOS l\'accès de l\'assistant</string>
+    <string name="settingsMacAppsLabelObserve">Lire les fenêtres d\'une app</string>
+    <string name="settingsMacAppsLabelPress">Appuyer sur un bouton dans une app</string>
+    <string name="settingsMacAppsLabelScreenshot">Capturer la fenêtre d\'une app</string>
+    <string name="settingsMacAppsLabelStatus">Voir ce que l\'assistant du Mac peut faire</string>
+    <string name="settingsMacAppsLabelType">Remplir un champ dans une app</string>
+    <string name="settingsMacAppsName">Apps du Mac</string>
     <string name="settingsMenuPaused">En pause</string>
     <string name="settingsModelsAutomaticChoice">Infinitary choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.</string>
     <string name="settingsModelsDormantPins">Ces modèles épinglés étaient inactifs avant la mise à jour. Infinitary ne les essaie que si vous les rétablissez. Pour lui laisser de nouveau le choix de l’ordinateur, choisissez Automatique dans Projets → S’exécute sur.</string>

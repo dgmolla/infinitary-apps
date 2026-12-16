@@ -6834,6 +6834,14 @@
     <string name="settingsLocalSeatModelLabel">Локальная модель</string>
     <string name="settingsLocalSeatRun">Запускать старпома на локальной модели</string>
     <string name="settingsLocalSeatSaveFailed">Не удалось сохранить настройку локальной модели. Попробуйте снова.</string>
+    <string name="settingsMacAppsAccount">этот Mac</string>
+    <string name="settingsMacAppsLabelAccess">Запросить у macOS доступ для помощника</string>
+    <string name="settingsMacAppsLabelObserve">Прочитать окна приложения</string>
+    <string name="settingsMacAppsLabelPress">Нажать кнопку в приложении</string>
+    <string name="settingsMacAppsLabelScreenshot">Снять окно приложения</string>
+    <string name="settingsMacAppsLabelStatus">Узнать, что умеет помощник Mac</string>
+    <string name="settingsMacAppsLabelType">Заполнить поле в приложении</string>
+    <string name="settingsMacAppsName">Приложения Mac</string>
     <string name="settingsMenuPaused">На паузе</string>
     <string name="settingsModelsAutomaticChoice">Infinitary выбирает модель для каждой задачи. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.</string>
     <string name="settingsModelsDormantPins">Эти закрепления были выключены до обновления. Infinitary не будет их пробовать, пока вы их не восстановите. Чтобы Infinitary снова сам выбирал, где работает проект, выберите «Автоматически» в разделе «Проекты → Работает на».</string>

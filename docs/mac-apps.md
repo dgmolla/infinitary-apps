@@ -6,7 +6,7 @@ A crewmate operates other apps on the person's Mac through a helper app that hol
 
 macOS counts a crewmate's command as the app that started it, so a grant to Infinitary would reach every crewmate and every program it runs, with no question before each action.
 The helper is its own signed app, `com.getinfinitary.infinitary.mac-helper` (`mac-helper/`): Accessibility and Screen Recording are switched on for it in System Settings, and nothing else holds them.
-Infinitary launches it through Launch Services (`launchMacHelper`, `src/core/integrations/providers/macApps.ts`), never as its own child, since macOS attributes a child's access to its parent.
+Infinitary launches it through Launch Services (`launchMacHelper`, `src/core/integrations/providers/macApps.ts`), never as its own child, since macOS attributes a child's access to its parent; a second launch reaches the helper already running.
 It quits when Infinitary does (`--parent`) or when told to `stop`.
 
 ## The permissions
@@ -36,14 +36,37 @@ Allow for this task covers one app (`IntegrationActionSpec.scope`), so a yes for
 | `mac_request_access` | changes | Makes the helper ask macOS for its permissions. |
 
 Window text is words anyone can write, so every answer carries the connection's fence (`mac-app-content`) and reaches an agent as evidence from outside.
-The one stop is the integration's pause or an action's Off switch in Settings, which refuses the call; closing the app stops the helper.
+The integration's pause or an action's Off switch in Settings refuses the call; closing the app stops the helper.
 
 ## The wire
 
 One JSON object per line over a Unix socket in a private temporary folder: `{"id": 1, "op": "press", "app": "Safari", "element": "0.1", "role": "AXButton"}`, answered by `{"id": 1, "ok": true, "text": "Pressed."}` or `{"id": 1, "ok": false, "error": "..."}`.
 A request the helper does not answer in 20 seconds is an unknown outcome (`IntegrationOutcomeUnknown`), never retried.
 
-## Not built yet
+## Who may use the helper
+
+The helper answers only Infinitary's own signed app.
+On each connection it reads the connecting process's audit token (`LOCAL_PEERTOKEN`) and checks its code signature against `identifier "com.getinfinitary.infinitary"`, adding this helper's own team when it has one (`callerIsInfinitary`, `mac-helper/Sources/InfinitaryMacHelper/main.swift`).
+A crewmate's shell, or a program it runs, is a different process and is closed at once, whether it connects to the socket or starts a helper of its own.
+An unsigned development helper has no team, so it takes the bundle id alone as a stand-in; no build ships one.
+The helper never drives Infinitary's own window or the process `--parent` names, so a press cannot land on an approval button.
+A press or a fill-in names the element's role and label as `mac_observe` printed them, and is refused when either changed, so the approval card names the button.
+
+## Words from other apps
+
+Every answer carries the connection's fence (`mac-app-content`).
+How long that text and a screenshot stay in saved conversations and kept files is not yet decided.
+
+## Setups left out
+
+- A first mate on Linux or Windows: the helper is a macOS app, so the connection does not exist there.
+- macOS 12 and 13: the app runs there but the helper needs macOS 14, so the connection is left out rather than shown with every call refused (`startHomeIntegrations`).
+- A crewmate on another computer that runs work: it reaches the home Mac's integrations, so it drives the home Mac's apps, not its own.
+- `mac_request_access` from such a crewmate: macOS asks on the home Mac's screen, where nobody may be.
+- A view older than the `mac-apps-integration` change: it reads integration kinds strictly, so the home leaves the Mac apps row out of what it sends that view.
+
+## Not built
 
 The helper's source builds with `swift build` in `mac-helper/`; nothing packages, signs or notarizes it, so a release build does not carry it and the connection does not appear.
-Freefall (github.com/walidboulanouar/freefall) is the pattern for what comes next: a safety gate before sends, deletes and payments, and an Esc-twice stop.
+There is no safety gate before sends, deletes and payments, and no Esc-twice stop; the integration's pause and an action's Off switch are the only stops.
+No action sends Apple Events yet.

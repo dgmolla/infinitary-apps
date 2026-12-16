@@ -95,6 +95,9 @@ export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
 export const SIGN_IN_ATTEMPTS = contractChange("integration-sign-in-attempts");
 /** A view that reads where an MCP server's row runs (`integration-runs-at.md`), which an older view reads strictly. */
 export const INTEGRATION_RUNS_AT = contractChange("integration-runs-at");
+
+/** A view that reads the Mac apps integration kind (`mac-apps-integration.md`), which an older view's closed kind list refuses. */
+export const MAC_APPS_INTEGRATION = contractChange("mac-apps-integration");
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
 export const MCP_OWN_APPS = contractChange("mcp-own-app");
 
@@ -392,13 +395,19 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     const view = value as Partial<Listed> & { view?: Listed };
     const strip = (listed: Listed): object => {
       const rowFields = ["runsRevision", "runsAt"].filter((field) => unread.includes(field));
+      const leaveOutMacApps = unread.includes("macAppsKind");
       const rows =
-        rowFields.length > 0
+        rowFields.length > 0 || leaveOutMacApps
           ? {
               ...(unread.includes("runsRevision")
                 ? (without(listed, ["refreshPending"]) as object)
                 : listed),
-              integrations: listed.integrations.map((row) => without(row, rowFields)),
+              integrations: (leaveOutMacApps
+                ? listed.integrations.filter(
+                    (row) => (row as { kind?: string }).kind !== "mac-apps",
+                  )
+                : listed.integrations
+              ).map((row) => without(row, rowFields)),
             }
           : listed;
       return unread.includes("signInAttempt") && listed.signingIn
@@ -476,6 +485,7 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
+      unread.includes("macAppsKind") ||
       unread.includes("signInAttempt"))
   );
 }

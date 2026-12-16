@@ -5761,6 +5761,14 @@ public enum PhoneMessages {
     public static func `settingsLocalSeatModelLabel`() -> String { PhoneWords.format("settingsLocalSeatModelLabel", []) }
     public static func `settingsLocalSeatRun`() -> String { PhoneWords.format("settingsLocalSeatRun", []) }
     public static func `settingsLocalSeatSaveFailed`() -> String { PhoneWords.format("settingsLocalSeatSaveFailed", []) }
+    public static func `settingsMacAppsAccount`() -> String { PhoneWords.format("settingsMacAppsAccount", []) }
+    public static func `settingsMacAppsLabelAccess`() -> String { PhoneWords.format("settingsMacAppsLabelAccess", []) }
+    public static func `settingsMacAppsLabelObserve`() -> String { PhoneWords.format("settingsMacAppsLabelObserve", []) }
+    public static func `settingsMacAppsLabelPress`() -> String { PhoneWords.format("settingsMacAppsLabelPress", []) }
+    public static func `settingsMacAppsLabelScreenshot`() -> String { PhoneWords.format("settingsMacAppsLabelScreenshot", []) }
+    public static func `settingsMacAppsLabelStatus`() -> String { PhoneWords.format("settingsMacAppsLabelStatus", []) }
+    public static func `settingsMacAppsLabelType`() -> String { PhoneWords.format("settingsMacAppsLabelType", []) }
+    public static func `settingsMacAppsName`() -> String { PhoneWords.format("settingsMacAppsName", []) }
     public static func `settingsMenuPaused`() -> String { PhoneWords.format("settingsMenuPaused", []) }
     public static func `settingsModelsAutomaticChoice`() -> String { PhoneWords.format("settingsModelsAutomaticChoice", []) }
     public static func `settingsModelsDormantPins`() -> String { PhoneWords.format("settingsModelsDormantPins", []) }
@@ -13427,6 +13435,14 @@ extension PhoneWords {
         "settingsLocalSeatModelLabel": [],
         "settingsLocalSeatRun": [],
         "settingsLocalSeatSaveFailed": [],
+        "settingsMacAppsAccount": [],
+        "settingsMacAppsLabelAccess": [],
+        "settingsMacAppsLabelObserve": [],
+        "settingsMacAppsLabelPress": [],
+        "settingsMacAppsLabelScreenshot": [],
+        "settingsMacAppsLabelStatus": [],
+        "settingsMacAppsLabelType": [],
+        "settingsMacAppsName": [],
         "settingsMenuPaused": [],
         "settingsModelsAutomaticChoice": [],
         "settingsModelsDormantPins": [],

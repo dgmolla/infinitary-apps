@@ -43,8 +43,16 @@ func label(_ element: AXUIElement) -> String {
   return ""
 }
 
+/// The process --parent names, and any app with Infinitary's bundle id: the helper never
+/// drives Infinitary's own window, whose approval buttons are the person's alone to press.
+var parentPid: Int32 = -1
+let infinitaryBundleId = "com.getinfinitary.infinitary"
+
 func findApp(_ name: String) -> NSRunningApplication? {
-  let apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
+  let apps = NSWorkspace.shared.runningApplications.filter {
+    $0.activationPolicy == .regular && $0.processIdentifier != parentPid
+      && $0.bundleIdentifier != infinitaryBundleId
+  }
   return apps.first { $0.bundleIdentifier == name }
     ?? apps.first { $0.localizedName?.caseInsensitiveCompare(name) == .orderedSame }
 }
@@ -141,8 +149,10 @@ func handle(_ request: [String: Any]) {
     guard let path = request["element"] as? String, let element = resolve(app, path) else {
       return fail(id, "That element is gone; observe the app again.")
     }
-    // A path can shift between looks; the role it was seen with must still match.
-    guard role(element) == (request["role"] as? String ?? "") else {
+    // A path can shift between looks; the role and label it was seen with must still match.
+    guard role(element) == (request["role"] as? String ?? ""),
+      label(element) == (request["label"] as? String ?? "")
+    else {
       return fail(id, "That element changed since it was observed; observe the app again.")
     }
     if op == "press" {
@@ -158,6 +168,37 @@ func handle(_ request: [String: Any]) {
   default:
     fail(id, "Unknown op \(op).")
   }
+}
+
+/// Whether the process on the other end of `fd` is Infinitary's own signed app. The caller is
+/// named by the socket's audit token, which cannot be reused by a later process the way a pid
+/// can. The requirement carries this helper's own team when it has one; an unsigned
+/// development helper, which no build ships, takes the bundle id alone as a stand-in.
+func callerIsInfinitary(_ fd: Int32) -> Bool {
+  var token = audit_token_t()
+  var size = socklen_t(MemoryLayout<audit_token_t>.size)
+  guard getsockopt(fd, 0 /* SOL_LOCAL */, 0x006 /* LOCAL_PEERTOKEN */, &token, &size) == 0 else { return false }
+  var team: String?
+  var me: SecCode?
+  if SecCodeCopySelf([], &me) == errSecSuccess, let me = me {
+    var staticCode: SecStaticCode?
+    if SecCodeCopyStaticCode(me, [], &staticCode) == errSecSuccess, let staticCode = staticCode {
+      var info: CFDictionary?
+      if SecCodeCopySigningInformation(staticCode, SecCSFlags(rawValue: kSecCSSigningInformation), &info) == errSecSuccess {
+        team = (info as? [String: Any])?[kSecCodeInfoTeamIdentifier as String] as? String
+      }
+    }
+  }
+  var requirementText = "identifier \"\(infinitaryBundleId)\""
+  if let team = team {
+    requirementText += " and anchor apple generic and certificate leaf[subject.OU] = \"\(team)\""
+  }
+  var requirement: SecRequirement?
+  guard SecRequirementCreateWithString(requirementText as CFString, [], &requirement) == errSecSuccess else { return false }
+  let attributes = [kSecGuestAttributeAudit: Data(bytes: &token, count: MemoryLayout<audit_token_t>.size)] as CFDictionary
+  var guest: SecCode?
+  guard SecCodeCopyGuestWithAttributes(nil, attributes, [], &guest) == errSecSuccess, let guest = guest else { return false }
+  return SecCodeCheckValidity(guest, [], requirement) == errSecSuccess
 }
 
 func serve(_ path: String) {
@@ -176,6 +217,11 @@ func serve(_ path: String) {
   while true {
     client = accept(listener, nil, nil)
     if client < 0 { continue }
+    // Anyone who can reach the socket is not thereby allowed to drive apps: only Infinitary is.
+    guard callerIsInfinitary(client) else {
+      close(client)
+      continue
+    }
     var pending = Data()
     var chunk = [UInt8](repeating: 0, count: 65536)
     while true {
@@ -200,10 +246,14 @@ guard let socketAt = arguments.firstIndex(of: "--socket"), arguments.indices.con
 if let parentAt = arguments.firstIndex(of: "--parent"), arguments.indices.contains(parentAt + 1),
   let parent = Int32(arguments[parentAt + 1])
 {
+  parentPid = parent
   // A helper left behind by a closed Infinitary would keep its permissions in use.
   Thread.detachNewThread {
     while kill(parent, 0) == 0 { sleep(2) }
     exit(0)
   }
 }
-serve(arguments[socketAt + 1])
+// The socket is served off the main thread so the main run loop can run: NSWorkspace
+// refreshes its list of running apps only there.
+Thread.detachNewThread { serve(arguments[socketAt + 1]) }
+RunLoop.main.run()

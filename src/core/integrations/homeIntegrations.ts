@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, release } from "node:os";
 import { join } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
@@ -34,7 +34,7 @@ import {
   launchMacHelper,
   macAppsIntegration,
   macHelperLink,
-  macHelperSocketPath,
+  macHelperSocket,
 } from "./providers/macApps";
 import { mcpIntegration } from "./providers/mcp/mcpIntegration";
 import { standInIntegration } from "./providers/standIn";
@@ -121,8 +121,15 @@ export function startHomeIntegrations(options: {
   // without it the Mac apps connection does not exist.
   // i18n-exempt: the helper app's file name
   const macHelperPath = join(host.app.resourcesDir, "mac-helper", "Infinitary Mac Helper.app");
+  // The helper needs macOS 14 (Darwin 23); the app itself runs on older ones, where
+  // the connection would show while every call failed, so it is left out.
   const macHelperApp =
-    host.app.platform === "darwin" && existsSync(macHelperPath) ? macHelperPath : undefined;
+    host.app.platform === "darwin" &&
+    Number.parseInt(release(), 10) >= 23 &&
+    existsSync(macHelperPath)
+      ? macHelperPath
+      : undefined;
+  const macHelperSocketFolder = macHelperSocket();
   // A binding's own change reaches the service once it exists.
   let integrationsChanged: () => void = () => {};
   const outsideReads = new OutsideReads(paths.integrationsDir);
@@ -223,7 +230,8 @@ export function startHomeIntegrations(options: {
         ? [
             macAppsIntegration({
               link: macHelperLink({
-                socketPath: macHelperSocketPath(),
+                socketPath: macHelperSocketFolder.path,
+                cleanUp: macHelperSocketFolder.remove,
                 launch: launchMacHelper(macHelperApp),
               }),
             }),

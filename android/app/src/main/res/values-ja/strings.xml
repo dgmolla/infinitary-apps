@@ -6189,6 +6189,14 @@
     <string name="settingsLocalSeatModelLabel">ローカルモデル</string>
     <string name="settingsLocalSeatRun">一等航海士をローカルモデルで動かす</string>
     <string name="settingsLocalSeatSaveFailed">ローカルモデルの設定を保存できませんでした。もう一度お試しください。</string>
+    <string name="settingsMacAppsAccount">この Mac</string>
+    <string name="settingsMacAppsLabelAccess">ヘルパーの権限を macOS に求める</string>
+    <string name="settingsMacAppsLabelObserve">アプリのウインドウを読み取る</string>
+    <string name="settingsMacAppsLabelPress">アプリ内のボタンを押す</string>
+    <string name="settingsMacAppsLabelScreenshot">アプリのウインドウを撮影する</string>
+    <string name="settingsMacAppsLabelStatus">Mac ヘルパーにできることを確認</string>
+    <string name="settingsMacAppsLabelType">アプリ内の欄に入力する</string>
+    <string name="settingsMacAppsName">Mac アプリ</string>
     <string name="settingsMenuPaused">一時停止中</string>
     <string name="settingsModelsAutomaticChoice">Infinitary はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。</string>
     <string name="settingsModelsDormantPins">これらの固定はアップデート前に無効でした。復元するまで Infinitary はこれらを試しません。プロジェクトの実行先を再び Infinitary に任せるには、「プロジェクト」→「実行先」で「自動」を選択します。</string>
