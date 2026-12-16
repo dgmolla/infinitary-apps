@@ -6620,6 +6620,7 @@
     <string name="settingsLocalSeatRun">Ejecutar tu primer oficial en un modelo local</string>
     <string name="settingsLocalSeatSaveFailed">No se pudo guardar el ajuste del modelo local. Inténtalo de nuevo.</string>
     <string name="settingsMacAppsAccount">este Mac</string>
+    <string name="settingsMacAppsContent">Contenido de apps del Mac</string>
     <string name="settingsMacAppsLabelAccess">Pedir a macOS el acceso del asistente</string>
     <string name="settingsMacAppsLabelObserve">Leer las ventanas de una app</string>
     <string name="settingsMacAppsLabelPress">Pulsar un botón en una app</string>

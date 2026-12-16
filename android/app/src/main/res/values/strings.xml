@@ -6405,6 +6405,7 @@
     <string name="settingsLocalSeatRun">Run your first mate on a local model</string>
     <string name="settingsLocalSeatSaveFailed">The local model setting could not be saved. Try again.</string>
     <string name="settingsMacAppsAccount">this Mac</string>
+    <string name="settingsMacAppsContent">Mac app content</string>
     <string name="settingsMacAppsLabelAccess">Ask macOS for the helper\'s access</string>
     <string name="settingsMacAppsLabelObserve">Read an app\'s windows</string>
     <string name="settingsMacAppsLabelPress">Press a button in an app</string>

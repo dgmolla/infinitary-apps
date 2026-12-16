@@ -3,6 +3,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { connect, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { inLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
 import { hostEnv } from "../../hostEnv";
@@ -26,6 +28,16 @@ import {
 export const MAC_APPS_ID = "mac-apps";
 /** The label every answer carries: an app's window text is words anyone can write. */
 export const MAC_APPS_FENCE = "mac-app-content";
+
+/**
+ * How long other apps' window text stays in saved conversations before a
+ * note takes its place, and a screenshot in its task's kept files: 30 days,
+ * as Gmail's and Google's words do (`GOOGLE_DATA_KEPT`), the captain's pick.
+ */
+const MAC_APPS_KEPT = {
+  days: 30,
+  what: inLanguage(SOURCE_LANGUAGE, m.settingsMacAppsContent),
+};
 
 /** What one helper request is, as the helper's source reads it (`mac-helper/`). */
 export type MacHelperRequest = { op: string; [field: string]: unknown };
@@ -310,12 +322,13 @@ export function macAppsIntegration(options: { link: MacHelperLink }): Integratio
   return {
     kind: "mac-apps",
     identity: { id: MAC_APPS_ID, name: m.settingsMacAppsName() },
+    fence: MAC_APPS_FENCE,
+    kept: MAC_APPS_KEPT,
     connections: () => [
       {
         id: MAC_APPS_ID,
         account: m.settingsMacAppsAccount(),
         health: "ok",
-        fence: MAC_APPS_FENCE,
         about:
           // i18n-exempt: served to the crew in the action's description, which stays English
           "Apps on this Mac, driven through accessibility with no pointer movement. Observe an app first, then press or fill in what it showed.",

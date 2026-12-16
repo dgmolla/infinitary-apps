@@ -54,8 +54,7 @@ A press or a fill-in names the element's role and label as `mac_observe` printed
 
 ## Words from other apps
 
-Every answer carries the connection's fence (`mac-app-content`).
-How long that text and a screenshot stay in saved conversations and kept files is not yet decided.
+Every answer carries the binding's fence (`mac-app-content`), kept 30 days like Google's content (`MAC_APPS_KEPT`): window text leaves saved conversations after that, a screenshot leaves its task's kept files with them, and Settings' Data section can delete both sooner.
 
 ## Setups left out
 

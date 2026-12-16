@@ -5542,6 +5542,7 @@
 "settingsLocalSeatRun" = "让你的大副在本地模型上运行";
 "settingsLocalSeatSaveFailed" = "无法保存本地模型设置。请重试。";
 "settingsMacAppsAccount" = "这台 Mac";
+"settingsMacAppsContent" = "Mac 应用内容";
 "settingsMacAppsLabelAccess" = "请求 macOS 授予助手权限";
 "settingsMacAppsLabelObserve" = "读取应用的窗口";
 "settingsMacAppsLabelPress" = "按下应用中的按钮";

@@ -7265,6 +7265,7 @@
     <string name="settingsLocalSeatRun">تشغيل نائب القبطان على نموذج محلي</string>
     <string name="settingsLocalSeatSaveFailed">تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.</string>
     <string name="settingsMacAppsAccount">هذا الـ Mac</string>
+    <string name="settingsMacAppsContent">محتوى تطبيقات Mac</string>
     <string name="settingsMacAppsLabelAccess">طلب صلاحية المساعد من macOS</string>
     <string name="settingsMacAppsLabelObserve">قراءة نوافذ تطبيق</string>
     <string name="settingsMacAppsLabelPress">الضغط على زر في تطبيق</string>

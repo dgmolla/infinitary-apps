@@ -141,7 +141,8 @@ describe("the Mac apps binding", () => {
       { kind: "task", taskId: "t1" },
     );
     expect(shot.file).toEqual({ name: "Safari.png", type: "image/png", bytes: PNG });
-    expect(binding.connections()[0]?.fence).toBe(MAC_APPS_FENCE);
+    expect(binding.fence).toBe(MAC_APPS_FENCE);
+    expect(binding.kept?.days).toBe(30);
     expect(
       binding.connections()[0]?.actions.find((a) => a.name === "mac_screenshot")?.delivers,
     ).toBe("file");

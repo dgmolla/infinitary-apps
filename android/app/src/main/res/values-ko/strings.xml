@@ -6190,6 +6190,7 @@
     <string name="settingsLocalSeatRun">일등항해사를 로컬 모델에서 실행</string>
     <string name="settingsLocalSeatSaveFailed">로컬 모델 설정을 저장할 수 없었어요. 다시 시도하세요.</string>
     <string name="settingsMacAppsAccount">이 Mac</string>
+    <string name="settingsMacAppsContent">Mac 앱 콘텐츠</string>
     <string name="settingsMacAppsLabelAccess">도우미의 접근 권한을 macOS에 요청</string>
     <string name="settingsMacAppsLabelObserve">앱의 창 읽기</string>
     <string name="settingsMacAppsLabelPress">앱의 버튼 누르기</string>

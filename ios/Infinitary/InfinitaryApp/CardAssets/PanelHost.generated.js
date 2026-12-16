@@ -157375,6 +157375,285 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The local model setting could not be saved. Try again.`;
   }
+  function settingsMacAppsAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الـ Mac`;
+      case "de":
+        return `dieser Mac`;
+      case "es":
+        return `este Mac`;
+      case "fr":
+        return `ce Mac`;
+      case "ja":
+        return `この Mac`;
+      case "ko":
+        return `이 Mac`;
+      case "pt-BR":
+        return `este Mac`;
+      case "ru":
+        return `этот Mac`;
+      case "vi":
+        return `máy Mac này`;
+      case "zh-Hans":
+        return `这台 Mac`;
+      case "zh-Hant":
+        return `這台 Mac`;
+      case "en-XA":
+        return `[ţĥîš Ṁáç ~~~]`;
+      case "ar-XB":
+        return `‮this Mac‬`;
+    }
+    return `this Mac`;
+  }
+  function settingsMacAppsContent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محتوى تطبيقات Mac`;
+      case "de":
+        return `Inhalte von Mac-Apps`;
+      case "es":
+        return `Contenido de apps del Mac`;
+      case "fr":
+        return `Contenu des apps du Mac`;
+      case "ja":
+        return `Mac アプリの内容`;
+      case "ko":
+        return `Mac 앱 콘텐츠`;
+      case "pt-BR":
+        return `Conteúdo de apps do Mac`;
+      case "ru":
+        return `Содержимое приложений Mac`;
+      case "vi":
+        return `Nội dung ứng dụng Mac`;
+      case "zh-Hans":
+        return `Mac 应用内容`;
+      case "zh-Hant":
+        return `Mac App 內容`;
+      case "en-XA":
+        return `[Ṁáç áþþ çöñţéñţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Mac app content‬`;
+    }
+    return `Mac app content`;
+  }
+  function settingsMacAppsLabelAccess() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب صلاحية المساعد من macOS`;
+      case "de":
+        return `macOS um den Zugriff des Helfers bitten`;
+      case "es":
+        return `Pedir a macOS el acceso del asistente`;
+      case "fr":
+        return `Demander à macOS l'accès de l'assistant`;
+      case "ja":
+        return `ヘルパーの権限を macOS に求める`;
+      case "ko":
+        return `도우미의 접근 권한을 macOS에 요청`;
+      case "pt-BR":
+        return `Pedir ao macOS o acesso do assistente`;
+      case "ru":
+        return `Запросить у macOS доступ для помощника`;
+      case "vi":
+        return `Nhờ macOS cấp quyền cho trợ lý`;
+      case "zh-Hans":
+        return `请求 macOS 授予助手权限`;
+      case "zh-Hant":
+        return `向 macOS 要求小幫手的權限`;
+      case "en-XA":
+        return `[Åšķ ɱáçÖŠ ƒöŕ ţĥé ĥéļþéŕ'š áççéšš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask macOS for the helper's access‬`;
+    }
+    return `Ask macOS for the helper's access`;
+  }
+  function settingsMacAppsLabelObserve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة نوافذ تطبيق`;
+      case "de":
+        return `Fenster einer App lesen`;
+      case "es":
+        return `Leer las ventanas de una app`;
+      case "fr":
+        return `Lire les fenêtres d'une app`;
+      case "ja":
+        return `アプリのウインドウを読み取る`;
+      case "ko":
+        return `앱의 창 읽기`;
+      case "pt-BR":
+        return `Ler as janelas de um app`;
+      case "ru":
+        return `Прочитать окна приложения`;
+      case "vi":
+        return `Đọc cửa sổ của một ứng dụng`;
+      case "zh-Hans":
+        return `读取应用的窗口`;
+      case "zh-Hant":
+        return `讀取 App 的視窗`;
+      case "en-XA":
+        return `[Ŕéáð áñ áþþ'š ŵîñðöŵš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read an app's windows‬`;
+    }
+    return `Read an app's windows`;
+  }
+  function settingsMacAppsLabelPress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الضغط على زر في تطبيق`;
+      case "de":
+        return `Schaltfläche in einer App drücken`;
+      case "es":
+        return `Pulsar un botón en una app`;
+      case "fr":
+        return `Appuyer sur un bouton dans une app`;
+      case "ja":
+        return `アプリ内のボタンを押す`;
+      case "ko":
+        return `앱의 버튼 누르기`;
+      case "pt-BR":
+        return `Pressionar um botão em um app`;
+      case "ru":
+        return `Нажать кнопку в приложении`;
+      case "vi":
+        return `Nhấn một nút trong ứng dụng`;
+      case "zh-Hans":
+        return `按下应用中的按钮`;
+      case "zh-Hant":
+        return `按下 App 中的按鈕`;
+      case "en-XA":
+        return `[Þŕéšš á ƀûţţöñ îñ áñ áþþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press a button in an app‬`;
+    }
+    return `Press a button in an app`;
+  }
+  function settingsMacAppsLabelScreenshot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التقاط صورة لنافذة تطبيق`;
+      case "de":
+        return `Fenster einer App aufnehmen`;
+      case "es":
+        return `Capturar la ventana de una app`;
+      case "fr":
+        return `Capturer la fenêtre d'une app`;
+      case "ja":
+        return `アプリのウインドウを撮影する`;
+      case "ko":
+        return `앱 창 화면 캡처`;
+      case "pt-BR":
+        return `Capturar a janela de um app`;
+      case "ru":
+        return `Снять окно приложения`;
+      case "vi":
+        return `Chụp cửa sổ của một ứng dụng`;
+      case "zh-Hans":
+        return `给应用窗口截图`;
+      case "zh-Hant":
+        return `拍下 App 視窗的畫面`;
+      case "en-XA":
+        return `[Ţáķé á þîçţûŕé öƒ áñ áþþ'š ŵîñðöŵ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Take a picture of an app's window‬`;
+    }
+    return `Take a picture of an app's window`;
+  }
+  function settingsMacAppsLabelStatus() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض ما يستطيع مساعد Mac فعله`;
+      case "de":
+        return `Ansehen, was der Mac-Helfer kann`;
+      case "es":
+        return `Ver qué puede hacer el asistente del Mac`;
+      case "fr":
+        return `Voir ce que l'assistant du Mac peut faire`;
+      case "ja":
+        return `Mac ヘルパーにできることを確認`;
+      case "ko":
+        return `Mac 도우미가 할 수 있는 일 보기`;
+      case "pt-BR":
+        return `Ver o que o assistente do Mac pode fazer`;
+      case "ru":
+        return `Узнать, что умеет помощник Mac`;
+      case "vi":
+        return `Xem trợ lý Mac làm được gì`;
+      case "zh-Hans":
+        return `查看 Mac 助手能做什么`;
+      case "zh-Hant":
+        return `查看 Mac 小幫手能做什麼`;
+      case "en-XA":
+        return `[Šéé ŵĥáţ ţĥé Ṁáç ĥéļþéŕ çáñ ðö ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See what the Mac helper can do‬`;
+    }
+    return `See what the Mac helper can do`;
+  }
+  function settingsMacAppsLabelType() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعبئة حقل في تطبيق`;
+      case "de":
+        return `Feld in einer App ausfüllen`;
+      case "es":
+        return `Rellenar un campo en una app`;
+      case "fr":
+        return `Remplir un champ dans une app`;
+      case "ja":
+        return `アプリ内の欄に入力する`;
+      case "ko":
+        return `앱의 입력란 채우기`;
+      case "pt-BR":
+        return `Preencher um campo em um app`;
+      case "ru":
+        return `Заполнить поле в приложении`;
+      case "vi":
+        return `Điền vào một ô trong ứng dụng`;
+      case "zh-Hans":
+        return `填写应用中的字段`;
+      case "zh-Hant":
+        return `填寫 App 中的欄位`;
+      case "en-XA":
+        return `[Ƒîļļ îñ á ƒîéļð îñ áñ áþþ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill in a field in an app‬`;
+    }
+    return `Fill in a field in an app`;
+  }
+  function settingsMacAppsName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطبيقات Mac`;
+      case "de":
+        return `Mac-Apps`;
+      case "es":
+        return `Apps del Mac`;
+      case "fr":
+        return `Apps du Mac`;
+      case "ja":
+        return `Mac アプリ`;
+      case "ko":
+        return `Mac 앱`;
+      case "pt-BR":
+        return `Apps do Mac`;
+      case "ru":
+        return `Приложения Mac`;
+      case "vi":
+        return `Ứng dụng Mac`;
+      case "zh-Hans":
+        return `Mac 应用`;
+      case "zh-Hant":
+        return `Mac App`;
+      case "en-XA":
+        return `[Ṁáç áþþš ~~~]`;
+      case "ar-XB":
+        return `‮Mac apps‬`;
+    }
+    return `Mac apps`;
+  }
   function settingsMenuPaused() {
     switch (currentLanguage()) {
       case "ar":
@@ -225265,6 +225544,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLocalSeatModelLabel,
     settingsLocalSeatRun,
     settingsLocalSeatSaveFailed,
+    settingsMacAppsAccount,
+    settingsMacAppsContent,
+    settingsMacAppsLabelAccess,
+    settingsMacAppsLabelObserve,
+    settingsMacAppsLabelPress,
+    settingsMacAppsLabelScreenshot,
+    settingsMacAppsLabelStatus,
+    settingsMacAppsLabelType,
+    settingsMacAppsName,
     settingsMenuPaused,
     settingsModelsAutomaticChoice,
     settingsModelsDormantPins,
@@ -231609,6 +231897,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLocalSeatModelLabel": [],
     "settingsLocalSeatRun": [],
     "settingsLocalSeatSaveFailed": [],
+    "settingsMacAppsAccount": [],
+    "settingsMacAppsContent": [],
+    "settingsMacAppsLabelAccess": [],
+    "settingsMacAppsLabelObserve": [],
+    "settingsMacAppsLabelPress": [],
+    "settingsMacAppsLabelScreenshot": [],
+    "settingsMacAppsLabelStatus": [],
+    "settingsMacAppsLabelType": [],
+    "settingsMacAppsName": [],
     "settingsMenuPaused": [],
     "settingsModelsAutomaticChoice": [],
     "settingsModelsDormantPins": [],
