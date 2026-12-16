@@ -102,7 +102,7 @@ describe("the Mac apps binding", () => {
     );
   });
 
-  it("sends an element's path and role with a press, and answers the helper's refusal in its words", async () => {
+  it("sends an element's path, role and label with a press, and answers the helper's refusal in its words", async () => {
     open = fakeHelper();
     const binding = macAppsIntegration({ link: open.link });
     const caller = { kind: "task", taskId: "t1" } as const;
@@ -118,6 +118,7 @@ describe("the Mac apps binding", () => {
       app: "Safari",
       element: "0.1",
       role: "AXButton",
+      label: "Send",
     });
     const stale = await binding.call(
       "mac-apps",

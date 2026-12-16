@@ -5541,7 +5541,6 @@
 "settingsLocalSeatModelLabel" = "Modelo local";
 "settingsLocalSeatRun" = "Ejecutar tu primer oficial en un modelo local";
 "settingsLocalSeatSaveFailed" = "No se pudo guardar el ajuste del modelo local. Inténtalo de nuevo.";
-"settingsMacAppsAccount" = "este Mac";
 "settingsMacAppsContent" = "Contenido de apps del Mac";
 "settingsMacAppsLabelAccess" = "Pedir a macOS el acceso del asistente";
 "settingsMacAppsLabelObserve" = "Leer las ventanas de una app";

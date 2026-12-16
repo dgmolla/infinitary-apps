@@ -4857,7 +4857,6 @@
   {"said":{"m":"settingsLocalSeatModelLabel"},"words":"Local model"},
   {"said":{"m":"settingsLocalSeatRun"},"words":"Run your first mate on a local model"},
   {"said":{"m":"settingsLocalSeatSaveFailed"},"words":"The local model setting could not be saved. Try again."},
-  {"said":{"m":"settingsMacAppsAccount"},"words":"this Mac"},
   {"said":{"m":"settingsMacAppsContent"},"words":"Mac app content"},
   {"said":{"m":"settingsMacAppsLabelAccess"},"words":"Ask macOS for the helper's access"},
   {"said":{"m":"settingsMacAppsLabelObserve"},"words":"Read an app's windows"},

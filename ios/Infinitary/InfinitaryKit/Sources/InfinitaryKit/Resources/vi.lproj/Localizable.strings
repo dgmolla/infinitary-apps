@@ -5541,7 +5541,6 @@
 "settingsLocalSeatModelLabel" = "Mô hình cục bộ";
 "settingsLocalSeatRun" = "Chạy thuyền phó trên mô hình cục bộ";
 "settingsLocalSeatSaveFailed" = "Không thể lưu cài đặt mô hình cục bộ. Hãy thử lại.";
-"settingsMacAppsAccount" = "máy Mac này";
 "settingsMacAppsContent" = "Nội dung ứng dụng Mac";
 "settingsMacAppsLabelAccess" = "Nhờ macOS cấp quyền cho trợ lý";
 "settingsMacAppsLabelObserve" = "Đọc cửa sổ của một ứng dụng";

@@ -6189,7 +6189,6 @@
     <string name="settingsLocalSeatModelLabel">ローカルモデル</string>
     <string name="settingsLocalSeatRun">一等航海士をローカルモデルで動かす</string>
     <string name="settingsLocalSeatSaveFailed">ローカルモデルの設定を保存できませんでした。もう一度お試しください。</string>
-    <string name="settingsMacAppsAccount">この Mac</string>
     <string name="settingsMacAppsContent">Mac アプリの内容</string>
     <string name="settingsMacAppsLabelAccess">ヘルパーの権限を macOS に求める</string>
     <string name="settingsMacAppsLabelObserve">アプリのウインドウを読み取る</string>

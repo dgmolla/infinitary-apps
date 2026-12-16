@@ -6189,7 +6189,6 @@
     <string name="settingsLocalSeatModelLabel">本地模型</string>
     <string name="settingsLocalSeatRun">让你的大副在本地模型上运行</string>
     <string name="settingsLocalSeatSaveFailed">无法保存本地模型设置。请重试。</string>
-    <string name="settingsMacAppsAccount">这台 Mac</string>
     <string name="settingsMacAppsContent">Mac 应用内容</string>
     <string name="settingsMacAppsLabelAccess">请求 macOS 授予助手权限</string>
     <string name="settingsMacAppsLabelObserve">读取应用的窗口</string>

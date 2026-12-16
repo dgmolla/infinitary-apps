@@ -5541,7 +5541,6 @@
 "settingsLocalSeatModelLabel" = "النموذج المحلي";
 "settingsLocalSeatRun" = "تشغيل نائب القبطان على نموذج محلي";
 "settingsLocalSeatSaveFailed" = "تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.";
-"settingsMacAppsAccount" = "هذا الـ Mac";
 "settingsMacAppsContent" = "محتوى تطبيقات Mac";
 "settingsMacAppsLabelAccess" = "طلب صلاحية المساعد من macOS";
 "settingsMacAppsLabelObserve" = "قراءة نوافذ تطبيق";

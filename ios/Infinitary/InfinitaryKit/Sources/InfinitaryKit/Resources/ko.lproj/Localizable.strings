@@ -5541,7 +5541,6 @@
 "settingsLocalSeatModelLabel" = "로컬 모델";
 "settingsLocalSeatRun" = "일등항해사를 로컬 모델에서 실행";
 "settingsLocalSeatSaveFailed" = "로컬 모델 설정을 저장할 수 없었어요. 다시 시도하세요.";
-"settingsMacAppsAccount" = "이 Mac";
 "settingsMacAppsContent" = "Mac 앱 콘텐츠";
 "settingsMacAppsLabelAccess" = "도우미의 접근 권한을 macOS에 요청";
 "settingsMacAppsLabelObserve" = "앱의 창 읽기";

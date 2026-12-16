@@ -36,9 +36,21 @@ func children(_ element: AXUIElement) -> [AXUIElement] {
 
 func role(_ element: AXUIElement) -> String { (attr(element, kAXRoleAttribute) as? String) ?? "" }
 
+/// The longest label, in UTF-16 units: the Node side limits length by the same count.
+func clip(_ text: String) -> String {
+  var units = 0
+  var out = ""
+  for character in text {
+    units += character.utf16.count
+    if units > 120 { break }
+    out.append(character)
+  }
+  return out
+}
+
 func label(_ element: AXUIElement) -> String {
   for name in [kAXTitleAttribute, kAXDescriptionAttribute, kAXValueAttribute] {
-    if let text = attr(element, name) as? String, !text.isEmpty { return String(text.prefix(120)) }
+    if let text = attr(element, name) as? String, !text.isEmpty { return clip(text) }
   }
   return ""
 }
@@ -170,29 +182,31 @@ func handle(_ request: [String: Any]) {
   }
 }
 
+/// This helper's own signing team, read once. `.some(nil)` is an unsigned development build,
+/// which no shipped app is; `nil` means the reading failed, and then every caller is refused.
+let ownTeam: String?? = {
+  var me: SecCode?
+  guard SecCodeCopySelf([], &me) == errSecSuccess, let me = me else { return nil }
+  var staticCode: SecStaticCode?
+  guard SecCodeCopyStaticCode(me, [], &staticCode) == errSecSuccess, let staticCode = staticCode else { return nil }
+  var info: CFDictionary?
+  guard SecCodeCopySigningInformation(staticCode, SecCSFlags(rawValue: kSecCSSigningInformation), &info) == errSecSuccess
+  else { return nil }
+  return .some((info as? [String: Any])?[kSecCodeInfoTeamIdentifier as String] as? String)
+}()
+
 /// Whether the process on the other end of `fd` is Infinitary's own signed app. The caller is
 /// named by the socket's audit token, which cannot be reused by a later process the way a pid
-/// can. The requirement carries this helper's own team when it has one; an unsigned
-/// development helper, which no build ships, takes the bundle id alone as a stand-in.
+/// can. A signed helper requires the caller to carry its own team. An unsigned development
+/// helper has no team to compare, so it accepts only the process it was started for.
 func callerIsInfinitary(_ fd: Int32) -> Bool {
   var token = audit_token_t()
   var size = socklen_t(MemoryLayout<audit_token_t>.size)
   guard getsockopt(fd, 0 /* SOL_LOCAL */, 0x006 /* LOCAL_PEERTOKEN */, &token, &size) == 0 else { return false }
-  var team: String?
-  var me: SecCode?
-  if SecCodeCopySelf([], &me) == errSecSuccess, let me = me {
-    var staticCode: SecStaticCode?
-    if SecCodeCopyStaticCode(me, [], &staticCode) == errSecSuccess, let staticCode = staticCode {
-      var info: CFDictionary?
-      if SecCodeCopySigningInformation(staticCode, SecCSFlags(rawValue: kSecCSSigningInformation), &info) == errSecSuccess {
-        team = (info as? [String: Any])?[kSecCodeInfoTeamIdentifier as String] as? String
-      }
-    }
-  }
-  var requirementText = "identifier \"\(infinitaryBundleId)\""
-  if let team = team {
-    requirementText += " and anchor apple generic and certificate leaf[subject.OU] = \"\(team)\""
-  }
+  guard let team = ownTeam else { return false }
+  guard let teamId = team else { return parentPid > 0 && Int32(bitPattern: token.val.5) == parentPid }
+  let requirementText =
+    "identifier \"\(infinitaryBundleId)\" and anchor apple generic and certificate leaf[subject.OU] = \"\(teamId)\""
   var requirement: SecRequirement?
   guard SecRequirementCreateWithString(requirementText as CFString, [], &requirement) == errSecSuccess else { return false }
   let attributes = [kSecGuestAttributeAudit: Data(bytes: &token, count: MemoryLayout<audit_token_t>.size)] as CFDictionary

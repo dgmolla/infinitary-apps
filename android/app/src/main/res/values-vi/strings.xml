@@ -6189,7 +6189,6 @@
     <string name="settingsLocalSeatModelLabel">Mô hình cục bộ</string>
     <string name="settingsLocalSeatRun">Chạy thuyền phó trên mô hình cục bộ</string>
     <string name="settingsLocalSeatSaveFailed">Không thể lưu cài đặt mô hình cục bộ. Hãy thử lại.</string>
-    <string name="settingsMacAppsAccount">máy Mac này</string>
     <string name="settingsMacAppsContent">Nội dung ứng dụng Mac</string>
     <string name="settingsMacAppsLabelAccess">Nhờ macOS cấp quyền cho trợ lý</string>
     <string name="settingsMacAppsLabelObserve">Đọc cửa sổ của một ứng dụng</string>

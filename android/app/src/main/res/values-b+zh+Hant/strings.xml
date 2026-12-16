@@ -6189,7 +6189,6 @@
     <string name="settingsLocalSeatModelLabel">本機模型</string>
     <string name="settingsLocalSeatRun">讓你的大副在本機模型上運作</string>
     <string name="settingsLocalSeatSaveFailed">無法儲存本機模型設定。請再試一次。</string>
-    <string name="settingsMacAppsAccount">這台 Mac</string>
     <string name="settingsMacAppsContent">Mac App 內容</string>
     <string name="settingsMacAppsLabelAccess">向 macOS 要求小幫手的權限</string>
     <string name="settingsMacAppsLabelObserve">讀取 App 的視窗</string>

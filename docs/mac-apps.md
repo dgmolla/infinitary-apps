@@ -48,9 +48,9 @@ A request the helper does not answer in 20 seconds is an unknown outcome (`Integ
 The helper answers only Infinitary's own signed app.
 On each connection it reads the connecting process's audit token (`LOCAL_PEERTOKEN`) and checks its code signature against `identifier "com.getinfinitary.infinitary"`, adding this helper's own team when it has one (`callerIsInfinitary`, `mac-helper/Sources/InfinitaryMacHelper/main.swift`).
 A crewmate's shell, or a program it runs, is a different process and is closed at once, whether it connects to the socket or starts a helper of its own.
-An unsigned development helper has no team, so it takes the bundle id alone as a stand-in; no build ships one.
+If the helper cannot read its own team, it refuses every caller. An unsigned development helper has no team, so it accepts only the process named by `--parent`; no build ships one.
 The helper never drives Infinitary's own window or the process `--parent` names, so a press cannot land on an approval button.
-A press or a fill-in names the element's role and label as `mac_observe` printed them, and is refused when either changed, so the approval card names the button.
+A press or a fill-in names the element's role and label as `mac_observe` printed them (a label is cut at 120 UTF-16 units on both sides), and is refused when either changed, so the approval card names the button.
 
 ## Words from other apps
 

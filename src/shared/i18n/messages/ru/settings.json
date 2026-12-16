@@ -1360,7 +1360,6 @@
   "settingsLocalSeatModelLabel": "Локальная модель",
   "settingsLocalSeatRun": "Запускать старпома на локальной модели",
   "settingsLocalSeatSaveFailed": "Не удалось сохранить настройку локальной модели. Попробуйте снова.",
-  "settingsMacAppsAccount": "этот Mac",
   "settingsMacAppsContent": "Содержимое приложений Mac",
   "settingsMacAppsLabelAccess": "Запросить у macOS доступ для помощника",
   "settingsMacAppsLabelObserve": "Прочитать окна приложения",

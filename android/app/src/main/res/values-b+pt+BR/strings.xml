@@ -6619,7 +6619,6 @@
     <string name="settingsLocalSeatModelLabel">Modelo local</string>
     <string name="settingsLocalSeatRun">Rodar seu imediato em um modelo local</string>
     <string name="settingsLocalSeatSaveFailed">Não foi possível salvar o ajuste do modelo local. Tente de novo.</string>
-    <string name="settingsMacAppsAccount">este Mac</string>
     <string name="settingsMacAppsContent">Conteúdo de apps do Mac</string>
     <string name="settingsMacAppsLabelAccess">Pedir ao macOS o acesso do assistente</string>
     <string name="settingsMacAppsLabelObserve">Ler as janelas de um app</string>

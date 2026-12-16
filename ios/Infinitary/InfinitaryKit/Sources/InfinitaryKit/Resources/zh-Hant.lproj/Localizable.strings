@@ -5541,7 +5541,6 @@
 "settingsLocalSeatModelLabel" = "本機模型";
 "settingsLocalSeatRun" = "讓你的大副在本機模型上運作";
 "settingsLocalSeatSaveFailed" = "無法儲存本機模型設定。請再試一次。";
-"settingsMacAppsAccount" = "這台 Mac";
 "settingsMacAppsContent" = "Mac App 內容";
 "settingsMacAppsLabelAccess" = "向 macOS 要求小幫手的權限";
 "settingsMacAppsLabelObserve" = "讀取 App 的視窗";

@@ -5541,7 +5541,6 @@
 "settingsLocalSeatModelLabel" = "Local model";
 "settingsLocalSeatRun" = "Run your first mate on a local model";
 "settingsLocalSeatSaveFailed" = "The local model setting could not be saved. Try again.";
-"settingsMacAppsAccount" = "this Mac";
 "settingsMacAppsContent" = "Mac app content";
 "settingsMacAppsLabelAccess" = "Ask macOS for the helper's access";
 "settingsMacAppsLabelObserve" = "Read an app's windows";

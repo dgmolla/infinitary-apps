@@ -1294,7 +1294,6 @@
   "settingsLocalSeatModelLabel": "ローカルモデル",
   "settingsLocalSeatRun": "一等航海士をローカルモデルで動かす",
   "settingsLocalSeatSaveFailed": "ローカルモデルの設定を保存できませんでした。もう一度お試しください。",
-  "settingsMacAppsAccount": "この Mac",
   "settingsMacAppsContent": "Mac アプリの内容",
   "settingsMacAppsLabelAccess": "ヘルパーの権限を macOS に求める",
   "settingsMacAppsLabelObserve": "アプリのウインドウを読み取る",

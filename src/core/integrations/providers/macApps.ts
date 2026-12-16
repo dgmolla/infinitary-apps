@@ -327,7 +327,8 @@ export function macAppsIntegration(options: { link: MacHelperLink }): Integratio
     connections: () => [
       {
         id: MAC_APPS_ID,
-        account: m.settingsMacAppsAccount(),
+        name: m.settingsMacAppsName(),
+        account: m.placeThisComputer(),
         health: "ok",
         about:
           // i18n-exempt: served to the crew in the action's description, which stays English

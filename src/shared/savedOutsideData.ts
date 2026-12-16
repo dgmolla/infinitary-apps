@@ -52,7 +52,10 @@ export function outsideDataDeletedNote(what: string): string {
 type KeptWords = Omit<KeptOutsideData, "label">;
 
 /** The names of what the app keeps, in the app's words; a kind's own `what` names one it does not hold. */
-const KEPT_WHAT_WORDS: readonly (() => string)[] = [m.settingsOutsideDataGoogleContent];
+const KEPT_WHAT_WORDS: readonly (() => string)[] = [
+  m.settingsOutsideDataGoogleContent,
+  m.settingsMacAppsContent,
+];
 
 function wordedWhat(what: string): string {
   const words = KEPT_WHAT_WORDS.find((word) => inLanguage(SOURCE_LANGUAGE, word) === what);

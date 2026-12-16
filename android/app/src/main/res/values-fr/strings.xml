@@ -6619,7 +6619,6 @@
     <string name="settingsLocalSeatModelLabel">Modèle local</string>
     <string name="settingsLocalSeatRun">Faire tourner votre second sur un modèle local</string>
     <string name="settingsLocalSeatSaveFailed">Le réglage du modèle local n’a pas pu être enregistré. Réessayez.</string>
-    <string name="settingsMacAppsAccount">ce Mac</string>
     <string name="settingsMacAppsContent">Contenu des apps du Mac</string>
     <string name="settingsMacAppsLabelAccess">Demander à macOS l\'accès de l\'assistant</string>
     <string name="settingsMacAppsLabelObserve">Lire les fenêtres d\'une app</string>

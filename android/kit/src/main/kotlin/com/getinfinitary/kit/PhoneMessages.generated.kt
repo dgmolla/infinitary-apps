@@ -5761,7 +5761,6 @@ object PhoneMessages {
     fun `settingsLocalSeatModelLabel`(): String = PhoneWords.format("settingsLocalSeatModelLabel", listOf())
     fun `settingsLocalSeatRun`(): String = PhoneWords.format("settingsLocalSeatRun", listOf())
     fun `settingsLocalSeatSaveFailed`(): String = PhoneWords.format("settingsLocalSeatSaveFailed", listOf())
-    fun `settingsMacAppsAccount`(): String = PhoneWords.format("settingsMacAppsAccount", listOf())
     fun `settingsMacAppsContent`(): String = PhoneWords.format("settingsMacAppsContent", listOf())
     fun `settingsMacAppsLabelAccess`(): String = PhoneWords.format("settingsMacAppsLabelAccess", listOf())
     fun `settingsMacAppsLabelObserve`(): String = PhoneWords.format("settingsMacAppsLabelObserve", listOf())
