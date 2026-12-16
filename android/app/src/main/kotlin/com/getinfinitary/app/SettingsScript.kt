@@ -104,6 +104,12 @@ class SettingsScript private constructor(
         (engine as? SandboxEngine)?.exhaust() == true
     }
 
+    /** Ends the engine with no page asked, so the next page starts another, for the journey that cancels that start. */
+    internal suspend fun end() = lock.withLock {
+        engine?.close()
+        engine = null
+    }
+
     /** The engine died while it ran: the runner starts another and builds the page once more there. */
     private class Dead : Exception()
 
