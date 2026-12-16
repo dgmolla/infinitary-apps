@@ -1,0 +1,639 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-16T03:08:23" hostname="localhost">
+  <testsuite name="com.getinfinitary.app.journeys.PanelsTabJourney" tests="1" failures="1" errors="0" skipped="0" time="188.703" timestamp="2026-12-16T03:08:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="panelsTab" classname="com.getinfinitary.app.journeys.PanelsTabJourney" time="188.703">
+      <failure>java.lang.AssertionError: DIAG EXPORT, every step passed
+--------- beginning of main
+12-16 03:05:23.970 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:25.592 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:25.715 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:35.140 I/PanelDiag( 5860): phone-tally/43298759/g0 makeView new
+12-16 03:05:35.291 I/PanelDiag( 5860): phone-tally/43298759/g0 load failed Unreadable
+12-16 03:05:37.550 I/PanelDiag( 5860): phone-tally/43298759/g0 close view=true attached=false
+12-16 03:05:38.601 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:39.347 I/PanelDiag( 5860): phone-tally/122657021/g0 makeView new
+12-16 03:05:39.956 I/PanelDiag( 5860): phone-tally/122657021/g0 load serves, view=true
+12-16 03:05:40.316 I/PanelDiag( 5860): phone-tally/122657021/g0 receive loaded
+12-16 03:05:40.321 I/PanelDiag( 5860): phone-tally/122657021/g0 pageFinished mine=true input=true
+12-16 03:05:40.325 I/PanelDiag( 5860): phone-tally/122657021/g0 receive hash
+12-16 03:05:40.427 I/PanelDiag( 5860): phone-tally/122657021/g0 receive document
+12-16 03:05:40.445 I/PanelDiag( 5860): phone-tally/122657021/g0 receive mounted
+12-16 03:05:40.544 I/PanelDiag( 5860): phone-tally/122657021/g0 receive height
+12-16 03:05:40.911 I/PanelDiag( 5860): phone-tally/122657021/g0 receive height
+12-16 03:05:40.999 I/PanelDiag( 5860): phone-tally/122657021/g0 receive height
+12-16 03:05:41.000 I/PanelDiag( 5860): phone-tally/122657021/g0 receive drawn
+12-16 03:05:42.191 I/PanelDiag( 5860): phone-tally/122657021/g0 close view=true attached=false
+12-16 03:05:42.732 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:43.142 I/PanelDiag( 5860): phone-tally/48596423/g0 makeView new
+12-16 03:05:43.636 I/PanelDiag( 5860): phone-tally/48596423/g0 load serves, view=true
+12-16 03:05:44.403 I/PanelDiag( 5860): phone-tally/48596423/g0 close view=true attached=false
+12-16 03:05:44.873 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:45.345 I/PanelDiag( 5860): phone-tally/117333037/g0 makeView new
+12-16 03:05:45.474 I/PanelDiag( 5860): phone-tally/117333037/g0 load serves, view=true
+12-16 03:05:45.946 I/PanelDiag( 5860): phone-tally/117333037/g0 receive loaded
+12-16 03:05:45.952 I/PanelDiag( 5860): phone-tally/117333037/g0 pageFinished mine=true input=true
+12-16 03:05:45.959 I/PanelDiag( 5860): phone-tally/117333037/g0 receive hash
+12-16 03:05:45.983 I/PanelDiag( 5860): phone-tally/117333037/g0 receive document
+12-16 03:05:45.995 I/PanelDiag( 5860): phone-tally/117333037/g0 receive mounted
+12-16 03:05:46.041 I/PanelDiag( 5860): phone-tally/117333037/g0 receive height
+12-16 03:05:46.454 I/PanelDiag( 5860): phone-tally/117333037/g0 receive height
+12-16 03:05:46.457 I/PanelDiag( 5860): phone-tally/117333037/g0 receive height
+12-16 03:05:46.459 I/PanelDiag( 5860): phone-tally/117333037/g0 receive drawn
+12-16 03:05:52.040 I/PanelDiag( 5860): phone-tally/117333037/g0 receive steady
+12-16 03:05:54.770 I/PanelDiag( 5860): phone-tally/117333037/g0 close view=true attached=false
+12-16 03:05:56.670 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:05:58.478 I/PanelDiag( 5860): phone-tally/268181690/g0 makeView new
+12-16 03:05:58.906 I/PanelDiag( 5860): phone-tally/268181690/g0 load serves, view=true
+12-16 03:05:59.524 I/PanelDiag( 5860): phone-tally/268181690/g0 receive loaded
+12-16 03:05:59.526 I/PanelDiag( 5860): phone-tally/268181690/g0 pageFinished mine=true input=true
+12-16 03:05:59.529 I/PanelDiag( 5860): phone-tally/268181690/g0 receive hash
+12-16 03:05:59.542 I/PanelDiag( 5860): phone-tally/268181690/g0 receive document
+12-16 03:05:59.546 I/PanelDiag( 5860): phone-tally/268181690/g0 receive mounted
+12-16 03:05:59.571 I/PanelDiag( 5860): phone-tally/268181690/g0 receive height
+12-16 03:05:59.878 I/PanelDiag( 5860): phone-tally/268181690/g0 receive height
+12-16 03:05:59.939 I/PanelDiag( 5860): phone-tally/268181690/g0 receive height
+12-16 03:05:59.987 I/PanelDiag( 5860): phone-tally/268181690/g0 receive drawn
+12-16 03:06:02.562 I/PanelDiag( 5860): phone-tally/268181690/g0 makeView reuses, attached=false stand=Drawn
+12-16 03:06:03.354 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=1) tab=Panels
+12-16 03:06:03.356 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:03.357 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:03.368 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 101608247 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@c5898a4
+12-16 03:06:03.372 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 makeView new
+12-16 03:06:03.416 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:03.417 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@c5898a4
+12-16 03:06:03.417 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=101608247 stand=Loading g=0
+12-16 03:06:03.547 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 load serves, view=true
+12-16 03:06:03.751 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive loaded
+12-16 03:06:03.786 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 pageFinished mine=true input=true
+12-16 03:06:03.791 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive hash
+12-16 03:06:03.804 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive document
+12-16 03:06:03.822 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive mounted
+12-16 03:06:03.832 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=101608247 stand=Drawn g=0
+12-16 03:06:03.847 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive height
+12-16 03:06:04.115 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive height
+12-16 03:06:04.117 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive height
+12-16 03:06:04.118 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive drawn
+12-16 03:06:04.168 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive height
+12-16 03:06:04.169 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 receive drawn
+12-16 03:06:05.572 I/PanelDiag( 5860): phone-tally/268181690/g0 receive steady
+12-16 03:06:05.739 I/PanelDiag( 5860): phone-tally/268181690/g0 close view=true attached=false
+12-16 03:06:05.749 I/PanelDiag( 5860): panel-card:phone-tally/note/101608247/g0 close view=true attached=false
+12-16 03:06:06.085 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: no panel among []
+12-16 03:06:06.256 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=1) tab=Home
+12-16 03:06:06.265 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:06.267 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@10a4e6d
+12-16 03:06:06.269 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=null stand=null g=null
+12-16 03:06:06.593 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 114128708 shownCard=panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@10a4e6d
+12-16 03:06:06.604 I/PanelDiag( 5860): phone-tally/35848970/g0 makeView new
+12-16 03:06:06.630 I/PanelDiag( 5860): panel-card:phone-tally/note/114128708/g0 makeView new
+12-16 03:06:06.666 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=114128708 stand=Loading g=0
+12-16 03:06:06.786 I/PanelDiag( 5860): phone-tally/35848970/g0 load serves, view=true
+12-16 03:06:06.801 I/PanelDiag( 5860): panel-card:phone-tally/note/114128708/g0 load serves, view=true
+12-16 03:06:07.562 I/PanelDiag( 5860): phone-tally/35848970/g0 close view=true attached=false
+12-16 03:06:07.563 I/PanelDiag( 5860): panel-card:phone-tally/note/114128708/g0 close view=true attached=false
+12-16 03:06:07.867 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: no panel among []
+12-16 03:06:08.044 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=1) tab=Home
+12-16 03:06:08.050 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:08.050 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:08.065 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=null stand=null g=null
+12-16 03:06:08.297 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 150612990 shownCard=panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:08.344 I/PanelDiag( 5860): phone-tally/179417108/g0 makeView new
+12-16 03:06:08.364 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 makeView new
+12-16 03:06:08.423 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=150612990 stand=Loading g=0
+12-16 03:06:08.597 I/PanelDiag( 5860): phone-tally/179417108/g0 load serves, view=true
+12-16 03:06:08.602 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 load serves, view=true
+12-16 03:06:09.165 I/PanelDiag( 5860): phone-tally/179417108/g0 receive loaded
+12-16 03:06:09.234 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive loaded
+12-16 03:06:09.244 I/PanelDiag( 5860): phone-tally/179417108/g0 pageFinished mine=true input=true
+12-16 03:06:09.253 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 pageFinished mine=true input=true
+12-16 03:06:09.256 I/PanelDiag( 5860): phone-tally/179417108/g0 receive hash
+12-16 03:06:09.268 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive hash
+12-16 03:06:09.277 I/PanelDiag( 5860): phone-tally/179417108/g0 receive document
+12-16 03:06:09.321 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive document
+12-16 03:06:09.328 I/PanelDiag( 5860): phone-tally/179417108/g0 receive mounted
+12-16 03:06:09.334 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive mounted
+12-16 03:06:09.358 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=150612990 stand=Drawn g=0
+12-16 03:06:09.365 I/PanelDiag( 5860): phone-tally/179417108/g0 receive height
+12-16 03:06:09.471 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive height
+12-16 03:06:09.846 I/PanelDiag( 5860): phone-tally/179417108/g0 receive height
+12-16 03:06:10.040 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive height
+12-16 03:06:10.090 I/PanelDiag( 5860): phone-tally/179417108/g0 receive height
+12-16 03:06:10.093 I/PanelDiag( 5860): phone-tally/179417108/g0 receive drawn
+12-16 03:06:10.151 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive height
+12-16 03:06:10.155 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive drawn
+12-16 03:06:10.381 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive height
+12-16 03:06:10.383 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive drawn
+12-16 03:06:12.098 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 receive point
+12-16 03:06:13.511 I/PanelDiag( 5860): phone-tally/179417108/g0 makeView reuses, attached=false stand=Drawn
+12-16 03:06:14.305 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=2) tab=Panels
+12-16 03:06:14.306 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:14.851 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:14.852 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:14.852 I/PanelDiag( 5860): panel-card:phone-tally/note/150612990/g0 close view=true attached=true
+12-16 03:06:14.899 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:14.900 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:14.967 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:15.847 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:15.847 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:15.924 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=3) tab=Panels
+12-16 03:06:15.925 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:15.926 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:15.944 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 22722211 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:15.948 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 makeView new
+12-16 03:06:16.018 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:16.018 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:16.019 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=22722211 stand=Loading g=0
+12-16 03:06:16.190 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 load serves, view=true
+12-16 03:06:16.394 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive loaded
+12-16 03:06:16.414 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 pageFinished mine=true input=true
+12-16 03:06:16.428 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive hash
+12-16 03:06:16.441 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive document
+12-16 03:06:16.446 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive mounted
+12-16 03:06:16.466 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=22722211 stand=Drawn g=0
+12-16 03:06:16.485 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive height
+12-16 03:06:16.816 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive height
+12-16 03:06:16.818 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive height
+12-16 03:06:16.819 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive drawn
+12-16 03:06:16.864 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive height
+12-16 03:06:16.864 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 receive drawn
+12-16 03:06:17.583 I/PanelDiag( 5860): journey round 0
+12-16 03:06:17.635 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:17.635 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:17.635 I/PanelDiag( 5860): panel-card:phone-tally/card-1/22722211/g0 close view=true attached=true
+12-16 03:06:17.695 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:17.695 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:17.758 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:18.368 I/PanelDiag( 5860): phone-tally/179417108/g0 receive steady
+12-16 03:06:18.473 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=4) tab=Panels
+12-16 03:06:18.476 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:18.476 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:18.488 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 88665318 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:18.492 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 makeView new
+12-16 03:06:18.539 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:18.541 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:18.545 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=88665318 stand=Loading g=0
+12-16 03:06:18.653 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 load serves, view=true
+12-16 03:06:18.848 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive loaded
+12-16 03:06:18.851 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 pageFinished mine=true input=true
+12-16 03:06:18.853 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive hash
+12-16 03:06:18.864 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive document
+12-16 03:06:18.870 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive mounted
+12-16 03:06:18.886 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=88665318 stand=Drawn g=0
+12-16 03:06:18.900 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive height
+12-16 03:06:19.151 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive height
+12-16 03:06:19.153 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive height
+12-16 03:06:19.155 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive drawn
+12-16 03:06:19.198 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive height
+12-16 03:06:19.199 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 receive drawn
+12-16 03:06:20.403 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:20.403 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:20.404 I/PanelDiag( 5860): panel-card:phone-tally/note/88665318/g0 close view=true attached=true
+12-16 03:06:20.458 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:20.459 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:20.533 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:21.366 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:21.366 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:21.414 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=5) tab=Panels
+12-16 03:06:21.415 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:21.416 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:21.427 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 211664146 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:21.430 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 makeView new
+12-16 03:06:21.504 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:21.505 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:21.506 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=211664146 stand=Loading g=0
+12-16 03:06:21.622 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 load serves, view=true
+12-16 03:06:21.848 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive loaded
+12-16 03:06:21.849 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 pageFinished mine=true input=true
+12-16 03:06:21.850 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive hash
+12-16 03:06:21.866 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive document
+12-16 03:06:21.874 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive mounted
+12-16 03:06:21.884 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=211664146 stand=Drawn g=0
+12-16 03:06:21.930 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive height
+12-16 03:06:22.245 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive height
+12-16 03:06:22.295 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive height
+12-16 03:06:22.296 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive drawn
+12-16 03:06:22.348 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive height
+12-16 03:06:22.350 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 receive drawn
+12-16 03:06:23.080 I/PanelDiag( 5860): journey round 1
+12-16 03:06:23.123 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:23.124 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:23.125 I/PanelDiag( 5860): panel-card:phone-tally/card-1/211664146/g0 close view=true attached=true
+12-16 03:06:23.178 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:23.178 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:23.265 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:23.940 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=6) tab=Panels
+12-16 03:06:23.942 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:23.943 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:23.952 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 234928306 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:23.955 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 makeView new
+12-16 03:06:24.009 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:24.010 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:24.015 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=234928306 stand=Loading g=0
+12-16 03:06:24.046 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 load serves, view=true
+12-16 03:06:24.292 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive loaded
+12-16 03:06:24.296 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 pageFinished mine=true input=true
+12-16 03:06:24.299 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive hash
+12-16 03:06:24.320 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive document
+12-16 03:06:24.325 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive mounted
+12-16 03:06:24.332 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=234928306 stand=Drawn g=0
+12-16 03:06:24.380 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive height
+12-16 03:06:24.592 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive height
+12-16 03:06:24.712 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive height
+12-16 03:06:24.714 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive drawn
+12-16 03:06:24.716 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive height
+12-16 03:06:24.717 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 receive drawn
+12-16 03:06:25.894 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:25.895 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:25.899 I/PanelDiag( 5860): panel-card:phone-tally/note/234928306/g0 close view=true attached=true
+12-16 03:06:25.947 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:25.947 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:26.010 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:26.857 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:26.857 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:26.924 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=7) tab=Panels
+12-16 03:06:26.926 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:26.927 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:26.949 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 239858590 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:26.960 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 makeView new
+12-16 03:06:27.022 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:27.022 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:27.024 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=239858590 stand=Loading g=0
+12-16 03:06:27.138 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 load serves, view=true
+12-16 03:06:27.423 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive loaded
+12-16 03:06:27.424 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 pageFinished mine=true input=true
+12-16 03:06:27.427 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive hash
+12-16 03:06:27.438 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive document
+12-16 03:06:27.443 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive mounted
+12-16 03:06:27.462 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=239858590 stand=Drawn g=0
+12-16 03:06:27.474 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive height
+12-16 03:06:27.763 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive height
+12-16 03:06:27.766 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive height
+12-16 03:06:27.769 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive drawn
+12-16 03:06:27.810 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive height
+12-16 03:06:27.811 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 receive drawn
+12-16 03:06:29.043 I/PanelDiag( 5860): journey round 2
+12-16 03:06:29.086 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:29.087 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:29.087 I/PanelDiag( 5860): panel-card:phone-tally/card-1/239858590/g0 close view=true attached=true
+12-16 03:06:29.132 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:29.132 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:29.205 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:29.905 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=8) tab=Panels
+12-16 03:06:29.910 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:29.911 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:29.925 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 144584641 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:29.929 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 makeView new
+12-16 03:06:29.956 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:29.956 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:29.957 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=144584641 stand=Loading g=0
+12-16 03:06:30.080 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 load serves, view=true
+12-16 03:06:30.288 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive loaded
+12-16 03:06:30.290 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 pageFinished mine=true input=true
+12-16 03:06:30.292 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive hash
+12-16 03:06:30.302 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive document
+12-16 03:06:30.307 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive mounted
+12-16 03:06:30.314 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=144584641 stand=Drawn g=0
+12-16 03:06:30.357 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive height
+12-16 03:06:30.641 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive height
+12-16 03:06:30.643 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive height
+12-16 03:06:30.644 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive drawn
+12-16 03:06:30.694 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive height
+12-16 03:06:30.695 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 receive drawn
+12-16 03:06:31.912 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:31.912 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:31.913 I/PanelDiag( 5860): panel-card:phone-tally/note/144584641/g0 close view=true attached=true
+12-16 03:06:31.972 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:31.972 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:32.042 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:32.818 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:32.819 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:32.914 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=9) tab=Panels
+12-16 03:06:32.918 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:32.919 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:32.948 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 145947933 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:32.953 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 makeView new
+12-16 03:06:33.032 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:33.032 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:33.033 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=145947933 stand=Loading g=0
+12-16 03:06:33.118 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 load serves, view=true
+12-16 03:06:33.316 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive loaded
+12-16 03:06:33.319 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 pageFinished mine=true input=true
+12-16 03:06:33.321 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive hash
+12-16 03:06:33.331 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive document
+12-16 03:06:33.336 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive mounted
+12-16 03:06:33.352 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=145947933 stand=Drawn g=0
+12-16 03:06:33.359 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive height
+12-16 03:06:33.691 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive height
+12-16 03:06:33.694 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive height
+12-16 03:06:33.695 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive drawn
+12-16 03:06:33.700 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive height
+12-16 03:06:33.701 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 receive drawn
+12-16 03:06:34.853 I/PanelDiag( 5860): journey round 3
+12-16 03:06:34.894 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:34.894 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:34.894 I/PanelDiag( 5860): panel-card:phone-tally/card-1/145947933/g0 close view=true attached=true
+12-16 03:06:34.939 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:34.939 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:34.991 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:35.705 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=10) tab=Panels
+12-16 03:06:35.706 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:35.706 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:35.716 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 102676235 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:35.722 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 makeView new
+12-16 03:06:35.783 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:35.783 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:35.784 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=102676235 stand=Loading g=0
+12-16 03:06:35.801 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 load serves, view=true
+12-16 03:06:36.104 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive loaded
+12-16 03:06:36.106 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 pageFinished mine=true input=true
+12-16 03:06:36.108 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive hash
+12-16 03:06:36.121 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive document
+12-16 03:06:36.127 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive mounted
+12-16 03:06:36.147 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=102676235 stand=Drawn g=0
+12-16 03:06:36.156 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive height
+12-16 03:06:36.463 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive height
+12-16 03:06:36.467 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive height
+12-16 03:06:36.469 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive drawn
+12-16 03:06:36.474 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive height
+12-16 03:06:36.485 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 receive drawn
+12-16 03:06:37.655 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:37.655 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:37.655 I/PanelDiag( 5860): panel-card:phone-tally/note/102676235/g0 close view=true attached=true
+12-16 03:06:37.700 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:37.700 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:37.765 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:38.581 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:38.582 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:38.633 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=11) tab=Panels
+12-16 03:06:38.634 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:38.635 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:38.652 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 63776564 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:38.664 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 makeView new
+12-16 03:06:38.718 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:38.718 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:38.719 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=63776564 stand=Loading g=0
+12-16 03:06:38.870 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 load serves, view=true
+12-16 03:06:39.097 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive loaded
+12-16 03:06:39.099 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 pageFinished mine=true input=true
+12-16 03:06:39.101 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive hash
+12-16 03:06:39.112 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive document
+12-16 03:06:39.130 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive mounted
+12-16 03:06:39.147 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=63776564 stand=Drawn g=0
+12-16 03:06:39.190 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive height
+12-16 03:06:39.489 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive height
+12-16 03:06:39.492 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive height
+12-16 03:06:39.495 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive drawn
+12-16 03:06:39.498 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive height
+12-16 03:06:39.499 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 receive drawn
+12-16 03:06:40.394 I/PanelDiag( 5860): journey round 4
+12-16 03:06:40.441 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:40.442 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:40.442 I/PanelDiag( 5860): panel-card:phone-tally/card-1/63776564/g0 close view=true attached=true
+12-16 03:06:40.476 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:40.476 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:40.566 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:41.261 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=12) tab=Panels
+12-16 03:06:41.263 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:41.264 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:41.273 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 198254657 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:41.276 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 makeView new
+12-16 03:06:41.316 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:41.316 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:41.317 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=198254657 stand=Loading g=0
+12-16 03:06:41.490 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 load serves, view=true
+12-16 03:06:41.699 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive loaded
+12-16 03:06:41.702 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 pageFinished mine=true input=true
+12-16 03:06:41.703 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive hash
+12-16 03:06:41.732 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive document
+12-16 03:06:41.739 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive mounted
+12-16 03:06:41.752 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=198254657 stand=Drawn g=0
+12-16 03:06:41.799 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive height
+12-16 03:06:42.182 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive height
+12-16 03:06:42.448 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive height
+12-16 03:06:42.454 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive drawn
+12-16 03:06:42.671 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive height
+12-16 03:06:42.672 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 receive drawn
+12-16 03:06:43.950 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:43.952 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:43.954 I/PanelDiag( 5860): panel-card:phone-tally/note/198254657/g0 close view=true attached=true
+12-16 03:06:44.055 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:44.055 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:44.137 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:44.995 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:44.995 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:45.073 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=13) tab=Panels
+12-16 03:06:45.074 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:45.081 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:45.099 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 67607871 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:45.106 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 makeView new
+12-16 03:06:45.140 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:45.140 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:45.166 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=67607871 stand=Loading g=0
+12-16 03:06:45.285 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 load serves, view=true
+12-16 03:06:45.490 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive loaded
+12-16 03:06:45.491 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 pageFinished mine=true input=true
+12-16 03:06:45.495 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive hash
+12-16 03:06:45.507 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive document
+12-16 03:06:45.512 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive mounted
+12-16 03:06:45.534 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=67607871 stand=Drawn g=0
+12-16 03:06:45.535 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive height
+12-16 03:06:45.719 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive height
+12-16 03:06:45.779 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive height
+12-16 03:06:45.781 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive drawn
+12-16 03:06:45.784 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive height
+12-16 03:06:45.785 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 receive drawn
+12-16 03:06:46.538 I/PanelDiag( 5860): journey round 5
+12-16 03:06:46.584 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:46.584 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:46.584 I/PanelDiag( 5860): panel-card:phone-tally/card-1/67607871/g0 close view=true attached=true
+12-16 03:06:46.627 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:46.627 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:46.701 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:47.407 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=14) tab=Panels
+12-16 03:06:47.410 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:47.411 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:47.431 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 89608320 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:47.434 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 makeView new
+12-16 03:06:47.479 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:47.479 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:47.479 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=89608320 stand=Loading g=0
+12-16 03:06:47.582 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 load serves, view=true
+12-16 03:06:47.785 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive loaded
+12-16 03:06:47.788 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 pageFinished mine=true input=true
+12-16 03:06:47.790 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive hash
+12-16 03:06:47.801 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive document
+12-16 03:06:47.806 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive mounted
+12-16 03:06:47.813 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=89608320 stand=Drawn g=0
+12-16 03:06:47.839 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive height
+12-16 03:06:48.090 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive height
+12-16 03:06:48.095 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive height
+12-16 03:06:48.096 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive drawn
+12-16 03:06:48.147 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive height
+12-16 03:06:48.148 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 receive drawn
+12-16 03:06:49.357 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:49.357 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:49.357 I/PanelDiag( 5860): panel-card:phone-tally/note/89608320/g0 close view=true attached=true
+12-16 03:06:49.405 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:49.405 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:49.488 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:50.325 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:50.325 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:50.369 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=15) tab=Panels
+12-16 03:06:50.370 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:50.370 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:50.380 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 241863835 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:50.383 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 makeView new
+12-16 03:06:50.465 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:50.465 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:50.465 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=241863835 stand=Loading g=0
+12-16 03:06:50.583 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 load serves, view=true
+12-16 03:06:50.845 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive loaded
+12-16 03:06:50.849 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 pageFinished mine=true input=true
+12-16 03:06:50.856 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive hash
+12-16 03:06:50.868 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive document
+12-16 03:06:50.873 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive mounted
+12-16 03:06:50.887 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=241863835 stand=Drawn g=0
+12-16 03:06:50.919 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive height
+12-16 03:06:51.261 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive height
+12-16 03:06:51.264 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive height
+12-16 03:06:51.265 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive drawn
+12-16 03:06:51.303 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive height
+12-16 03:06:51.305 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 receive drawn
+12-16 03:06:52.023 I/PanelDiag( 5860): journey round 6
+12-16 03:06:52.067 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:52.067 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:52.067 I/PanelDiag( 5860): panel-card:phone-tally/card-1/241863835/g0 close view=true attached=true
+12-16 03:06:52.116 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:52.116 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:52.171 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:52.930 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=16) tab=Panels
+12-16 03:06:52.933 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:52.934 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:52.948 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 91755451 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:52.956 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 makeView new
+12-16 03:06:53.005 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:53.006 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:53.006 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=91755451 stand=Loading g=0
+12-16 03:06:53.040 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 load serves, view=true
+12-16 03:06:53.235 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive loaded
+12-16 03:06:53.238 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 pageFinished mine=true input=true
+12-16 03:06:53.240 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive hash
+12-16 03:06:53.250 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive document
+12-16 03:06:53.255 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive mounted
+12-16 03:06:53.265 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=91755451 stand=Drawn g=0
+12-16 03:06:53.390 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive height
+12-16 03:06:53.656 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive height
+12-16 03:06:53.656 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive height
+12-16 03:06:53.697 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive drawn
+12-16 03:06:53.700 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive height
+12-16 03:06:53.701 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 receive drawn
+12-16 03:06:54.884 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:06:54.884 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:06:54.885 I/PanelDiag( 5860): panel-card:phone-tally/note/91755451/g0 close view=true attached=true
+12-16 03:06:54.923 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:54.923 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:54.996 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:55.847 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:06:55.851 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:06:55.930 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=17) tab=Panels
+12-16 03:06:55.931 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:55.936 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:06:55.950 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 120686968 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:55.955 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 makeView new
+12-16 03:06:56.026 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:06:56.026 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:56.026 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=120686968 stand=Loading g=0
+12-16 03:06:56.199 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 load serves, view=true
+12-16 03:06:56.403 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive loaded
+12-16 03:06:56.404 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 pageFinished mine=true input=true
+12-16 03:06:56.406 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive hash
+12-16 03:06:56.416 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive document
+12-16 03:06:56.420 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive mounted
+12-16 03:06:56.434 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=120686968 stand=Drawn g=0
+12-16 03:06:56.454 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive height
+12-16 03:06:56.683 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive height
+12-16 03:06:56.734 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive height
+12-16 03:06:56.735 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive drawn
+12-16 03:06:56.772 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive height
+12-16 03:06:56.774 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 receive drawn
+12-16 03:06:57.946 I/PanelDiag( 5860): journey round 7
+12-16 03:06:57.984 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:06:57.985 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:06:57.985 I/PanelDiag( 5860): panel-card:phone-tally/card-1/120686968/g0 close view=true attached=true
+12-16 03:06:58.025 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:58.026 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:58.093 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:06:58.791 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=18) tab=Panels
+12-16 03:06:58.792 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:58.792 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:06:58.804 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 2838005 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:58.806 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 makeView new
+12-16 03:06:58.837 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:06:58.844 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:06:58.844 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=2838005 stand=Loading g=0
+12-16 03:06:59.020 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 load serves, view=true
+12-16 03:06:59.167 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive loaded
+12-16 03:06:59.169 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 pageFinished mine=true input=true
+12-16 03:06:59.171 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive hash
+12-16 03:06:59.181 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive document
+12-16 03:06:59.186 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive mounted
+12-16 03:06:59.196 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=2838005 stand=Drawn g=0
+12-16 03:06:59.220 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive height
+12-16 03:06:59.486 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive height
+12-16 03:06:59.489 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive height
+12-16 03:06:59.491 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive drawn
+12-16 03:06:59.528 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive height
+12-16 03:06:59.528 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 receive drawn
+12-16 03:07:01.184 I/PanelDiag( 5860): hide panel-card:phone-tally/note
+12-16 03:07:01.184 I/PanelDiag( 5860): sync releases panel-card:phone-tally/note
+12-16 03:07:01.184 I/PanelDiag( 5860): panel-card:phone-tally/note/2838005/g0 close view=true attached=true
+12-16 03:07:01.234 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:07:01.234 I/PanelDiag( 5860): shownCard panel-card:phone-tally/note -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:07:01.295 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:07:02.168 I/PanelDiag( 5860): phone-tally/179417108/g0 receive cards
+12-16 03:07:02.169 I/PanelDiag( 5860): emit phone-tally front=true up=Up(id=card-1, show=true) entries=[panel-card:phone-tally/card-1#1]
+12-16 03:07:02.222 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/card-1, id=19) tab=Panels
+12-16 03:07:02.226 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:07:02.226 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=false page=null stand=null g=null
+12-16 03:07:02.235 I/PanelDiag( 5860): cardPage panel-card:phone-tally/card-1: made 76957482 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:07:02.240 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 makeView new
+12-16 03:07:02.294 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/card-1]
+12-16 03:07:02.295 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/card-1 pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:07:02.299 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=76957482 stand=Loading g=0
+12-16 03:07:02.511 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 load serves, view=true
+12-16 03:07:02.745 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive loaded
+12-16 03:07:02.748 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 pageFinished mine=true input=true
+12-16 03:07:02.751 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive hash
+12-16 03:07:02.767 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive document
+12-16 03:07:02.771 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive mounted
+12-16 03:07:02.780 I/PanelDiag( 5860): cardView panel-card:phone-tally/card-1 shown=true page=76957482 stand=Drawn g=0
+12-16 03:07:02.801 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive height
+12-16 03:07:03.075 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive height
+12-16 03:07:03.112 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive height
+12-16 03:07:03.115 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive drawn
+12-16 03:07:03.159 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive height
+12-16 03:07:03.159 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 receive drawn
+12-16 03:07:03.888 I/PanelDiag( 5860): journey round 8
+12-16 03:07:03.942 I/PanelDiag( 5860): hide panel-card:phone-tally/card-1
+12-16 03:07:03.942 I/PanelDiag( 5860): sync releases panel-card:phone-tally/card-1
+12-16 03:07:03.942 I/PanelDiag( 5860): panel-card:phone-tally/card-1/76957482/g0 close view=true attached=true
+12-16 03:07:03.980 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:07:03.980 I/PanelDiag( 5860): shownCard panel-card:phone-tally/card-1 -&gt; null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:07:04.051 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1]
+12-16 03:07:04.796 I/PanelDiag( 5860): show asked PhoneShown(card=panel-card:phone-tally/note, id=20) tab=Panels
+12-16 03:07:04.797 I/PanelDiag( 5860): row page=0 settled=0 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:07:04.800 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=false page=null stand=null g=null
+12-16 03:07:04.810 I/PanelDiag( 5860): cardPage panel-card:phone-tally/note: made 180420895 shownCard=null pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:07:04.851 I/PanelDiag( 5860): panel-card:phone-tally/note/180420895/g0 makeView new
+12-16 03:07:04.892 I/PanelDiag( 5860): row page=1 settled=1 stage=[card-fm-phone-first-1, panel-card:phone-tally/note]
+12-16 03:07:04.892 I/PanelDiag( 5860): shownCard null -&gt; panel-card:phone-tally/note pages=androidx.compose.runtime.snapshots.SnapshotMapKeySet@28074ec
+12-16 03:07:04.892 I/PanelDiag( 5860): cardView panel-card:phone-tally/note shown=true page=180420895 stand=Loading g=0
+12-16 03:07:05.053 I/PanelDiag( 5860): panel-card:phone-tally/note/180420895/g0 load serves, view=true
+12-16 03:07:05.191 I/PanelDiag( 5860): panel-
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

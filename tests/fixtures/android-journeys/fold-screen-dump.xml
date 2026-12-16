@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-16T02:24:20" hostname="localhost">
+  <testsuite name="com.getinfinitary.app.journeys.FoldJourney" tests="1" failures="1" errors="0" skipped="0" time="62.655" timestamp="2026-12-16T02:24:20" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theLayoutFollowsTheFold" classname="com.getinfinitary.app.journeys.FoldJourney" time="62.655">
+      <failure>java.lang.AssertionError: off, the sidebar keeps a tablet's share, short of the fold
+android:id/content |  |  | FrameLayout | [0,0][1768,2208]
+last-turn |  |  | View | [42,1820][1726,1946]
+last-turn-you | Chose “Got it” |  | TextView | [1427,1858][1694,1908]
+last-turn-card |  |  | View | [728,1846][1374,1920]
+ | Your phone is reading your Mac |  | TextView | [781,1858][1374,1908]
+message-box |  |  | View | [63,1966][1705,2082]
+photos-button |  | Photos | Button | [58,1961][184,2087]
+message-input | kept through the fold |  | EditText | [200,1961][1579,2087]
+send-button |  | Send | Button | [1591,1963][1717,2089]
+card-row |  |  | View | [107,210][1661,1842]
+card-card-fm-phone-hero |  |  | View | [149,231][1619,1821]
+card-kind | Decision |  | TextView | [212,275][348,313]
+card-aside |  | Put aside | Button | [1472,231][1598,357]
+card-scroll |  |  | ScrollView | [149,357][1619,1821]
+card-title | Choose the harbour entrance |  | TextView | [191,357][816,414]
+ | Choose which entrance to keep clear on the next chart. |  | TextView | [198,442][1569,516]
+ | Which entrance should stay clear? |  | View | [198,534][1569,799]
+ | Which entrance should stay clear? |  | View | [233,534][1004,605]
+ | North Basin |  | RadioButton | [233,624][277,671]
+ | South Basin |  | RadioButton | [233,705][277,750]
+light | Chart for daylight sailing |  | TextView | [198,815][1569,889]
+card-reply |  |  | EditText | [418,918][1461,1044]
+ | anything to add? |  | TextView | [418,955][764,1008]
+point-at |  | Point at | Button | [176,918][292,1044]
+reply-photos |  | Add photos | Button | [292,918][418,1044]
+card-send |  |  | View | [1461,918][1587,1044]
+ |  | Send reply | View | [1461,918][1587,1044]
+card-answers |  |  | View | [181,1065][412,1191]
+ | 1 to answer |  | TextView | [192,1108][401,1149]
+card-action-app-decline |  |  | View | [616,1065][849,1191]
+ | Decline |  | TextView | [658,1102][807,1155]
+card-action-wait |  |  | View | [870,1065][1123,1191]
+ | Not now |  | TextView | [912,1102][1081,1155]
+card-action-keep |  |  | View | [1144,1065][1587,1191]
+ | Use this entrance |  | TextView | [1186,1102][1545,1155]
+settings-button |  | Settings | Button | [21,74][147,200]
+phone-tabs |  | Tabs | View | [659,84][1110,189]
+tab-home |  | Home | CheckBox | [659,75][806,201]
+tab-tasks |  | Tasks | CheckBox | [811,75][958,201]
+tab-activity |  | Activity | CheckBox | [963,75][1110,201]
+com.android.systemui:id/status_bar_launch_animation_container |  |  | FrameLayout | [0,0][1768,63]
+com.android.systemui:id/container |  |  | FrameLayout | [0,0][1768,63]
+com.android.systemui:id/status_bar_container |  |  | FrameLayout | [0,0][1768,63]
+com.android.systemui:id/status_bar |  |  | FrameLayout | [0,0][1768,63]
+com.android.systemui:id/status_bar_contents |  |  | LinearLayout | [0,0][1715,63]
+com.android.systemui:id/status_bar_start_side_container |  |  | FrameLayout | [11,0][863,63]
+com.android.systemui:id/status_bar_start_side_content |  |  | FrameLayout | [11,0][173,63]
+com.android.systemui:id/status_bar_start_side_except_heads_up |  |  | LinearLayout | [11,0][173,63]
+com.android.systemui:id/clock | 2:24 | 2:24 AM | TextView | [11,10][115,53]
+com.android.systemui:id/notification_icon_area |  |  | FrameLayout | [115,0][173,63]
+com.android.systemui:id/notificationIcons |  |  | ViewGroup | [115,0][173,63]
+ |  | Android System notification:  | ImageView | [115,0][173,63]
+com.android.systemui:id/status_bar_end_side_container |  |  | FrameLayout | [863,0][1715,63]
+com.android.systemui:id/status_bar_end_side_content |  |  | LinearLayout | [1564,0][1715,63]
+com.android.systemui:id/system_icons |  |  | LinearLayout | [1564,2][1715,60]
+com.android.systemui:id/statusIcons |  |  | LinearLayout | [1572,2][1673,60]
+com.android.systemui:id/wifi_combo |  |  | FrameLayout | [1572,2][1618,60]
+com.android.systemui:id/wifi_group |  |  | LinearLayout | [1579,2][1618,60]
+com.android.systemui:id/wifi_combo |  |  | FrameLayout | [1579,11][1618,50]
+com.android.systemui:id/wifi_signal |  | Wifi signal full. | ImageView | [1579,11][1618,50]
+com.android.systemui:id/mobile_combo |  | T-Mobile, signal full. | FrameLayout | [1618,2][1657,60]
+com.android.systemui:id/mobile_group |  |  | LinearLayout | [1618,2][1657,60]
+com.android.systemui:id/mobile_signal |  |  | ImageView | [1618,11][1657,50]
+com.android.systemui:id/battery |  | Battery charging, 100 percent. | LinearLayout | [1673,14][1704,48]
+	at com.getinfinitary.app.journeys.FoldJourney.until(FoldJourney.kt:123)
+	at com.getinfinitary.app.journeys.FoldJourney.theLayoutFollowsTheFold(FoldJourney.kt:89)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

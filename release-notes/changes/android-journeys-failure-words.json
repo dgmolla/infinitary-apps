@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-journeys-failure-words",
+      "reason": "Prints each failed Android emulator journey's failure message into its check's log, so the words outlast the three-day reports; it changes only how the Android app is checked."
+    }
+  ]
+}

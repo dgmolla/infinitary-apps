@@ -18,10 +18,11 @@
  * emulator shape the job runs on (scripts/android-devices.ts; the base `compact` when unset): each class is told what the
  * shape is and the lowest scene level it must hold, and a device control (scripts/android-device-control.ts) is forwarded
  * for the journeys that fold the emulator. The last lines name the build's milliseconds and each class's; a class's are
- * the times `scripts/android-part-times.json` keeps.
+ * the times `scripts/android-part-times.json` keeps. A run with a failed class then names the failed classes and prints
+ * each failed test's words from its JUnit report, so the job's log keeps them once the reports' artifact expires.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -113,12 +114,73 @@ function stopHome(child: ChildProcess): Promise<void> {
 }
 
 /** Gradle rewrites its results for each class, so each class's are copied where the workflow keeps them. */
-function keepResults(testClass: string, kit = false) {
+function keepResults(testClass: string, kit = false): string {
   const kept = join(REPO, "android/app/build/journey-results", testClass.split(".").at(-1)!);
   const build = join(REPO, kit ? "android/kit/build" : "android/app/build");
   mkdirSync(kept, { recursive: true });
   for (const folder of kit ? ["reports/tests", "test-results/test"] : ["reports/androidTests", "outputs/androidTest-results"])
     if (existsSync(join(build, folder))) cpSync(join(build, folder), join(kept, folder), { recursive: true });
+  return kept;
+}
+
+/**
+ * The most of one failed test's words the log keeps. A journey's own message holds at most its screen's dump
+ * (`DUMP_LIMIT`, 8,000 characters, in Journey.kt) or its page's parts (`PAGE_WORDS_LIMIT`, 6,000, in TalkJourney.kt)
+ * beside its reason and frames, so those print whole; a longer one, such as a message carrying a device log, is cut at a
+ * line's end.
+ */
+const FAILURE_WORDS_LIMIT = 12_000;
+
+const XML_ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
+
+const xmlText = (text: string) =>
+  text.replace(/&(#x[0-9a-fA-F]+|#\d+|lt|gt|amp|quot|apos);/g, (_, name: string) =>
+    name.startsWith("#x") ? String.fromCodePoint(Number.parseInt(name.slice(2), 16))
+    : name.startsWith("#") ? String.fromCodePoint(Number(name.slice(1)))
+    : XML_ENTITIES[name]!);
+
+const xmlAttribute = (tag: string, name: string) => {
+  const value = new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
+  return value === undefined ? undefined : xmlText(value);
+};
+
+/** Each test of a JUnit report, with its failure's or error's text when it did not pass. */
+function testCases(report: string): { className: string; name: string; words?: string }[] {
+  return [...report.matchAll(/<testcase\b([^>]*?)(?:\/>|>([\s\S]*?)<\/testcase>)/g)].map(([, tag, body = ""]) => {
+    const failure = /<(failure|error)\b[^>]*?(?:\/>|>([\s\S]*?)<\/\1>)/.exec(body);
+    const words = failure ? xmlText(failure[2] ?? "") : undefined;
+    return { className: xmlAttribute(tag!, "classname") ?? "", name: xmlAttribute(tag!, "name") ?? "", words };
+  });
+}
+
+/** A failure's lines up to `FAILURE_WORDS_LIMIT`, then how many lines the log leaves out. */
+function cutWords(words: string): string[] {
+  const text = words.trimEnd();
+  if (text.length <= FAILURE_WORDS_LIMIT) return text.split("\n");
+  const lineEnd = text.lastIndexOf("\n", FAILURE_WORDS_LIMIT);
+  const kept = text.slice(0, lineEnd > 0 ? lineEnd : FAILURE_WORDS_LIMIT);
+  const left = text.slice(kept.length).replace(/^\n/, "").split("\n").length;
+  return [...kept.split("\n"), `… ${left} more lines left out of the log`];
+}
+
+/**
+ * The log's lines for a class that failed, read from its JUnit reports: each failed test's own words, its assertion
+ * message and the frames that name the journey's line. The reports are kept as a three-day artifact, so these lines are
+ * the failure's only record after that. A report Gradle left from another class names none of this one's tests.
+ */
+export function failureLines(testClass: string, reports: readonly string[]): string[] {
+  const cases = reports.flatMap(testCases).filter((each) => each.className === testClass);
+  if (cases.length === 0) return [`${testClass}: no JUnit result names it`];
+  const failures = cases.filter((each) => each.words !== undefined);
+  if (failures.length === 0) return [`${testClass}: its JUnit results name no failed test`];
+  return failures.flatMap(({ name, words }) => [`${testClass}.${name} failed:`, ...cutWords(words!).map((line) => `  ${line}`)]);
+}
+
+/** Every JUnit report under a class's kept results. */
+function keptReports(kept: string): string[] {
+  return readdirSync(kept, { recursive: true, encoding: "utf8" })
+    .filter((path) => /(^|\/)TEST-[^/]*\.xml$/.test(path))
+    .map((path) => readFileSync(join(kept, path), "utf8"));
 }
 
 function gradle(args: string[], env: NodeJS.ProcessEnv = process.env): Promise<number> {
@@ -230,14 +292,20 @@ async function main() {
   const deviceControl = await startDeviceControl();
   const times: Record<string, number> = {};
   const failed: string[] = [];
+  const failureWords: string[] = [];
+  const fail = (testClass: string, kept: string) => {
+    failed.push(testClass);
+    failureWords.push(...failureLines(testClass, keptReports(kept)));
+  };
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
     const { child, control } = await startHome(scratch, row?.live === true);
     try {
       if (row?.kit) {
-        if ((await runKitClass(testClass, control)) !== 0) failed.push(testClass);
-        keepResults(testClass, true);
+        const code = await runKitClass(testClass, control);
+        const kept = keepResults(testClass, true);
+        if (code !== 0) fail(testClass, kept);
         times[testClass] = Date.now() - started;
         continue;
       }
@@ -263,8 +331,9 @@ async function main() {
       const running = runClass(testClass, link, control, shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`));
       const forwarding = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""].filter(Boolean);
       await Promise.all(forwarding.map((path) => forwardListening(control, path, running)));
-      if ((await running) !== 0) failed.push(testClass);
-      keepResults(testClass);
+      const code = await running;
+      const kept = keepResults(testClass);
+      if (code !== 0) fail(testClass, kept);
     } finally {
       await stopHome(child);
       spawnSync("adb", ["reverse", "--remove-all"], { encoding: "utf8" });
@@ -278,6 +347,7 @@ async function main() {
   for (const [name, ms] of Object.entries(times)) console.log(`journey time ${name} ${ms} ms`);
   if (failed.length > 0) {
     console.error(`Failed journeys: ${failed.join(", ")}`);
+    for (const line of failureWords) console.error(line);
     process.exit(1);
   }
 }

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-16T02:21:23" hostname="localhost">
+  <testsuite name="com.getinfinitary.app.journeys.ShortcutsJourney" tests="1" failures="1" errors="0" skipped="0" time="106.239" timestamp="2026-12-16T02:21:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="startEachShortcut" classname="com.getinfinitary.app.journeys.ShortcutsJourney" time="106.239">
+      <failure>org.junit.ComparisonFailure: The placed card shortcut keeps no title expected:&lt;[Open a waiting card]&gt; but was:&lt;[A card from this computer, number 1]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.getinfinitary.app.journeys.ShortcutsJourney.startEachShortcut(ShortcutsJourney.kt:167)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
