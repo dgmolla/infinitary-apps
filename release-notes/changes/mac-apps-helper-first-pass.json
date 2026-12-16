@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mac-apps-helper-first-pass",
+      "reason": "First pass of the Mac helper's source and the integration that talks to it; no build packages the helper yet, so nobody sees the connection."
+    }
+  ]
+}
