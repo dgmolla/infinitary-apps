@@ -528,7 +528,7 @@ class PhoneSessionTest {
     }
 
     /**
-     * The iPhone's Devices page: a phone the computer lets only read says so, naming the side to update, while in
+     * The iPhone's computer page: a phone the computer lets only read says so, naming the side to update, while in
      * contact, and once contact is lost says all of it, though the reach words still say In reach for the patience.
      */
     @Test fun thisPhoneSaysReadOnlyFromTheConnectionNotTheReachWords() = runTest {

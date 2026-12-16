@@ -293,6 +293,23 @@ class PanelsTabJourney : TalkJourney() {
         // Back goes to Settings' list, then puts the sheet away over the panel the press came from.
         requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed")
         requireThat(selected(panelsTabSelector()), "Open Automation left the Panels tab")
+
+        // INF-14041: the phone has no General or Devices, so the desktop's General opens About and Devices the computer's page.
+        pressCtrl(KeyEvent.KEYCODE_4)
+        pressPage("Open General")
+        requireVisible(By.res("settings-version"), "General opens About", 20_000)
+        requireThat(!exists(By.res("settings-sides")), "Settings opened on About, not its list")
+        back()
+        back()
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed after About")
+        pressCtrl(KeyEvent.KEYCODE_4)
+        pressPage("Open Devices")
+        requireVisible(By.res("computer-row"), "Devices opens the computer's page", 20_000)
+        requireThat(exists(By.res("this-phone-capability")) || exists(By.res("add-computer")), "The computer's page shows under its row")
+        requireThat(!exists(By.res("settings-sides")), "Settings opened on the computer's page, not its list")
+        back()
+        back()
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings never closed after the computer's page")
     }
 
     /**

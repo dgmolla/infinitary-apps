@@ -15,7 +15,7 @@ struct TailscaleSafariSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }
 
-/// INF-9620 part 2: Settings -> Devices -> Tailscale in this app. Off by default; sign-in uses Tailscale's own page
+/// INF-9620 part 2: Settings -> the computer's page -> Tailscale in this app. Off by default; sign-in uses Tailscale's own page
 /// in an in-app browser sheet, never a typed key.
 struct PhoneTailscaleSection: View {
     let tailscale: PhoneTailscaleController

@@ -143,15 +143,18 @@ import XCTest
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-2820 piece 1: the computer's page is Settings' first row, Your computer, which names the computer shown and
-    /// its reach; piece 2 takes the top bar's computer button away, so a step reaches the page through Settings.
+    /// INF-2820 piece 1: the computer's page is Settings' first row, titled with the computer shown (INF-14041), which
+    /// the Settings button's value names before its reach; piece 2 takes the top bar's computer button away, so a step
+    /// reaches the page through Settings.
     func computerDetails(repeatDiscarded: Bool = true) {
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
+        let shown = (settings.value as? String)?.components(separatedBy: " · ").first ?? ""
+        XCTAssertFalse(shown.isEmpty, "The Settings button names the computer shown: \(settings.value ?? "")")
         tapOnPhone(settings, repeatDiscarded: repeatDiscarded)
         let row = app.buttons["phone-settings-computer"]
         XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(row.label.hasPrefix("Your computer"), row.label)
+        XCTAssertTrue(row.label.hasPrefix(shown), "The row names \(shown): \(row.label)")
         tapOnPhone(row, repeatDiscarded: repeatDiscarded)
         XCTAssertTrue(app.buttons["add-computer"].waitForPresence(timeout: 10), app.debugDescription)
     }

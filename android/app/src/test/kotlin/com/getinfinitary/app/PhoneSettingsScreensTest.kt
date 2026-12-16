@@ -14,13 +14,18 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import com.getinfinitary.kit.ApprovalKey
+import com.getinfinitary.kit.ApprovalKeys
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneJson
 import com.getinfinitary.kit.PhoneKeptMacs
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneRequest
+import com.getinfinitary.kit.PhoneSecrets
+import com.getinfinitary.kit.SecretsHome
 import com.getinfinitary.kit.StandInComputer
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -119,6 +124,41 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         assertEquals(android.content.Intent.ACTION_VIEW, opened?.action)
         // src/shared/sitePages.ts, PRIVACY_POLICY_PAGE.
         assertEquals("https://getinfinitary.com/privacy/", opened?.dataString)
+    }
+
+    /**
+     * INF-14041: Secrets approvals sits on This phone's side while the computer offers them, and its page goes back to the
+     * list once the computer stops offering them, as Integrations and the computer's own pages do, never left blank.
+     * The home stand-in answers as SecretsSettings.approvals does (src/core/secrets/settings.ts).
+     */
+    @Test fun secretsApprovalsLeavesForTheListOnceTheComputerStopsOfferingThem() {
+        var available = true
+        val home = SecretsHome { channel, _ ->
+            require(channel == PhoneRequest.`secretApprovals`) { "No answer for $channel" }
+            PhoneJson.parse(
+                if (available) """{"availability":"available","home":"c41a5779-70bc-400b-929d-19f4c4ed06ea","offered":false,"waiting":[]}"""
+                else """{"availability":"locked","home":"c41a5779-70bc-400b-929d-19f4c4ed06ea","offered":false,"waiting":[]}""",
+            )
+        }
+        // No key kept yet: the phone has not offered one, so nothing here makes or signs with a key.
+        val keys = object : ApprovalKeys {
+            override suspend fun load(): ApprovalKey? = null
+            override suspend fun create(): ApprovalKey = error("The test offers no key")
+            override suspend fun replace(damage: ApprovalKey.Damage): ApprovalKey = error("The test offers no key")
+            override val confirmation: String get() = "your fingerprint, face or screen lock"
+        }
+        val secrets = PhoneSecrets(home, "Pixel", keys, scope)
+        runBlocking { secrets.read() }
+        inReach(StandInComputer(), secrets = secrets)
+        compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-approvals").assertTextContains(PhoneMessages.`phoneSettingsStateOff`()).performClick()
+        compose.onNodeWithTag("approval-switch").assertExists()
+        available = false
+        runBlocking { secrets.read() }
+        until { compose.onAllNodesWithTag("settings-about").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("settings-approvals").assertDoesNotExist()
+        compose.onNodeWithTag("approval-switch").assertDoesNotExist()
     }
 
     /** Settings, then its Appearance page. */

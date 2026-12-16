@@ -74,13 +74,17 @@ abstract class PhoneScreenFixture {
         measures: (() -> Boolean)? = null,
         windows: () -> Int = { 0 },
         access: String = "full",
+        secrets: com.getinfinitary.kit.PhoneSecrets? = null,
     ): PhoneSession {
         val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
         val workspace = @Composable {
             PhoneLook(dark = dark, appearance = appearance) {
                 val home = PhoneHome(context, scope, "1.0.0")
-                if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
+                // The activity provides Secrets approvals; a test that reads them hands its own.
+                androidx.compose.runtime.CompositionLocalProvider(LocalSecrets provides secrets) {
+                    if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
+                }
             }
         }
         // Another number is another window over the same session, with nothing the last one saved.

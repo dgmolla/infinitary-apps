@@ -12,7 +12,7 @@ extension PhoneJourney {
     ///    the unspent link through the real authenticated SOCKS5 proxy once enabled, and reaches "Live over Tailscale"
     ///    with confirmed proxy traffic, and the test home's device list then shows the phone on Tailscale in this app
     ///    (`phone-tailscale`; docs/ios.md, "Tailscale in this app").
-    /// 2. Settings -> Devices -> Tailscale in this app shows the signed-in device and IP when on, the free-account
+    /// 2. Settings -> the computer's page -> Tailscale in this app shows the signed-in device and IP when on, the free-account
     ///    sign-up link when toggled off, and "Sign in again" when the key expires.
     /// 3. Rejoining with both a reachable direct address and a forwarded 100.64.x.x Tailscale address connects
     ///    directly ("Live") without touching the SOCKS5 proxy, proving direct-first precedence on reconnect.

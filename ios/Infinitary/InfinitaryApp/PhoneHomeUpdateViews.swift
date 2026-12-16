@@ -2,11 +2,11 @@ import InfinitaryKit
 import SwiftUI
 
 /// INF-4012's direction 1: the computer's own update, seen and started from the phone (docs/ios.md, "Updating the
-/// computer"). The line under the message box shows while the versions differ or an update is under way; Settings,
-/// General always shows the row. Update asks first, naming the work that finishes before the restart.
+/// computer"). The line under the message box shows while the versions differ or an update is under way; the
+/// computer's page in Settings always shows the row. Update asks first, naming the work that finishes before the restart.
 struct PhoneHomeUpdateControls: View {
     let session: ReadOnlySession
-    /// The line under the message box, or the row in Settings, General.
+    /// The line under the message box, or the row on the computer's page in Settings.
     var row = false
     @State private var confirming = false
     @State private var busy = false

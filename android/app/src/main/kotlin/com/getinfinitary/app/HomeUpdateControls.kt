@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 /**
  * The computer's own update, seen and started from the phone, the iPhone's `PhoneHomeUpdateControls` (docs/android.md,
  * "Updating the computer"). The line under the message box shows while the versions differ or an update moves or
- * failed; Settings, General always shows the row. Update asks first, naming the work that finishes before the restart.
+ * failed; the computer's page in Settings always shows the row. Update asks first, naming the work that finishes before the restart.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

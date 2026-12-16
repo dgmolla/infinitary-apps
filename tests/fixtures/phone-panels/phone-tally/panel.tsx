@@ -9,7 +9,8 @@ import { useEffect, useState } from "react";
  * Its title row has a button that puts up its note card and one that asks the panel itself, which it counts; its own
  * press puts up a note card and opens the seeded task. It shows whether the computer's music is on (`settings.current`),
  * so the phone shows a settings read arriving and following the computer. Its last two presses start the captain's next
- * message (`point.draft`) and open Settings at Automation (`point.openSettings`), the two pointings every panel has.
+ * message (`point.draft`) and open Settings at Automation (`point.openSettings`), the two pointings every panel has;
+ * the row under them opens the desktop's General and Devices, which the phone shows as About and the computer's page.
  * It names the project the phone is focused on (`view.focusedProjectId`, INF-2820 piece 2's project-filter part).
  */
 export default function Panel({ id, reads, store, invoke, cards, asks, point, view }: PanelProps) {
@@ -66,6 +67,10 @@ export default function Panel({ id, reads, store, invoke, cards, asks, point, vi
       <div style={{ display: "flex", gap: "var(--space-2)" }}>
         <Button onClick={() => void point.draft("Tell me about the tally")}>Start a message</Button>
         <Button onClick={() => void point.openSettings("automation")}>Open Automation</Button>
+      </div>
+      <div style={{ display: "flex", gap: "var(--space-2)" }}>
+        <Button onClick={() => void point.openSettings("general")}>Open General</Button>
+        <Button onClick={() => void point.openSettings("devices")}>Open Devices</Button>
       </div>
     </div>
   );

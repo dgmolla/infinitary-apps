@@ -496,6 +496,28 @@ extension PhoneJourney {
         picture("panel-opens-settings")
         tapOnPhone(app.buttons["close-phone-settings"])
         XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), app.debugDescription)
+
+        // INF-14041: the phone has no General or Devices, so the desktop's General opens About and Devices the computer's page.
+        try await openPanelSettings("Open General")
+        XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 20), "General opens About: \(app.debugDescription)")
+        XCTAssertFalse(phoneSettingsSides.exists, "Settings opens on About, not its list")
+        tapOnPhone(app.buttons["close-phone-settings"])
+        XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), app.debugDescription)
+        try await openPanelSettings("Open Devices")
+        XCTAssertTrue(app.buttons["add-computer"].waitForPresence(timeout: 20), "Devices opens the computer's page: \(app.debugDescription)")
+        XCTAssertTrue(app.staticTexts["this-phone-capability"].exists, "The computer's page says what this phone can do")
+        XCTAssertFalse(phoneSettingsSides.exists, "Settings opens on the computer's page, not its list")
+        tapOnPhone(app.buttons["close-phone-settings"])
+        XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), app.debugDescription)
+    }
+
+    /// Shows the panel and presses one of its buttons that opens Settings, which shows a page with Back.
+    private func openPanelSettings(_ press: String) async throws {
+        try await pressPhoneKey("4", modifiers: .command, in: app)
+        let button = app.webViews.buttons[press]
+        XCTAssertTrue(button.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(button, repeatDiscarded: false)
+        XCTAssertTrue(app.buttons["phone-settings-back"].waitForPresence(timeout: 20), app.debugDescription)
     }
 
     /// INF-10410: a phone that comes back to a computer whose connection started again reads everything again instead

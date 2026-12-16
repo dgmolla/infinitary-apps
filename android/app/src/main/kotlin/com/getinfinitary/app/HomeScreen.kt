@@ -1531,7 +1531,7 @@ internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Bool
  * focus as the page opens, so from a keyboard Enter or Space leaves at once.
  */
 @Composable
-private fun SamplePanel(home: PhoneHome) {
+private fun SamplePanel(home: PhoneHome, session: PhoneSession) {
     val palette = LocalPalette.current
     val leave = remember { FocusRequester() }
     // Asked once the sheet's window is focused, since a focus asked before then is lost.
@@ -1553,6 +1553,18 @@ private fun SamplePanel(home: PhoneHome) {
             PhoneButton(PhoneMessages.`phoneSampleLeave`(), tag = "computer-leave-sample", onClick = home::leaveSample)
         }
     }
+    // The sample's page says what this phone may do too; it offers no update and no Tailscale (INF-14041).
+    ThisPhoneLines(session)
+}
+
+/** What this phone may do on the computer and that the conversation stays there, under the computers on their page. */
+@Composable
+private fun ThisPhoneLines(session: PhoneSession) {
+    val palette = LocalPalette.current
+    val changesOff by session.changesOff.collectAsState()
+    Spacer(Modifier.height(PhoneTheme.space2))
+    Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+    Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
 }
 
 /**
@@ -1564,7 +1576,7 @@ private fun SamplePanel(home: PhoneHome) {
  */
 @Composable
 internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -> Unit) {
-    if (session.isSample) { SamplePanel(home); return }
+    if (session.isSample) { SamplePanel(home, session); return }
     val palette = LocalPalette.current
     val mac by session.mac.collectAsState()
     val reach by session.reach.collectAsState()
@@ -1637,10 +1649,7 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             }
             // INF-14041: what this phone may do on the computer, then Infinitary on the computer and its update where it
             // answers them, then Tailscale in this app, which exists only to reach the computer.
-            val changesOff by session.changesOff.collectAsState()
-            Spacer(Modifier.height(PhoneTheme.space2))
-            Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
-            Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
+            ThisPhoneLines(session)
             if (session.homeUpdates) {
                 Spacer(Modifier.height(PhoneTheme.space2))
                 HomeUpdateControls(session, row = true)

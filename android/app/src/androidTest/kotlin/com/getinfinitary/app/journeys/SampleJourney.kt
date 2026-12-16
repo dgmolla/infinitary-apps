@@ -30,6 +30,7 @@ import com.getinfinitary.app.JoinedStore
 import com.getinfinitary.app.MainActivity
 import com.getinfinitary.app.PhoneKeys
 import com.getinfinitary.kit.PhoneKeptMacs
+import com.getinfinitary.kit.PhoneMessages
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -171,6 +172,10 @@ class SampleJourney {
         key(KeyEvent.KEYCODE_I, KeyEvent.META_CTRL_ON)
         waitFor("Your computer") { exists(hasTestTag("home-name")) }
         compose.onNode(hasTestTag("home-name") and hasText("Sample computer")).assertExists()
+        // Under the sample, what this phone may do and that the conversation stays there, with no Tailscale (INF-14041).
+        compose.onNodeWithTag("this-phone-capability").assertExists()
+        compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`()).assertExists()
+        assertFalse("The sample offers no Tailscale", exists(hasTestTag("tailscale-section")))
         assertFalse("The sample's page leaves no computer", exists(hasTestTag("computer-leave")))
         waitFor("Leave the sample to take focus") { exists(hasTestTag("computer-leave-sample") and isFocused()) }
         key(KeyEvent.KEYCODE_ENTER)

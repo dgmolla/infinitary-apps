@@ -219,6 +219,14 @@ fun SettingsSheet(
     LaunchedEffect(google, reach) { if (reach == PhoneReach.InReach) google?.refresh() }
     // A page the computer stopped answering leaves for the list.
     LaunchedEffect(googleState?.read) { if (page == SettingsPage.Integrations && googleState?.read != true) page = SettingsPage.List }
+    // Secrets approvals leaves for the list once the computer stops offering them or a read of them fails. A window made
+    // anew waits for its first answer: until then the approvals read nothing, as after a failed read.
+    var approvalsSeen by remember { mutableStateOf(false) }
+    val approvalsAnswer = secrets?.approvals?.collectAsState()?.value
+    LaunchedEffect(approves, approvalsAnswer) {
+        if (approves) approvalsSeen = true
+        else if (page == SettingsPage.Approvals && (approvalsSeen || approvalsAnswer != null)) { phoneSide = true; page = SettingsPage.List }
+    }
     LaunchedEffect(page, settingsRead, pages) {
         if (page.section != null && settingsRead && pages.of(page) == null) { path = emptyList(); settings?.closeRule(); page = SettingsPage.List }
     }
