@@ -1,8 +1,9 @@
 import InfinitaryKit
 import SwiftUI
 
-/// INF-4794: Notifications under Devices, saying whether this phone gets a notification for each card while
-/// Infinitary is closed, with iOS's own Settings as the one switch (docs/ios.md, "Card pushes").
+/// INF-4794: Notifications, saying whether this phone gets a notification for each card while Infinitary is closed,
+/// with iOS's own Settings as the one switch (docs/ios.md, "Card pushes"). INF-14041 gave it its own page under
+/// This phone, whose title names it, so it draws no heading of its own.
 struct PhonePushSection: View {
     let session: ReadOnlySession
     let pushes: PhonePushes
@@ -12,7 +13,6 @@ struct PhonePushSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            Text(PhoneMessages.phoneSettingsNotifications()).font(PhoneFont.headline)
             Text(line).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
                 .accessibilityIdentifier("push-state")
             if session.homeTakesPushes {

@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -34,13 +33,20 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PhoneSettingsScreensTest : PhoneScreenFixture() {
+    /** INF-14041: the list opens on its First mate side with the computer; This phone holds Appearance and About's version. */
     @Test fun settingsOffersTheComputerAppearanceAndVersion() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-sheet").assertIsDisplayed()
         compose.onNodeWithTag("settings-computer").assertIsDisplayed()
-        compose.onNodeWithTag("settings-version").assertExists()
+        compose.onNodeWithTag("settings-appearance").assertDoesNotExist()
         picture("settings")
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-computer").assertDoesNotExist()
+        picture("settings-this-phone")
+        compose.onNodeWithTag("settings-about").performClick()
+        compose.onNodeWithTag("settings-version").assertExists()
+        compose.onNodeWithTag("settings-back").performClick()
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("phone-theme").assertExists()
         picture("settings-appearance")
@@ -48,8 +54,8 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
 
     /**
      * docs/android.md, "Google in Settings" and "Updating the computer": Settings names the computer's Google sign-in
-     * under Integrations, General shows the computer's own update, and the line under the message box says what the
-     * update waits on, with Update later.
+     * under Integrations, the computer's page shows the computer's own update, and the line under the message box says
+     * what the update waits on, with Update later.
      */
     @Test fun settingsShowsTheComputersGoogleSignInAndItsUpdate() {
         val computer = StandInComputer(mapOf(
@@ -69,9 +75,12 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
 
         compose.onNodeWithTag("settings-button").performClick()
         until { computer.answer(); compose.onAllNodesWithText("Google: ada@example.com").fetchSemanticsNodes().isNotEmpty() }
+        picture("settings-integrations")
+        compose.onNodeWithTag("settings-computer").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-status"))
         compose.onNodeWithTag("home-update-status").assertTextEquals("Saving work on Studio. Waiting for Fix the footer to finish what is running.")
-        picture("settings-integrations-and-update")
+        picture("settings-computer-update")
+        compose.onNodeWithTag("settings-back").performClick()
 
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-integrations"))
         compose.onNodeWithTag("settings-integrations").performClick()
@@ -83,26 +92,20 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
 
     /**
      * INF-13058: Google Play's Privacy policy declaration asks for a link to the policy within the app, and the iPhone's
-     * General ends with one (docs/ios.md, "Settings"). Android's General ends with Privacy policy too, under the computer's
-     * update; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens the published policy in
-     * the phone's browser.
+     * About ends with one (docs/ios.md, "Settings"). Android's About, on This phone's side (INF-14041), ends with Privacy
+     * policy too, under the version; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens
+     * the published policy in the phone's browser.
      */
-    @Test fun settingsGeneralEndsWithThePrivacyPolicy() {
-        val computer = StandInComputer(mapOf(
-            // The computer's answer, as src/shared/homeUpdate.ts shapes it, while it saves work before the restart.
-            PhoneRequest.`homeUpdate`.raw to PhoneJson.parse(
-                """{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"saving","waitingFor":["Fix the footer"],"stops":{"tasks":["Fix the footer"],"jobs":0},"problem":null}""",
-            ),
-        ))
-        inReach(computer, changes = listOf(PhoneContract.homeUpdate))
+    @Test fun settingsAboutEndsWithThePrivacyPolicy() {
+        inReach(StandInComputer())
         compose.onNodeWithTag("settings-button").performClick()
-        val later = hasTestTag("home-update-later") and hasAnyAncestor(hasTestTag("settings-sheet"))
-        until { computer.answer(); compose.onAllNodes(later).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-about").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("privacy-policy"))
         val link = compose.onNodeWithTag("privacy-policy").assertIsDisplayed().assertTextEquals("Privacy policy")
         assertTrue(
-            "Privacy policy sits under the computer's update",
-            link.fetchSemanticsNode().boundsInRoot.top >= compose.onNode(later).fetchSemanticsNode().boundsInRoot.bottom,
+            "Privacy policy sits under the version",
+            link.fetchSemanticsNode().boundsInRoot.top >= compose.onNodeWithTag("settings-version").fetchSemanticsNode().boundsInRoot.bottom,
         )
         picture("settings-privacy-policy")
 
@@ -124,6 +127,9 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-computer").assertIsDisplayed()
         picture("settings-$look")
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-about").assertIsDisplayed()
+        picture("settings-this-phone-$look")
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("phone-theme").assertExists()
         picture("settings-appearance-$look")
@@ -172,6 +178,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     private fun languageRowNames(name: String, look: String) {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-language"))
         picture("settings-language-$look")

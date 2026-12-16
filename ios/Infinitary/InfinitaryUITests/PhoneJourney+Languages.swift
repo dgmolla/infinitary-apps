@@ -95,7 +95,10 @@ extension PhoneJourney {
         // marked; doubled, every line still sits inside the screen.
         try await relaunch(["-AppleLanguages", "(en)", "-NSSurroundLocalizedStrings", "YES", "-NSDoubleLocalizedStrings", "YES"])
         reachSettings()
-        for row in ["general", "appearance", "devices"] {
+        for side in phoneSettingsSides.buttons.allElementsBoundByIndex {
+            XCTAssertTrue(side.label.contains("[#"), "The switch's \(side.label) is a catalog word")
+        }
+        for row in ["appearance", "about"] {
             XCTAssertTrue(app.buttons["phone-settings-\(row)"].label.contains("[#"), "\(row) is a catalog word")
         }
         _ = try openAppearance(fromList: true)
@@ -150,6 +153,7 @@ extension PhoneJourney {
 
     private func reachSettings() {
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        showThisPhoneSide()
         XCTAssertTrue(app.buttons["phone-settings-appearance"].waitForPresence(timeout: 10), app.debugDescription)
     }
 

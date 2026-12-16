@@ -4233,6 +4233,7 @@
     <string name="phoneSessionRequestRefused">Tu computadora rechazó esta solicitud.</string>
     <string name="phoneSessionUpdateComputer">Actualiza Infinitary en tu computadora para hacer cambios.</string>
     <string name="phoneSessionUpdatePhone">Actualiza Infinitary en este teléfono para hacer cambios.</string>
+    <string name="phoneSettingsAbout">Acerca de</string>
     <string name="phoneSettingsAppStore">Infinitary en el App Store</string>
     <string name="phoneSettingsAppearance">Apariencia</string>
     <string name="phoneSettingsApprovalCode">Código %1$s</string>
@@ -4253,10 +4254,8 @@
     <string name="phoneSettingsConversationStays">La conversación se queda en tu computadora.</string>
     <string name="phoneSettingsCrewGrouping">Agrupar la animación de la tripulación por proyecto</string>
     <string name="phoneSettingsCrewGroupingScope">En la animación de la tripulación, los tripulantes de cada proyecto orbitan juntos, sea cual sea la computadora que los ejecuta. Se ajusta en %1$s, así que sus ventanas también lo siguen.</string>
-    <string name="phoneSettingsDevices">Dispositivos</string>
     <string name="phoneSettingsFoldSplit">Dividir en el pliegue</string>
     <string name="phoneSettingsFoldSplitScope">Abierto como un libro, este teléfono muestra Tareas y Actividad a un lado del pliegue e Inicio al otro. Desactívalo para que se organice como un iPad.</string>
-    <string name="phoneSettingsGeneral">General</string>
     <string name="phoneSettingsGoogleSignedIn">Sesión iniciada</string>
     <string name="phoneSettingsGoogleSignedOut">Sin sesión iniciada</string>
     <string name="phoneSettingsGoogleSummary">Google: %1$s</string>
@@ -4264,6 +4263,11 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary sigue el idioma de este teléfono. %1$s conserva su propio idioma, y la tripulación escribe en él.</string>
     <string name="phoneSettingsLanguageOpen">Cambiar en Ajustes</string>
     <string name="phoneSettingsLanguageScope">Se elige en la página de Infinitary en los Ajustes de este %2$s. %1$s conserva su propio idioma, y la tripulación escribe en él.</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="one">%2$s · %1$s computadora más</item>
+        <item quantity="many">%2$s · %1$s de computadoras más</item>
+        <item quantity="other">%2$s · %1$s computadoras más</item>
+    </plurals>
     <string name="phoneSettingsNotifications">Notificaciones</string>
     <string name="phoneSettingsNotificationsNeedPlay">Desactivadas: las notificaciones necesitan los servicios de Google Play, que este %1$s no tiene.</string>
     <string name="phoneSettingsNotificationsNotAsked">Desactivadas. Actívalas para ver cada tarjeta y respuesta nuevas de %1$s mientras Infinitary está cerrado.</string>
@@ -4276,6 +4280,11 @@
     <string name="phoneSettingsPrivacy">Política de privacidad</string>
     <string name="phoneSettingsSecretsApprovals">Aprobaciones de Secretos</string>
     <string name="phoneSettingsSetUpAgain">Volver a configurar aprobaciones</string>
+    <string name="phoneSettingsSideFirstMate">Primer oficial</string>
+    <string name="phoneSettingsSides">De quién es la configuración</string>
+    <string name="phoneSettingsStateConfirm">Confirma en %1$s</string>
+    <string name="phoneSettingsStateOff">Desactivado</string>
+    <string name="phoneSettingsStateOn">Activado</string>
     <string name="phoneSettingsSwipeToDecide">Deslizar para decidir</string>
     <string name="phoneSettingsSwipeToDecideScope">Desliza una tarjeta hacia su opción principal para elegirla y hacia el otro lado para sus otras opciones. Solo se aplica en este %1$s.</string>
     <string name="phoneSettingsTextSize">Tamaño del texto</string>
@@ -6125,8 +6134,7 @@
     <string name="settingsDevicesTailscaleOnPlace">Tailscale en %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">En otra red de Tailscale, %3$s. Desde otra red, %1$s no puede llegar a %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">En Tailscale dentro de Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Actívalo en Infinitary en %1$s, en Configuración, Dispositivos.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">Actívalo en Infinitary en %1$s, en Configuración, Tu computadora.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Actívalo en Infinitary en %1$s, en la página de %2$s en Configuración.</string>
     <string name="settingsDevicesTailscaleSignIn">Iniciar sesión en Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Cerrar sesión</string>
     <string name="settingsDevicesTailscaleStarting">Iniciando Tailscale…</string>

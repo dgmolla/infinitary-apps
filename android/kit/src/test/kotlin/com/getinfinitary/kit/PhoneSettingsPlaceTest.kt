@@ -25,6 +25,12 @@ class PhoneSettingsPlaceTest {
         assertEquals(PhoneSettingsPlace.Section.Intelligence, PhoneSettingsPlace.of("subscriptions", null)?.section)
     }
 
+    /** INF-14041's approved plan: the desktop's General opens About and its Devices the computer's own page. */
+    @Test fun theDesktopsGeneralOpensAboutAndDevicesTheComputersPage() {
+        assertEquals(PhoneSettingsPlace.Section.About, PhoneSettingsPlace.of("general", null)?.section)
+        assertEquals(PhoneSettingsPlace.Section.Computer, PhoneSettingsPlace.of("devices", null)?.section)
+    }
+
     @Test fun aSectionThePhoneDoesNotHaveOpensNothing() {
         for (section in listOf("panels", "keyboard", "secrets", "observe", "intelligence", "my-plugin")) {
             assertNull(section, PhoneSettingsPlace.of(section, null))

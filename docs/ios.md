@@ -67,18 +67,18 @@ The first screen's **Look around a sample** opens a made-up computer, so a perso
 `PhoneSampleHome` in `InfinitaryKit` answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity, so the sample shows nothing a joined computer could not.
 Its words are the catalog's `phoneSample*` messages in the phone's language, its data is a garden club's three cards and four tasks, and it dials nothing and keeps nothing: no key, no kept computer, no notification ask, no server and nothing in the Home Screen widget, which keeps saying no computer is joined.
 Answering a card takes it off the stack and moves its task to Done; a reply under a card joins its thread; a message to the first mate gets one fixed reply saying it stayed on the phone; a started task's Crewmate tab reads an empty session; any other ask is refused with a line saying the sample cannot do it.
-Settings → Devices shows no notification section, since the sample sends none.
+This phone's side of Settings shows no Notifications row, since the sample sends none.
 A line under the bar says it is a sample with **Leave the sample**, and Your computer shows only the sample with the same control; leaving, or joining a computer, returns to the first screen, and opening it again starts over.
-On an iPad's keyboard Tab or Down rings the first screen's get-Infinitary link, Tab and the arrows move the ring between it, the sample row, and the join error's **Turn on Tailscale in this app** button while it shows, and Return or Space presses the ringed one, through the scene's keyboard owner (`PhoneBrowsingKeys`) as a Settings page's stops do; on Your computer the same keyboard owner takes Return and Space, so either leaves, and on General, when it offers no update, either opens the privacy policy.
+On an iPad's keyboard Tab or Down rings the first screen's get-Infinitary link, Tab and the arrows move the ring between it, the sample row, and the join error's **Turn on Tailscale in this app** button while it shows, and Return or Space presses the ringed one, through the scene's keyboard owner (`PhoneBrowsingKeys`) as a Settings page's stops do; on Your computer the same keyboard owner takes Return and Space, so either leaves, and on About either opens the privacy policy.
 The `sample` part (`PhoneJourney+Sample.swift`) drives it on the iPhone and the iPad, from the first screen through a message, a card, a task's Crewmate tab, Tasks, Activity, Settings and both ways out, opening and leaving by keys on the iPad.
-Pressing Return on General opens the public privacy policy page, so the part does it only when `phone.yml`'s `site_visit` input asks, for an approved proof run, and then reads Safari's address field and the page's heading; an ordinary run stays off the site.
+Pressing Return on About opens the public privacy policy page, so the part does it only when `phone.yml`'s `site_visit` input asks, for an approved proof run, and then reads Safari's address field and the page's heading; an ordinary run stays off the site.
 
 ### Several computers
 
 One phone keeps every computer it joined and shows one at a time (INF-5265, the captain's approved plan on INF-5264), for a person whose computers cannot see each other, such as one at home and one at work, each behind its own VPN.
 A computer is named by its pin, which a home keeps through a move, so joining one again replaces its record rather than adding a second.
 Joining while a computer is shown keeps that one among the others and shows the new one; the join itself is the same confirmed link.
-Your computer is the first row of Settings (INF-2820's plan, piece 1), and its page is one list (INF-6131, the captain's approved plan): the computer shown first, the other kept computers next, and **Add another computer** last, which offers the first screen's three ways in.
+Your computer is the first row of Settings, titled with the computer's name (INF-2820's plan, piece 1; INF-14041), and its page is one list (INF-6131, the captain's approved plan): the computer shown first, the other kept computers next, and **Add another computer** last, which offers the first screen's three ways in.
 Leave, or Forget, sits on the computer shown's own row, so it is the page's first control and in view as the page opens at every Text Size, which the join-read part checks at the largest standard size.
 A tap on a computer shows it: the phone stops the shown computer's connection, saves the new order and connects to the one tapped.
 The phone never switches by itself (the captain's pick, "Stay on my choice"): on each open, each settled network change and each time the page opens, it sends each other kept computer the pinned, non-mutating `GET /connection` a join sends first, which opens no session, and marks the ones that answer 426 as Answers now and the rest as Not answering from here.
@@ -530,22 +530,28 @@ Focus that a finger, the trackpad or a hardware key gives the message box or a c
 Nothing moves while a field holds focus or while the Pencil writes on one: a waiting move applies once it lets go (`PhonePencilPlacement`).
 An iPad on its side moves the box to the top of the stage column beside the sidebar the same way; a window with a fold and a maximized card keep the box where it was, and an iPhone, which never sees a Pencil, never changes.
 The placement is held only while the app runs, never saved or sent to the computer.
-Settings is this phone's own sheet, `PhoneSettingsSheet`, opening on Your computer (`PhoneComputerPage`, "Several computers"), then General, Appearance, Projects, Intelligence, Runbooks, Usage, Automation, Integrations and Devices, the desktop's names in the desktop's order.
+Settings is this phone's own sheet, `PhoneSettingsSheet`, which shows one of two sides at a time under a switch at its top (INF-14041, the captain's approved plan): **First mate**, the computer's settings, and **This phone** (**This iPad** on a tablet), this device's own.
+First mate opens first: the computer's row (`PhoneComputerPage`, "Several computers"), then Projects, Intelligence, Runbooks, Usage, Automation and Integrations, the desktop's names in the desktop's order.
+This phone holds Notifications, Appearance, Secrets approvals and About.
+The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
 The names, the sheet's own Settings title and Back are the catalog's messages, never words typed into the sheet (`docs/i18n.md`, "On the phone").
 The phone's own sections, Your computer among them (`phoneComputerTitle`), Settings, Done and Back to Settings are the phone's own messages (`PhoneMessages.phoneSettings…`, `phoneCommonSettings`, `phoneCommonDone`); the five pages read from the computer take the computer's own tab names (`PhoneMessages.panelSettings…`).
-General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy in the browser (`docs/sharing.md`), then **Infinitary on the App Store** (`phoneSettingsAppStore`), which opens the App Store listing.
-With no update offered, Return opens the privacy policy with nothing ringed; Tab or the arrows ring one link at a time, and Return opens the ringed one.
+About holds Infinitary and the phone's version, then **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy in the browser (`docs/sharing.md`), then **Infinitary on the App Store** (`phoneSettingsAppStore`), which opens the App Store listing.
+Return opens the privacy policy with nothing ringed; Tab or the arrows ring one link at a time, and Return opens the ringed one.
 Back's spoken name on a page under a section is `phoneSettingsBackTo`, and from a page under a page it is the shared `shellTopBarBack`.
 On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets do: Back is the chevron alone, still speaking where it goes, and the sheet closes with the system's X (`Button(role: .close)`), since each choice saves as it is made; iOS 18 keeps the chevron with the place's name and the word Done.
-Each row has its name, one current-state line and a chevron, with no icon, and opens its page inside the same sheet on iPhone and iPad alike.
-General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
+Each row has its name, one current-state line and a chevron, with no icon save the computer's glyph on its own row, and opens its page inside the same sheet on iPhone and iPad alike.
+The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
+The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
+Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation by project, the one computer setting on this side, and, on a device that folds, Split at the fold; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
-Back goes one page back, from a page under a section to that section and from a section to the list, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
+Back goes one page back, from a page under a section to that section and from a section to the list on that section's side, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
 A request that reaches Settings while it shows or slides in, such as a held Command-Comma's repeat, moves the open sheet to the list, the asked page or Your computer in place (`PhoneSettingsRequest`), since a new sheet would slide the open one away first and a tap made during that slide is lost.
-The list starts focused on its first row, Your computer; arrow keys move among the rows and Return or Space opens the focused section, with native keyboard focus on its controls.
+The list starts focused on its first row, the computer's; up and down move among the rows and Return or Space opens the focused section, with native keyboard focus on its controls.
 The row a key moves to scrolls into view where the list is longer than the sheet.
-Sections with nothing to show stay off the list, so Integrations shows once the computer answers its connections and the five computer pages show together once the computer has answered them; Your computer, always the first row, keeps the computer's name, reach, address and Leave or Forget.
+Sections with nothing to show stay off the list, so Integrations shows once the computer answers its connections, the five computer pages show together once the computer has answered them, Notifications shows once the phone can post them and Secrets approvals while the computer offers it; the computer's row, always the first, keeps the computer's name, reach, address and Leave or Forget.
+A panel's link to the desktop's General opens About, and one to Devices opens the computer's page (`PhoneSettingsPlace`).
 Theme is this device's own (`PhoneLook`, `PhoneAppearance`): one group of tiles like the computer's (`PhoneThemeTiles`), Device, Dark, Light and the computer's built-in color themes under their makers' names, each a small window in its own colors, under a line saying it is set on this iPhone only (this iPad on an iPad) and the computer keeps its own.
 It starts on Device, which follows iOS's own setting and its Automatic switching; Dark or Light sets the window's interface style, so every screen, sheet, the keyboard, the crew, card bodies and the picture viewer follow it at once.
 A built-in color theme sets its base as the window's interface style and its id as the window's color theme, so all of those follow it too (`docs/themes.md`, "On the phone").
@@ -572,9 +578,9 @@ The talk-compose part's iPad steps launch a simulator with `INFINITARY_PENCIL_SE
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.
-It sits on the system's glass and opens at full height, since its ten sections do not fit half a screen.
+It sits on the system's glass and opens at full height, since its sections do not fit half a screen.
 Leave, or Forget while out of reach, is a small button in the hairline outline at the trailing edge of the computer's own row on Your computer; its alert says what leaving costs.
-While the computer's Secrets are set up and open, Settings → Devices also shows Secrets approvals: the Approves secret uses switch, the code to compare with the computer's card, or that this device can allow uses, and Set up approvals again in place of the switch for a damaged record.
+While the computer's Secrets are set up and open, This phone's side shows Secrets approvals: the Approves secret uses switch, the code to compare with the computer's card, or that this device can allow uses, and Set up approvals again in place of the switch for a damaged record.
 The phone reads its approvals again at each Secrets change the computer announces and each time it reaches the computer, from the connection itself rather than a view's restart, which SwiftUI skips when several changes arrive in one frame: each change starts a read of its own, and only the newest read's answer is shown.
 While the keyboard is open, Done takes Settings' place in the leading slot and the Hide keyboard command (Shift-Command-K) dismisses it without sending or clearing the draft.
 A keyboard-will-show or did-show notice brings a keyboard only when its keyboard frame has height and the view holding the keyboard's focus takes text, so neither Done nor the message box's keyboard flag follow any other, and a will-hide takes it away (`onPhoneKeyboard`, `phoneKeyboardArrives`, `phoneFocusTakesText`).
@@ -947,7 +953,7 @@ Notifications, the badge, the Mac's own focus and the computer groups are unchan
 ### Updating the computer
 
 The phone sees and starts the computer's own update through the same requests as a Mac that controls it (`docs/view.md`, "Updating the first mate's computer"), where the computer's welcome lists `home-update` or speaks a later major (`homeUpdates`).
-Settings → General shows Infinitary on the computer under the phone's own version, with where its update stands and Update or Update later (`PhoneHomeUpdateControls`, `PhoneHomeUpdateViews.swift`).
+The computer's page in Settings shows Infinitary on the computer under its computers, with where its update stands and Update or Update later (`PhoneHomeUpdateControls`, `PhoneHomeUpdateViews.swift`).
 The line under the message box shows the same while the versions differ, an update moves or the last one failed: "Mac mini has 0.7.2-alpha.590 ready." with Update Mac mini, then Saving work on Mac mini with Update later, Restarting, and Resuming work (`PhoneHomeUpdate`, `PhoneHomeUpdate.swift`).
 Update asks first in a confirmation naming the running work that finishes before the restart, how many background jobs stop, and that it cannot be undone from the phone if the new version does not start.
 While it moves the phone reads again every few seconds; a computer silent for a few minutes after it began restarting says someone needs to check it at the computer.
@@ -997,7 +1003,7 @@ The computer seals each one for this phone alone and posts it to Infinitary's re
 `PhonePushes` (`InfinitaryKit/Sources/InfinitaryKit/PhonePush.swift`) holds the phone's half, and `PhoneAppDelegate` (`InfinitaryApp/PhonePushApp.swift`) hands it what iOS gives the app.
 
 Once after joining a computer whose welcome lists `phone-push`, the phone asks in one sentence whether to get a notification for each card, saying the computer seals each one for this device and the relay cannot read it.
-Turn on goes on to iOS's own question; Not now is kept, so the phone does not ask again, and Settings → Devices → Notifications offers Turn on later.
+Turn on goes on to iOS's own question; Not now is kept, so the phone does not ask again, and Settings → This phone → Notifications offers Turn on later.
 That row says whether notifications are on, or off in the device's own Settings with Change in Settings opening Infinitary's page there; a computer without the change is named for an update, as the Google row does.
 
 The phone keeps one record in a push keychain group it shares with its notification part (`PhonePushStore`), apart from the app's own group, so the part reaches no other key the phone keeps, on this device only and readable after the first unlock: a sealing key for each kept computer with its pin and name, its push address and service, the relay's grant and when it last asked for one.
@@ -1919,7 +1925,7 @@ Every run and attempt has its own concurrency group, so the places may check ind
 
 ### Tailscale in this app
 
-Settings → Devices includes **Tailscale in this app**, off by default (`PhoneTailscaleSection`, `PhoneTailscaleController` in `InfinitaryKit`).
+The computer's page in Settings ends with **Tailscale in this app**, off by default (`PhoneTailscaleSection`, `PhoneTailscaleController` in `InfinitaryKit`).
 Turning it on joins the person's Tailscale network from inside Infinitary using embedded `libtailscale` (`tsnet`, BSD-3-Clause, built by `scripts/build-phone-tailscale.sh` with `-tags ios,ts_omit_logtail` so Tailscale log upload is compiled out).
 A phone kept on another VPN app can then reach its paired computer without installing the Tailscale app and without taking iOS's single VPN slot.
 Sign-in opens Tailscale's own page in an in-app browser sheet (`SFSafariViewController`), never a typed key, and names the device `infinitary-` plus the phone's name (`PhoneTailscaleStore.deviceHostname`).

@@ -7,9 +7,9 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#look-around-a-sample":
-    "713dc2a4a62d330a"
+    "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
-    "9d8c6a349f2d62d9"
+    "3a759e701433a8cc"
   "#what-it-shows":
     "d1dac04ffb8c65a6"
   "#swipe-to-decide":
@@ -31,13 +31,13 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "7ff5290fa5aced0a"
+    "844d7e3186ea912d"
   "#when-your-computer-is-out-of-reach":
-    "9b71f597f9a4f53e"
+    "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
-    "92123e0341046ac6"
+    "12d0371968b9a16a"
   "#leave-or-remove":
-    "059e1311ef9c76b1"
+    "3c0511c00174cc33"
 title: iPhone e iPad
 description: Baixe o Infinitary para iPhone e iPad na App Store e depois conecte-se ao seu computador para ler cartões e enviar mensagens.
 ---
@@ -81,16 +81,16 @@ Conecte-se só ao seu próprio computador.
 Se você ainda não tem um computador para se conectar, toque em **Conhecer um exemplo** abaixo das três formas de entrar.
 Ele abre um computador inventado com alguns cartões, tarefas e Atividade, para você responder a um cartão e enviar uma mensagem.
 Tudo fica no seu celular, e uma mensagem recebe uma resposta dizendo isso.
-Para voltar, toque em **Sair do exemplo** abaixo da barra superior, ou em Ajustes → **Seu computador**.
+Para voltar, toque em **Sair do exemplo** abaixo da barra superior, ou em Ajustes, na própria linha do exemplo.
 A primeira tela também tem o link **Baixe o Infinitary para o seu computador**, porque o app funciona com o Infinitary no seu computador.
 
 ## Mais de um computador {#more-than-one-computer}
 
 Seu celular pode manter mais de um computador, como um em casa e outro no trabalho, e mostra um de cada vez.
-Para adicionar outro, abra Ajustes no celular, toque em **Seu computador** e escolha **Adicionar outro computador**, depois leia o código dele, cole o link dele ou conecte-se pelo endereço dele.
+Para adicionar outro, abra Ajustes no celular, toque no nome do seu computador e escolha **Adicionar outro computador**, depois leia o código dele, cole o link dele ou conecte-se pelo endereço dele.
 O computador que você estava mostrando continua mantido.
 
-**Seu computador**, a primeira linha de Ajustes no celular, diz o nome do computador mostrado, lista seus outros computadores e marca cada um que responde de onde você está agora, como quando seu celular está na rede ou na rede privada daquele computador.
+A linha do seu computador, a primeira de Ajustes no celular, diz o nome do computador mostrado e abre uma lista dos seus outros computadores que marca cada um que responde de onde você está agora, como quando seu celular está na rede ou na rede privada daquele computador.
 Toque em um, ou pressione Return nele com um teclado, para mostrá-lo.
 O celular nunca troca sozinho: ele fica na sua escolha até você escolher outro.
 
@@ -208,7 +208,10 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 
 ## Ajustes no celular {#settings-on-the-phone}
 
-Os Ajustes do celular mostram **Projetos**, **Inteligência**, **Manuais**, **Uso** e **Automação** do seu computador, com as mesmas palavras do seu computador.
+Os Ajustes do celular têm dois lados, escolhidos no topo.
+**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
+A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
+**Este celular** (**Este iPad** em um iPad) reúne os do próprio aparelho: **Notificações**, **Aparência**, **Aprovações de Segredos** e **Sobre**, com a versão do app e nossa política de privacidade.
 Quando seu computador tem uma atualização pronta, o celular pode iniciá-la, depois de perguntar a você primeiro.
 Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -217,7 +220,7 @@ Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/#your-other-com
 O celular precisa do seu computador acordado, com o Infinitary aberto.
 Se não conseguir alcançá-lo, ele diz “Seu computador está fora de alcance. Verifique se o Infinitary está aberto e se os dois dispositivos estão na mesma rede.”
 
-Se o seu computador agora responde em outro endereço, por exemplo depois que seu imediato se mudou, abra os Ajustes do celular, toque em **Seu computador** e use **Alcançar em outro endereço**: digite o endereço e toque em **Tentar**.
+Se o seu computador agora responde em outro endereço, por exemplo depois que seu imediato se mudou, abra os Ajustes do celular, toque no nome do seu computador e use **Alcançar em outro endereço**: digite o endereço e toque em **Tentar**.
 O celular guarda o endereço só se o seu computador responder lá com a própria chave, e então se conecta lá.
 Antes que seu imediato se mude para outro computador, seu celular também verifica se consegue alcançar esse computador, como seus outros dispositivos.
 
@@ -229,12 +232,12 @@ Cada computador continua enviando as notificações enquanto você mostra outro:
 
 ## Tailscale neste app {#tailscale-in-this-app}
 
-Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra **Ajustes → Dispositivos** no Infinitary e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do Infinitary, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
+Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra Ajustes no Infinitary, toque no nome do seu computador e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do Infinitary, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
 
 Faça login na página do Tailscale na folha do navegador integrado; é necessária uma conta gratuita do Tailscale, e o Infinitary entra como `infinitary-` mais o nome do dispositivo com o envio de logs do Tailscale desativado; o servidor de coordenação do Tailscale ainda sabe os nomes dos dispositivos, endereços e quando estão online. O Infinitary tenta primeiro os endereços diretos salvos do seu computador e inicia o endereço Tailscale 1,5 segundo depois na mesma rodada para que a primeira conexão aberta vença, voltando ao direto primeiro na próxima reconexão. Atalhos, vários computadores e entrada por link funcionam por ele; **Assumir** continua direto. Quando conectado assim, a linha de alcance mostra **Ao vivo pelo Tailscale**, e uma chave expirada mostra **Entrar novamente**.
 ## Sair ou remover {#leave-or-remove}
 
-Para parar de mostrar seu computador, abra Ajustes no celular, toque em **Seu computador** e escolha **Sair de** seguido do nome do seu computador.
+Para parar de mostrar seu computador, abra Ajustes no celular, toque no nome do seu computador e escolha **Sair de** seguido do nome do seu computador.
 O celular esquece esse computador e as notificações dele, e deixa para ele um bilhete lacrado para que ele pare de enviá-las em até um dia, mesmo fora de alcance.
 Quando ele está fora de alcance, **Esquecer** faz o mesmo só no celular.
 Seus outros computadores mantidos continuam: o que você mostrou mais recentemente aparece em seguida e, se não sobrar nenhum, o celular dá as boas-vindas como no início.

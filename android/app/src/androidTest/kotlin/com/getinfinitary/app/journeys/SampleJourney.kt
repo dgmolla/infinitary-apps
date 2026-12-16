@@ -151,9 +151,16 @@ class SampleJourney {
         // Settings' Your computer row names the sample and says it is one, rather than a reach.
         key(KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON)
         waitFor("Settings' Your computer row") { exists(hasTestTag("settings-computer")) }
-        assertTrue("The row names the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample computer · Sample", substring = true)))
+        assertTrue("The row names the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample computer")))
+        assertTrue("The row says it is the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample")))
         // The sheet's window takes focus a moment after the sheet composes; a key sent before then reaches the workspace.
         waitFor("the Settings sheet to hold focus") { exists(isFocused() and hasAnyDescendant(hasTestTag("settings-computer"))) }
+        // The sample sets up no notifications, so This phone's side has no Notifications row (INF-14041).
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        waitFor("This phone's side") { exists(hasTestTag("settings-about")) }
+        assertFalse("The sample offers no Notifications", exists(hasTestTag("settings-notifications")))
+        compose.onNodeWithTag("settings-side-computer").performClick()
+        waitFor("the First mate side") { exists(hasTestTag("settings-computer")) }
         key(KeyEvent.KEYCODE_ESCAPE)
         waitFor("Settings to close") { !exists(hasTestTag("settings-computer")) }
         // The sheet's window leaves a moment after its content does; a key sent before the workspace's window takes focus

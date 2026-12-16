@@ -14,6 +14,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | a panel by <name> | {name} 製作的面板 | Avoids 外掛 and 擴充功能 (plugin, extension). |
 | A phone (the item under Devices) | 「手機」 |  |
 | a stronger model | 更強的模型 | As in 已改用更強的模型. |
+| About (the phone's Settings row) | 關於 | Under This phone; holds the app's version and the privacy policy. |
 | account | 帳號 | Taiwan's word; 賬戶 or 账号 forms are avoided. |
 | address (a server's) | 位址 | Taiwan's word for a network address, as in 伺服器位址. |
 | address (of a computer) | 位址 | A computer's SSH address; a browser page's address is 網址. |
@@ -144,6 +145,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | mount (a FUSE file system's, on Linux) | 掛載 | |
 | Not now | 暫時不要 | The decline button. |
 | note (a comment pointed at part of a card) | 筆記 | The queued comment, counter 則: 「送出 2 則筆記」. |
+| Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | offline, disconnected (never said) | 連絡不上 | Never 離線. |
 | Only this time (secrets approval button) | 僅此一次 | Gives the secret to one run. |
 | out of reach | 連絡不上 | Avoids 離線 (offline) and 斷線 (disconnected). |
@@ -207,6 +209,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | saved reset (a provider's, refills the allowance) | 已儲存的重設 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | schedule (an automation's) | 排程 | As in 依排程. |
 | Secrets | 機密 | The Settings tab; 密鑰 and 秘密 are avoided. |
+| Secrets approvals (the phone's Settings row) | 機密核准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 伺服器 | Taiwan's word; 服務器 is mainland. |
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
@@ -241,6 +244,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | the record (a task's record) | 紀錄 / 任務紀錄 | Taiwan writes 紀錄 for a kept record, not 記錄. |
 | Theme: Device / Dark / Light | 主題：跟隨裝置 / 深色 / 淺色 |  |
 | this computer | 這台電腦 | Counter 台. |
+| This phone, This iPad (the phone's Settings side) | 這支手機; 這台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | 討論串 | Taiwan's forum word for a thread. |
 | token (a collector's) | 權杖 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 權杖 | Microsoft Taiwan's word, only on that form; model sizes stay "token" as on the usage line. |

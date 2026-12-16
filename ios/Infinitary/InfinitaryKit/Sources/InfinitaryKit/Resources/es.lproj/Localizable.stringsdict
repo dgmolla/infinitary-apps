@@ -2559,6 +2559,24 @@
       <string>Dar secretos a %1$ld programas para sus tareas</string>
     </dict>
   </dict>
+  <key>phoneSettingsMoreComputers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · %1$ld computadora más</string>
+      <key>many</key>
+      <string>%2$@ · %1$ld de computadoras más</string>
+      <key>other</key>
+      <string>%2$@ · %1$ld computadoras más</string>
+    </dict>
+  </dict>
   <key>phoneShortcutMoreCards</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

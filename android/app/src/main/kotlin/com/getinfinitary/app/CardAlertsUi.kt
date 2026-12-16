@@ -80,7 +80,10 @@ fun CardAlertsSettings(pushes: PhonePushes, session: PhoneSession) {
     }
 }
 
-/** The section itself, drawn from its words alone, so the screen pictures draw each state. */
+/**
+ * The section itself, drawn from its words alone, so the screen pictures draw each state. It sits on Settings' own
+ * Notifications page, whose heading names it, so it draws no name of its own.
+ */
 @Composable
 fun CardAlertsSection(line: String, choice: CardAlertsChoice, press: () -> Unit) {
     val palette = LocalPalette.current
@@ -88,7 +91,6 @@ fun CardAlertsSection(line: String, choice: CardAlertsChoice, press: () -> Unit)
         Modifier.fillMaxWidth().padding(PhoneTheme.space3).testTag("push-section"),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
-        Text(PhoneMessages.`phoneSettingsNotifications`(), style = PhoneFonts.body, color = palette.text)
         Text(line, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("push-state"))
         when (choice) {
             CardAlertsChoice.TurnOn -> PhoneButton(PhoneMessages.`phonePushTurnOn`(), primary = true, tag = "push-settings-turn-on", onClick = press)

@@ -29,7 +29,7 @@ source:
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "7070093998fca668"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
@@ -292,7 +292,7 @@ Vos autres ordinateurs et votre téléphone l’y trouvent d’eux-mêmes, sans 
 Une carte y demande chaque connexion qui lui manque, et vous ajoutez de nouveau vos Secrets, sauf s’il les a gardés.
 
 Votre téléphone peut aussi demander à un ordinateur de prendre le relais.
-Pendant que votre ordinateur est hors de portée, touchez la ligne sous la barre du haut du téléphone qui l’indique, ou ouvrez Réglages sur le téléphone et touchez **Votre ordinateur**.
+Pendant que votre ordinateur est hors de portée, touchez la ligne sous la barre du haut du téléphone qui l’indique, ou ouvrez Réglages sur le téléphone et touchez le nom de votre ordinateur.
 Vous y trouvez **Prendre le relais** pour chaque ordinateur qui peut faire tourner votre second, puis Face ID ou votre code vous est demandé.
 
 ### Si l’ordinateur perdu revient {#if-the-lost-computer-comes-back}

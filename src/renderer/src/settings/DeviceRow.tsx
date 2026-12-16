@@ -391,12 +391,7 @@ export function DeviceRow({
           </div>
         )}
       {isPhone(device) && tailnets && (
-        <PhoneTailscaleRow
-          tailnet={tailnets.of(device)}
-          home={home}
-          phone={label}
-          system={device.system}
-        />
+        <PhoneTailscaleRow tailnet={tailnets.of(device)} home={home} phone={label} />
       )}
       {!isPhone(device) && device.id === selfDeviceId && (
         <LocalTailscaleRow

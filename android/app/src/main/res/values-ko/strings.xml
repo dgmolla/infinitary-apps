@@ -3949,6 +3949,7 @@
     <string name="phoneSessionRequestRefused">컴퓨터가 이 요청을 거부했어요.</string>
     <string name="phoneSessionUpdateComputer">변경하려면 컴퓨터의 Infinitary를 업데이트하세요.</string>
     <string name="phoneSessionUpdatePhone">변경하려면 이 휴대폰의 Infinitary를 업데이트하세요.</string>
+    <string name="phoneSettingsAbout">정보</string>
     <string name="phoneSettingsAppStore">App Store의 Infinitary</string>
     <string name="phoneSettingsAppearance">모양</string>
     <string name="phoneSettingsApprovalCode">코드 %1$s</string>
@@ -3969,10 +3970,8 @@
     <string name="phoneSettingsConversationStays">대화는 컴퓨터에 머물러요.</string>
     <string name="phoneSettingsCrewGrouping">선원 애니메이션을 프로젝트별로 묶기</string>
     <string name="phoneSettingsCrewGroupingScope">선원 애니메이션에서 어느 컴퓨터에서 실행되든 프로젝트마다 선원들이 함께 궤도를 돌아요. %1$s에서 설정되므로 그 창들도 똑같이 따라요.</string>
-    <string name="phoneSettingsDevices">기기</string>
     <string name="phoneSettingsFoldSplit">접히는 부분에서 나누기</string>
     <string name="phoneSettingsFoldSplitScope">책처럼 펼치면 이 휴대폰은 접히는 부분 한쪽에 작업과 활동을, 다른 쪽에 홈을 표시해요. 끄면 iPad처럼 배치돼요.</string>
-    <string name="phoneSettingsGeneral">일반</string>
     <string name="phoneSettingsGoogleSignedIn">로그인됨</string>
     <string name="phoneSettingsGoogleSignedOut">로그인 안 됨</string>
     <string name="phoneSettingsGoogleSummary">Google: %1$s</string>
@@ -3980,6 +3979,9 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary는 이 휴대전화의 언어를 따라요. %1$s은(는) 자체 언어를 유지하고, 선원들은 그 언어로 작성해요.</string>
     <string name="phoneSettingsLanguageOpen">설정에서 변경</string>
     <string name="phoneSettingsLanguageScope">이 %2$s의 설정에 있는 Infinitary 페이지에서 설정해요. %1$s은(는) 자체 언어를 유지하고, 선원들은 그 언어로 작성해요.</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="other">%2$s · 컴퓨터 %1$s대 더</item>
+    </plurals>
     <string name="phoneSettingsNotifications">알림</string>
     <string name="phoneSettingsNotificationsNeedPlay">꺼짐: 알림에는 Google Play 서비스가 필요한데 이 %1$s에는 없어요.</string>
     <string name="phoneSettingsNotificationsNotAsked">꺼져 있어요. 켜면 Infinitary가 닫혀 있어도 %1$s의 새 카드와 답장을 볼 수 있어요.</string>
@@ -3992,6 +3994,11 @@
     <string name="phoneSettingsPrivacy">개인정보 처리방침</string>
     <string name="phoneSettingsSecretsApprovals">비밀 정보 승인</string>
     <string name="phoneSettingsSetUpAgain">승인 다시 설정</string>
+    <string name="phoneSettingsSideFirstMate">일등항해사</string>
+    <string name="phoneSettingsSides">누구의 설정인지</string>
+    <string name="phoneSettingsStateConfirm">%1$s에서 확인</string>
+    <string name="phoneSettingsStateOff">꺼짐</string>
+    <string name="phoneSettingsStateOn">켜짐</string>
     <string name="phoneSettingsSwipeToDecide">스와이프로 결정</string>
     <string name="phoneSettingsSwipeToDecideScope">카드를 주요 선택지 쪽으로 스와이프하면 선택하고, 반대쪽으로 스와이프하면 다른 선택지를 열어요. 이 %1$s에서만 설정돼요.</string>
     <string name="phoneSettingsTextSize">텍스트 크기</string>
@@ -5715,8 +5722,7 @@
     <string name="settingsDevicesTailscaleOnPlace">%1$s의 Tailscale</string>
     <string name="settingsDevicesTailscaleOtherTailnet">다른 Tailscale 네트워크(%3$s)에 있습니다. 다른 네트워크에서는 %1$s이(가) %2$s에 연결할 수 없습니다.</string>
     <string name="settingsDevicesTailscalePhoneInApp">Infinitary에서 Tailscale에 있습니다.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">%1$s의 Infinitary에서 설정, 기기에서 켜세요.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">%1$s의 Infinitary에서 설정, 내 컴퓨터에서 켜세요.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">%1$s의 Infinitary에서 설정의 %2$s 페이지에서 켜세요.</string>
     <string name="settingsDevicesTailscaleSignIn">Tailscale에 로그인</string>
     <string name="settingsDevicesTailscaleSignOut">로그아웃</string>
     <string name="settingsDevicesTailscaleStarting">Tailscale 시작 중…</string>

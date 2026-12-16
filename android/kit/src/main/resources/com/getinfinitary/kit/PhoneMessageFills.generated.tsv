@@ -3661,6 +3661,7 @@ phoneSessionOutOfReach
 phoneSessionRequestRefused		
 phoneSessionUpdateComputer		
 phoneSessionUpdatePhone		
+phoneSettingsAbout		
 phoneSettingsAppStore		
 phoneSettingsAppearance		
 phoneSettingsApprovalCode	code	
@@ -3681,10 +3682,8 @@ phoneSettingsComputerSummary	computer,reach
 phoneSettingsConversationStays		
 phoneSettingsCrewGrouping		
 phoneSettingsCrewGroupingScope	computer	
-phoneSettingsDevices		
 phoneSettingsFoldSplit		
 phoneSettingsFoldSplitScope		
-phoneSettingsGeneral		
 phoneSettingsGoogleSignedIn		
 phoneSettingsGoogleSignedOut		
 phoneSettingsGoogleSummary	account	
@@ -3692,6 +3691,7 @@ phoneSettingsIntegrations
 phoneSettingsLanguageFollowsAndroid	computer	
 phoneSettingsLanguageOpen		
 phoneSettingsLanguageScope	computer,device	
+phoneSettingsMoreComputers	count,reach	count
 phoneSettingsNotifications		
 phoneSettingsNotificationsNeedPlay	device	
 phoneSettingsNotificationsNotAsked	computer	
@@ -3704,6 +3704,11 @@ phoneSettingsPencilTopScope
 phoneSettingsPrivacy		
 phoneSettingsSecretsApprovals		
 phoneSettingsSetUpAgain		
+phoneSettingsSideFirstMate		
+phoneSettingsSides		
+phoneSettingsStateConfirm	computer	
+phoneSettingsStateOff		
+phoneSettingsStateOn		
 phoneSettingsSwipeToDecide		
 phoneSettingsSwipeToDecideScope	device	
 phoneSettingsTextSize		
@@ -5301,8 +5306,7 @@ settingsDevicesTailscaleOffPlace	place
 settingsDevicesTailscaleOnPlace	place	
 settingsDevicesTailscaleOtherTailnet	device,home,tailnet	
 settingsDevicesTailscalePhoneInApp		
-settingsDevicesTailscalePhoneTurnOn	device	
-settingsDevicesTailscalePhoneTurnOnAndroid	device	
+settingsDevicesTailscalePhoneTurnOn	device,home	
 settingsDevicesTailscaleSignIn		
 settingsDevicesTailscaleSignOut		
 settingsDevicesTailscaleStarting		

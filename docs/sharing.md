@@ -4,7 +4,7 @@ Roadmap 1.4.
 Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("on from the first cask ... opt-out, disclosed in the notice") and, the same day, widened from one anonymous daily count to the event set below with a random install ID (captain: "i need accurate accounting for user funnel and retention").
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
 [Infinitary’s privacy policy](https://getinfinitary.com/privacy/) is the published policy for Diagnostics and phone notifications.
-Settings → General → Sharing on the computer and Settings → General on the phone link it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`); the policy is published in English only.
+Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`); the policy is published in English only.
 It does not cover Contribution, which stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
 

@@ -62,13 +62,16 @@ While the computer is out of reach, the first row also offers "Reach <computer> 
 One caption line above the field says what the try found, in the text color when that computer answered and in the warning color when nothing was kept; the line goes once the field's words change, and the offer goes once the phone reaches the computer.
 With the link to another address offered or other computers kept, the page opens with the first of those rows focused, and the arrows, Return and Space reach every row; a key pressed with Command held presses no row.
 Once Escape closes the other-address field, the link holds the keys: Return or Space opens the field again and the arrows stay on the link.
-The Settings button, the Lucide gear, opens a sheet at full height on a list of Your computer, General, Appearance, Projects, Intelligence, Runbooks, Usage, Automation, Integrations and Devices, the desktop's names in the desktop's order.
-Each row has no icon: its section name, one current-state line and a trailing chevron, in the shared list shape; Your computer's line is the computer shown and its reach, such as Test Mac mini · Live.
+The Settings button, the Lucide gear, opens a sheet at full height whose list shows one of two sides under a two-segment switch at its top, in the system's segmented control: **First mate**, the computer's settings, and **This phone** (**This iPad** on a tablet), this device's own (INF-14041).
+First mate opens first, with the computer's row, then Projects, Intelligence, Runbooks, Usage, Automation and Integrations, the desktop's names in the desktop's order; This phone lists Notifications, Appearance, Secrets approvals and About.
+The computer's row carries the computer glyph, its name as the title and one line with its reach, then how many other computers the phone keeps, such as Live · 1 more computer; every other row has no icon: its section name, one current-state line and a trailing chevron, in the shared list shape.
+Notifications says On or Off, and Secrets approvals On, Off, Confirm on Mac mini, or Set up approvals again.
 A row opens its page in the same sheet, on iPad as on iPhone, never a sidebar.
-General shows Infinitary and the version, Appearance shows Theme, Text size, Language, Swipe to decide (off by default, saved on this device only) and, on a device that folds, Split at the fold, and Devices shows This phone (This iPad on a tablet), its current capability and the existing Approves secret uses switch when the computer offers it.
-Sections with nothing to show stay off the list.
-Back returns one page, with Command-[ from the keyboard, and Done closes from any page.
-The list starts focused on General, arrow keys move between its rows and bring the one they reach into view, and Return or Space opens one; native controls retain their keyboard focus treatment.
+The computer's page holds its computers, then a callout line of what this phone can do there and that the conversation stays there, then Infinitary on the computer with its update, then Tailscale in this app.
+About shows Infinitary and the version, Privacy policy and, on iOS, Infinitary on the App Store; Appearance shows Theme, Text size, Language, Swipe to decide (off by default, saved on this device only), the computer's Group crew animation by project, and, on a device that folds, Split at the fold; Secrets approvals shows the existing Approves secret uses switch when the computer offers it.
+Sections with nothing to show stay off the list, so the sample shows no Notifications and no Tailscale.
+Back returns one page, to the side the page sits on, with Command-[ from the keyboard, and Done closes from any page.
+The list starts focused on the computer's row; up and down move between rows and bring the one they reach into view, left and right (mirrored in a right-to-left language) move between the sides, and Return or Space opens one; native controls retain their keyboard focus treatment.
 
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages on a phone, and every word, figure and tone on them is the computer's: the phone draws rows the computer's own rules built and writes no sentence of its own.
 A page is one column of the shared list shape under the sheet's title, at the sheet's margins: a quiet line that says what the page is where it needs one, groups under the uppercase micro section label, and a last quiet line that says where the rest is done, by the computer's name.
@@ -252,7 +255,7 @@ When the Mac still hears words while reading only (`messages-while-reading`, `do
 Buttons come back once Infinitary on this phone is updated.", or "on your computer" when the Mac is the older side.
 Where the Mac answers its own update from afar (`home-update`, `docs/ios.md` "Updating the computer"), the same place under the message box carries its update while the versions differ, an update moves or the last one failed: one centered `caption` `secondary` line, "Mac mini has 0.7.2-alpha.590 ready.", over one secondary choice button (`PhoneChoiceStyle`), Update Mac mini; while it saves, "Saving work on Mac mini." with whose running work it waits for, over Update later.
 Update first asks in the system's confirmation sheet, titled "Update Mac mini to 0.7.2-alpha.590?", whose message names the running work that finishes first, the background jobs that stop, and that nobody can undo it from the phone; its buttons are Update Mac mini and Not now.
-Settings → General carries the same line and buttons as a row under the phone's own version, always, titled "Infinitary on Mac mini".
+The computer's page in Settings carries the same line and buttons as a row under its computers, always, titled "Infinitary on Mac mini".
 The Tasks tab follows the desktop’s five groups: Waiting on you, Working, Queued, Backlog and Done, with search across its current list and earlier tasks.
 Each group header is a micro uppercase tracked label with its count, as on the Mac.
 The first three groups start expanded; Backlog and Done start collapsed, with their counts and disclosure chevrons.
@@ -295,7 +298,7 @@ Nearby lists computers that announce Infinitary on this network, found while the
 An `infinitary://join` link opened from anywhere on the phone shows the same Join alert as the iPhone, naming the address before anything is sent.
 
 Once joined, the top bar is the Settings button at the leading edge and the Home, Tasks and Activity strip in its middle, as segmented buttons in the panel fill with the accent on the one shown; a tab the app does not have yet is not drawn, and with Home alone the strip is not drawn.
-Until the other Settings pages exist, Settings opens Your computer alone, as a bottom sheet with the computer's row and its Leave or Forget.
+Settings is a bottom sheet with the iPhone's two sides, First mate and This phone, its rows and pages; the computer's row opens its computers with Leave or Forget.
 The reach line under the bar, Out of reach with its dot and since time, the catching-up words and the dimmed reply row with "Changes are off until <computer> is back." follow the iPhone's rules.
 Home's row of cards pages sideways with the Compose pager and the same 8 dp neighbour edges and pager under it; each card's body is a sandboxed Android System WebView, kept for the card shown and its neighbours only as far as the phone's memory class allows.
 A card's picture or diagram, and a part that opens live such as the map, opens in a full-screen dialog and its recording and proof log in bottom sheets, each headed by its title with Done at the trailing edge; Back or Escape closes each as Done does.

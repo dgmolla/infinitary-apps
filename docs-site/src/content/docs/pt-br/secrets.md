@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "b52e6b6584befbef"
+    "bc9823f685084f63"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -171,7 +171,7 @@ Você pode permitir um uso pelo seu iPhone ou iPad quando estiver longe do compu
 
 1. Em Ajustes → **Dispositivos**, ative **Aprova usos de segredos** na linha do seu celular.
 2. Abra o Infinitary no celular, que então mostra o código dele.
-3. Escolha **Comparar códigos** e verifique se o código no cartão do seu computador é igual ao dos Ajustes do celular.
+3. Escolha **Comparar códigos** e verifique se o código no cartão do seu computador é igual ao dos Ajustes do celular → **Este celular** → **Aprovações de Segredos**.
 4. Escolha **Confirmar e permitir** no seu computador, que pede que você confirme.
 
 A partir daí, o cartão de um pedido no celular oferece **Só desta vez** e **Agora não**, e **Permitir nesta tarefa** quando o cartão oferece.

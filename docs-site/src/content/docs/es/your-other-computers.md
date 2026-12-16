@@ -29,7 +29,7 @@ source:
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "7070093998fca668"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
@@ -292,7 +292,7 @@ Tus otras computadoras y tu teléfono la encuentran ahí por sí solos, sin un e
 Una tarjeta ahí pide cada inicio de sesión que le falta, y vuelves a agregar tus Secretos a menos que los guardara.
 
 Tu teléfono también puede pedirle a una computadora que tome el relevo.
-Mientras tu computadora está fuera de alcance, toca la línea debajo de la barra superior del teléfono que lo dice, o abre Configuración en el teléfono y toca **Tu computadora**.
+Mientras tu computadora está fuera de alcance, toca la línea debajo de la barra superior del teléfono que lo dice, o abre Configuración en el teléfono y toca el nombre de tu computadora.
 Ahí se ofrece **Tomar el relevo** para cada computadora que puede ejecutar a tu primer oficial, y luego se pide Face ID o tu código.
 
 ### Si la computadora perdida vuelve {#if-the-lost-computer-comes-back}

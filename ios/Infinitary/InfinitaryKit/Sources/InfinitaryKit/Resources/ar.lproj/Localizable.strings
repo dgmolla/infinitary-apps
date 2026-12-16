@@ -3520,6 +3520,7 @@
 "phoneSessionRequestRefused" = "رفض حاسوبك هذا الطلب.";
 "phoneSessionUpdateComputer" = "حدّث Infinitary على حاسوبك لإجراء التغييرات.";
 "phoneSessionUpdatePhone" = "حدّث Infinitary على هذا الهاتف لإجراء التغييرات.";
+"phoneSettingsAbout" = "حول";
 "phoneSettingsAppStore" = "Infinitary على App Store";
 "phoneSettingsAppearance" = "المظهر";
 "phoneSettingsApprovalCode" = "الرمز %1$@";
@@ -3540,10 +3541,8 @@
 "phoneSettingsConversationStays" = "تبقى المحادثة على حاسوبك.";
 "phoneSettingsCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
 "phoneSettingsCrewGroupingScope" = "يدور طاقم كل مشروع معًا في رسوم الطاقم المتحركة، أيًّا كان الحاسوب الذي يشغّله. يُضبط على %1$@، فتتبعه نوافذه أيضًا.";
-"phoneSettingsDevices" = "الأجهزة";
 "phoneSettingsFoldSplit" = "التقسيم عند الطيّة";
 "phoneSettingsFoldSplitScope" = "عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على iPad.";
-"phoneSettingsGeneral" = "عام";
 "phoneSettingsGoogleSignedIn" = "تم تسجيل الدخول";
 "phoneSettingsGoogleSignedOut" = "لم يُسجَّل الدخول";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3563,6 +3562,11 @@
 "phoneSettingsPrivacy" = "سياسة الخصوصية";
 "phoneSettingsSecretsApprovals" = "موافقات الأسرار";
 "phoneSettingsSetUpAgain" = "إعادة إعداد الموافقات";
+"phoneSettingsSideFirstMate" = "نائب القبطان";
+"phoneSettingsSides" = "إعدادات مَن";
+"phoneSettingsStateConfirm" = "أكّد على %1$@";
+"phoneSettingsStateOff" = "متوقف";
+"phoneSettingsStateOn" = "مفعّل";
 "phoneSettingsSwipeToDecide" = "السحب لاتخاذ القرار";
 "phoneSettingsSwipeToDecideScope" = "اسحب البطاقة نحو خيارها الرئيسي لاختياره، وبالاتجاه الآخر لخياراتها الأخرى. مضبوط على جهاز %1$@ هذا فقط.";
 "phoneSettingsTextSize" = "حجم النص";
@@ -5097,8 +5101,7 @@
 "settingsDevicesTailscaleOnPlace" = "Tailscale على %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "على شبكة Tailscale أخرى، %3$@. من شبكة أخرى، لا يصل %1$@ إلى %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "على Tailscale داخل Infinitary.";
-"settingsDevicesTailscalePhoneTurnOn" = "شغّله في Infinitary على %1$@، ضمن الإعدادات، الأجهزة.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "شغّله في Infinitary على %1$@، ضمن الإعدادات، حاسوبك.";
+"settingsDevicesTailscalePhoneTurnOn" = "شغّله في Infinitary على %1$@، في صفحة %2$@ ضمن الإعدادات.";
 "settingsDevicesTailscaleSignIn" = "تسجيل الدخول إلى Tailscale";
 "settingsDevicesTailscaleSignOut" = "تسجيل الخروج";
 "settingsDevicesTailscaleStarting" = "جارٍ تشغيل Tailscale…";

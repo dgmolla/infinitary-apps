@@ -7,9 +7,9 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#look-around-a-sample":
-    "713dc2a4a62d330a"
+    "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
-    "9d8c6a349f2d62d9"
+    "3a759e701433a8cc"
   "#what-it-shows":
     "d1dac04ffb8c65a6"
   "#swipe-to-decide":
@@ -31,13 +31,13 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "7ff5290fa5aced0a"
+    "844d7e3186ea912d"
   "#when-your-computer-is-out-of-reach":
-    "9b71f597f9a4f53e"
+    "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
-    "92123e0341046ac6"
+    "12d0371968b9a16a"
   "#leave-or-remove":
-    "059e1311ef9c76b1"
+    "3c0511c00174cc33"
 title: iPhone y iPad
 description: Consigue Infinitary para iPhone y iPad en el App Store, y luego únete a tu computadora para leer tarjetas y enviar mensajes.
 ---
@@ -81,16 +81,16 @@ Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la 
 Si aún no tienes una computadora a la que unirte, toca **Ver un ejemplo** debajo de las tres formas de entrar.
 Abre una computadora inventada con algunas tarjetas, tareas y Actividad, para que respondas una tarjeta y envíes un mensaje.
 Todo se queda en tu teléfono, y un mensaje recibe una respuesta que lo dice.
-Para volver, toca **Salir del ejemplo** debajo de la barra superior, o en Configuración → **Tu computadora**.
+Para volver, toca **Salir del ejemplo** debajo de la barra superior, o en Configuración, en la propia fila del ejemplo.
 La primera pantalla también enlaza **Consigue Infinitary para tu computadora**, porque la app funciona con Infinitary en tu computadora.
 
 ## Más de una computadora {#more-than-one-computer}
 
 Tu teléfono puede conservar más de una computadora, como una en casa y otra en el trabajo, y muestra una a la vez.
-Para agregar otra, abre Configuración en el teléfono, toca **Tu computadora** y elige **Agregar otra computadora**, luego escanea su código, pega su enlace o únete por su dirección.
+Para agregar otra, abre Configuración en el teléfono, toca el nombre de tu computadora y elige **Agregar otra computadora**, luego escanea su código, pega su enlace o únete por su dirección.
 La computadora que estabas mostrando se conserva.
 
-**Tu computadora**, la primera fila de Configuración en el teléfono, nombra la computadora que se muestra, enumera tus otras computadoras y marca cada una que responde desde donde estás ahora, como cuando tu teléfono está en la red o la red privada de esa computadora.
+La fila de tu computadora, la primera de Configuración en el teléfono, nombra la computadora que se muestra y abre una lista de tus otras computadoras que marca cada una que responde desde donde estás ahora, como cuando tu teléfono está en la red o la red privada de esa computadora.
 Toca una, o presiona Return sobre ella con un teclado, para mostrarla.
 El teléfono nunca cambia por sí solo: se queda en tu elección hasta que eliges otra.
 
@@ -208,7 +208,10 @@ Ninguna acción responde una tarjeta ni cambia tu trabajo.
 
 ## Configuración en el teléfono {#settings-on-the-phone}
 
-La Configuración del teléfono muestra **Proyectos**, **Inteligencia**, **Manuales**, **Uso** y **Automatización** de tu computadora, con las propias palabras de tu computadora.
+La Configuración del teléfono tiene dos lados, que se eligen en su parte superior.
+**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización** e **Integraciones**, con las propias palabras de tu computadora.
+La página de tu computadora también dice lo que este teléfono puede hacer allí, muestra Infinitary en esa computadora y contiene **Tailscale en esta app**.
+**Este teléfono** (**Este iPad** en un iPad) reúne los del propio dispositivo: **Notificaciones**, **Apariencia**, **Aprobaciones de Secretos** y **Acerca de**, con la versión de la app y nuestra política de privacidad.
 Cuando tu computadora tiene una actualización lista, el teléfono puede iniciarla, después de preguntarte primero.
 Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -217,7 +220,7 @@ Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/#your-other-comp
 El teléfono necesita tu computadora despierta, con Infinitary abierto.
 Si no puede alcanzarla, dice «Tu computadora está fuera de alcance. Comprueba que Infinitary esté abierto y que ambos dispositivos compartan una red».
 
-Si tu computadora ahora responde en otra dirección, por ejemplo después de que tu primer oficial se mudó, abre los Ajustes del teléfono, toca **Tu computadora** y usa **Llegar en otra dirección**: escribe la dirección y toca **Probar**.
+Si tu computadora ahora responde en otra dirección, por ejemplo después de que tu primer oficial se mudó, abre los Ajustes del teléfono, toca el nombre de tu computadora y usa **Llegar en otra dirección**: escribe la dirección y toca **Probar**.
 El teléfono guarda la dirección solo si tu computadora responde allí con su propia clave, y luego se conecta allí.
 Antes de que tu primer oficial se mude a otra computadora, tu teléfono también comprueba que puede alcanzarla, como tus otros dispositivos.
 
@@ -229,12 +232,12 @@ Cada computadora sigue enviándolas mientras muestras otra: tu teléfono le deja
 
 ## Tailscale en esta app {#tailscale-in-this-app}
 
-Si tu iPhone o iPad ya usa otra app de VPN, iOS solo permite ejecutar una app de VPN a la vez. Abre **Configuración → Dispositivos** en Infinitary y activa **Tailscale en esta app** (desactivado de forma predeterminada) para unirte a tu red de Tailscale directamente dentro de Infinitary, sin tener instalada la app de Tailscale y sin ocupar el espacio de VPN de iOS. Si tu primera unión por enlace falla antes de que tu ordenador responda y el enlace incluye una dirección de Tailscale con Tailscale desactivado, el error ofrece **Activar Tailscale en esta app** para iniciar sesión y reintentar el enlace cuando Tailscale esté en marcha.
+Si tu iPhone o iPad ya usa otra app de VPN, iOS solo permite ejecutar una app de VPN a la vez. Abre Configuración en Infinitary, toca el nombre de tu computadora y activa **Tailscale en esta app** (desactivado de forma predeterminada) para unirte a tu red de Tailscale directamente dentro de Infinitary, sin tener instalada la app de Tailscale y sin ocupar el espacio de VPN de iOS. Si tu primera unión por enlace falla antes de que tu ordenador responda y el enlace incluye una dirección de Tailscale con Tailscale desactivado, el error ofrece **Activar Tailscale en esta app** para iniciar sesión y reintentar el enlace cuando Tailscale esté en marcha.
 
 Inicia sesión en la página de Tailscale dentro de la hoja del navegador integrado; hace falta una cuenta gratuita de Tailscale, e Infinitary se une como `infinitary-` más el nombre de tu dispositivo con el envío de registros de Tailscale desactivado; el servidor de coordinación de Tailscale sigue conociendo los nombres de dispositivos, sus direcciones y cuándo están en línea. Infinitary prueba primero las direcciones directas guardadas de tu ordenador e inicia la dirección de Tailscale 1,5 segundos después en la misma ronda para que gane la que abra primero, volviendo a directo primero en la siguiente reconexión. Atajos, varios ordenadores y unirse por enlace funcionan a través de ella; **Tomar el relevo** sigue siendo directo. Cuando se conecta así, la línea de estado muestra **En línea por Tailscale**, y una clave caducada muestra **Volver a iniciar sesión**.
 ## Salir o quitar {#leave-or-remove}
 
-Para dejar de mostrar tu computadora, abre Configuración en el teléfono, toca **Tu computadora** y elige **Salir** con el nombre de tu computadora.
+Para dejar de mostrar tu computadora, abre Configuración en el teléfono, toca el nombre de tu computadora y elige **Salir** con el nombre de tu computadora.
 El teléfono olvida esa computadora y sus notificaciones, y le deja una nota sellada para que deje de enviarlas en un día, incluso mientras está fuera de alcance.
 Cuando está fuera de alcance, **Olvidar** hace lo mismo solo en el teléfono.
 Tus otras computadoras conservadas se quedan: la que mostraste más recientemente se muestra después, y si no queda ninguna, el teléfono te da la bienvenida como al principio.

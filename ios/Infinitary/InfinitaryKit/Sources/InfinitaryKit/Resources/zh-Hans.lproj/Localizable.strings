@@ -3520,6 +3520,7 @@
 "phoneSessionRequestRefused" = "你的电脑拒绝了这个请求。";
 "phoneSessionUpdateComputer" = "请更新你电脑上的 Infinitary 以进行更改。";
 "phoneSessionUpdatePhone" = "请更新这台手机上的 Infinitary 以进行更改。";
+"phoneSettingsAbout" = "关于";
 "phoneSettingsAppStore" = "App Store 中的 Infinitary";
 "phoneSettingsAppearance" = "外观";
 "phoneSettingsApprovalCode" = "代码 %1$@";
@@ -3540,10 +3541,8 @@
 "phoneSettingsConversationStays" = "对话保留在你的电脑上。";
 "phoneSettingsCrewGrouping" = "按项目分组船员动画";
 "phoneSettingsCrewGroupingScope" = "在船员动画中，每个项目的船员一起环绕，无论它们在哪台电脑上运行。此设置保存在 %1$@ 上，因此它的窗口也会跟随。";
-"phoneSettingsDevices" = "设备";
 "phoneSettingsFoldSplit" = "在折痕处分开";
 "phoneSettingsFoldSplitScope" = "像书一样展开时，这部手机在折痕一侧显示任务和动态，另一侧显示主页。关闭后按 iPad 的方式排布。";
-"phoneSettingsGeneral" = "通用";
 "phoneSettingsGoogleSignedIn" = "已登录";
 "phoneSettingsGoogleSignedOut" = "未登录";
 "phoneSettingsGoogleSummary" = "Google：%1$@";
@@ -3563,6 +3562,11 @@
 "phoneSettingsPrivacy" = "隐私政策";
 "phoneSettingsSecretsApprovals" = "机密批准";
 "phoneSettingsSetUpAgain" = "重新设置批准";
+"phoneSettingsSideFirstMate" = "大副";
+"phoneSettingsSides" = "谁的设置";
+"phoneSettingsStateConfirm" = "请在 %1$@ 上确认";
+"phoneSettingsStateOff" = "关";
+"phoneSettingsStateOn" = "开";
 "phoneSettingsSwipeToDecide" = "滑动决定";
 "phoneSettingsSwipeToDecideScope" = "将卡片向主选项一侧滑动即可选中，向另一侧滑动可处理其他选项。仅在这台 %1$@ 上设置。";
 "phoneSettingsTextSize" = "文字大小";
@@ -5097,8 +5101,7 @@
 "settingsDevicesTailscaleOnPlace" = "%1$@ 上的 Tailscale";
 "settingsDevicesTailscaleOtherTailnet" = "在另一个 Tailscale 网络 %3$@ 上。在其他网络中，%1$@ 无法连接 %2$@。";
 "settingsDevicesTailscalePhoneInApp" = "在 Infinitary 中使用 Tailscale。";
-"settingsDevicesTailscalePhoneTurnOn" = "请在 %1$@ 上的 Infinitary 中打开它：设置，设备。";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "请在 %1$@ 上的 Infinitary 中打开它：设置，你的电脑。";
+"settingsDevicesTailscalePhoneTurnOn" = "请在 %1$@ 上的 Infinitary 中打开它：设置里 %2$@ 的页面。";
 "settingsDevicesTailscaleSignIn" = "登录 Tailscale";
 "settingsDevicesTailscaleSignOut" = "退出登录";
 "settingsDevicesTailscaleStarting" = "正在启动 Tailscale…";

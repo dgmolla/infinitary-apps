@@ -155,15 +155,10 @@ describe("a phone that says its own Tailscale", () => {
     expect(phoneTailnetWords({ state: "off" }, "Studio", "iPad")).toEqual({
       lines: [
         "Not on Tailscale. On another network, iPad cannot reach Studio.",
-        "Turn it on in Infinitary on iPad, under Settings, Devices.",
+        "Turn it on in Infinitary on iPad, on the page for Studio in Settings.",
       ],
       warn: true,
     });
-    // The Android app keeps its switch in Settings, Your computer, which has no Devices page.
-    expect(phoneTailnetWords({ state: "off" }, "Studio", "Pixel 9", "android")?.lines).toEqual([
-      "Not on Tailscale. On another network, Pixel 9 cannot reach Studio.",
-      "Turn it on in Infinitary on Pixel 9, under Settings, Your computer.",
-    ]);
     expect(phoneTailnetWords({ state: "on" }, "Studio", "iPad")).toEqual({
       lines: ["On Tailscale in Infinitary."],
       warn: false,

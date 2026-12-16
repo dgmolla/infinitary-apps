@@ -302,10 +302,9 @@ fun PhoneWorkspace(
         val place = PhoneSettingsPlace.of(section, item)
         val opens = when (place?.section) {
             null -> false
-            PhoneSettingsPlace.Section.General -> true
+            PhoneSettingsPlace.Section.About, PhoneSettingsPlace.Section.Computer -> true
             PhoneSettingsPlace.Section.Appearance -> appearance != null
             PhoneSettingsPlace.Section.Integrations -> google?.state?.value?.read == true
-            PhoneSettingsPlace.Section.Devices -> true
             else -> !session.isSample
         }
         if (opens) { settingsAt = place; sheet = PhoneSheet.Settings }

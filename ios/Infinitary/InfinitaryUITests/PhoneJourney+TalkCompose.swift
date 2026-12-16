@@ -57,6 +57,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(below, object: nil, timeout: 10), .completed,
                        "Losing focus leaves the box at the foot: \(app.debugDescription)")
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        showThisPhoneSide()
         let appearance = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearance)
@@ -89,6 +90,7 @@ extension PhoneJourney {
         XCTAssertFalse(older.exists, "At the top only the newest exchange shows, card or no card: \(app.debugDescription)")
         XCTAssertEqual(box.frame.minY, top.minY, accuracy: 1, "The card leaving does not move the box at the top")
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        showThisPhoneSide()
         let appearance = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearance)

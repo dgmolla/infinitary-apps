@@ -69,19 +69,25 @@ extension PhoneJourney {
             "Started writing the spring newsletter")).firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         picture("sample-activity")
 
-        // Settings opens from the keyboard; General links the privacy policy, and Your computer leaves the sample.
+        // Settings opens from the keyboard; About links the privacy policy, and Your computer leaves the sample.
         try await pressPhoneKey(",", modifiers: .command, in: app)
-        let general = app.buttons["phone-settings-general"]
-        XCTAssertTrue(general.waitForPresence(timeout: 10), app.debugDescription)
+        // INF-14041: the First mate side shows the sample computer's own row, and none of the pages a computer answers.
+        XCTAssertTrue(app.buttons["phone-settings-computer"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(app.buttons["phone-settings-integrations"].exists, "The sample shows only this phone's own pages")
-        tapOnPhone(general)
+        showThisPhoneSide()
+        // The sample asks for no notifications (docs/ios.md, "The sample").
+        XCTAssertFalse(app.buttons["phone-settings-notifications"].exists, "The sample asks for no notifications: \(app.debugDescription)")
+        XCTAssertTrue(app.buttons["phone-settings-appearance"].exists, app.debugDescription)
+        picture("sample-settings-this-phone")
+        let about = app.buttons["phone-settings-about"]
+        tapOnPhone(about)
         XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-7401's approved plan, piece 6: General links the live App Store listing in the phone's words.
+        // INF-7401's approved plan, piece 6: About links the live App Store listing in the phone's words.
         let appStore = app.links["app-store"]
         XCTAssertTrue(appStore.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(appStore.label, "Infinitary on the App Store")
-        picture("sample-settings-general")
-        // The approved plan: every control works from the keyboard. With no update offered, Return on General opens the
+        picture("sample-settings-about")
+        // The approved plan: every control works from the keyboard. Return on About opens the
         // privacy policy in the browser, with nothing focused first. That visits the public policy page, which only an
         // approved proof run may do, so it runs only when the run asks for the visit (phone.yml's
         // site_visit input); an ordinary run stays off the site. Safari's address field in the active tab shows the
@@ -91,7 +97,7 @@ extension PhoneJourney {
             let policyPage = "https://getinfinitary.com/privacy/"
             app.typeKey("\n", modifierFlags: [])
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Return on General opens the privacy policy")
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Return on About opens the privacy policy")
             // The active tab's own address field is a button until pressed and a text field holding the whole address after;
             // pressing it also opens a second field labeled Address over the page, which shows only the site, beside
             // Safari's first-use search prompt on a fresh simulator.
@@ -129,17 +135,17 @@ extension PhoneJourney {
             XCTAssertTrue(appStore.isSelected, "Tab rings the App Store link: \(app.debugDescription)")
             XCTAssertFalse(app.links["privacy-policy"].isSelected, "One link is ringed at a time")
         }
+        // Back from About shows the This phone side it was opened from.
         tapOnPhone(app.buttons["phone-settings-back"])
-        let devices = app.buttons["phone-settings-devices"]
-        XCTAssertTrue(devices.waitForPresence(timeout: 10), app.debugDescription); tapOnPhone(devices)
-        XCTAssertTrue(app.staticTexts[pad ? "This iPad" : "This phone"]
-            .waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.otherElements["push-section"].exists, "The sample asks for no notifications: \(app.debugDescription)")
+        XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
         closeComputerDetails()
         try await pressPhoneKey("i", modifiers: .command, in: app)
         XCTAssertTrue(app.staticTexts["home-name"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(app.staticTexts["home-name"].label, "Sample computer")
         XCTAssertFalse(app.buttons["add-computer"].exists, "The sample's page adds no computer")
+        // The sample's page says what this phone may do, and offers no Tailscale in this app.
+        XCTAssertTrue(app.staticTexts["this-phone-capability"].exists, app.debugDescription)
+        XCTAssertFalse(app.descendants(matching: .any)["tailscale-section"].exists, "The sample offers no Tailscale: \(app.debugDescription)")
         let leave = app.buttons.matching(identifier: "leave-sample").firstMatch
         // On an iPad keyboard Return leaves from the page as it opens, with nothing focused first.
         if pad { app.typeKey("\n", modifierFlags: []) } else { tapOnPhone(leave) }

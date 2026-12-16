@@ -15,6 +15,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | a panel by <name> | un panel de <nombre> | |
 | A phone (the item under Devices) | Un teléfono |  |
 | a stronger model | un modelo más potente | "Pasó a un modelo más potente". |
+| About (the phone's Settings row) | Acerca de | Under This phone; holds the app's version and the privacy policy. |
 | account | cuenta | |
 | add | agregar | Chosen over "añadir" for consistency with "computadora". |
 | administrative template (Windows) | plantilla administrativa | Windows' own Spanish word; the Group Policy editor's folder is «Plantillas administrativas». |
@@ -139,6 +140,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | mount (a FUSE file system's, on Linux) | montaje | "límite de montajes" for FUSE's limit. |
 | Not now | Ahora no | |
 | note (a comment pointed at part of a card) | nota | The queued comment, "Enviar 2 notas". |
+| Notifications (the phone's Settings row) | Notificaciones | Under This phone. |
 | offline, disconnected (never said) | fuera de alcance | |
 | on pace / empty (an allowance) | al ritmo / se agota, agotada | "se agota en 2h", "agotada"; never "vacía". |
 | Only this time (secrets approval button) | Solo esta vez | Gives the secret to one run. |
@@ -194,6 +196,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Save secret / Don't save (an ask for a secret) | Guardar secreto / No guardar | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | restablecimiento guardado | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets | Secretos | |
+| Secrets approvals (the phone's Settings row) | Aprobaciones de Secretos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver con un motivo". |
 | server, address (a custom API's) | servidor, dirección | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | conversación, notas | |
@@ -220,6 +223,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | the record (a task's record) | el registro, registro de la tarea | |
 | Theme: Device / Dark / Light | Dispositivo / Oscuro / Claro |  |
 | this computer | esta computadora | |
+| This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | hilo | |
 | token, credential (never said) | inicio de sesión, clave | "tokens facturables" stays only where English names billable tokens. |
 | turn (one answer a model serves) | turno | «atender este turno». |

@@ -3411,6 +3411,30 @@
       <string>إعطاء أسرار إلى %1$ld برنامج لمهامها</string>
     </dict>
   </dict>
+  <key>phoneSettingsMoreComputers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%2$@ · %1$ld حاسوب آخر</string>
+      <key>one</key>
+      <string>%2$@ · حاسوب آخر واحد</string>
+      <key>two</key>
+      <string>%2$@ · حاسوبان آخران</string>
+      <key>few</key>
+      <string>%2$@ · %1$ld حواسيب أخرى</string>
+      <key>many</key>
+      <string>%2$@ · %1$ld حاسوبًا آخر</string>
+      <key>other</key>
+      <string>%2$@ · %1$ld حاسوب آخر</string>
+    </dict>
+  </dict>
   <key>phoneShortcutMoreCards</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

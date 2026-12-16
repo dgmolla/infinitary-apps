@@ -138,7 +138,7 @@ You can allow a use from your iPhone or iPad while you are away from your comput
 
 1. In Settings → **Devices**, turn on **Approves secret uses** on your phone's row.
 2. Open Infinitary on the phone, which then shows its code.
-3. Choose **Compare codes**, and check that the code on your computer's card matches the one in the phone's Settings.
+3. Choose **Compare codes**, and check that the code on your computer's card matches the one in the phone's Settings → **This phone** → **Secrets approvals**.
 4. Choose **Confirm and allow** on your computer, which asks you to confirm.
 
 From then on, a request's card on the phone offers **Only this time** and **Not now**, and **Allow for this task** when the card offers it.

@@ -3949,6 +3949,7 @@
     <string name="phoneSessionRequestRefused">コンピューターはこのリクエストを拒否しました。</string>
     <string name="phoneSessionUpdateComputer">変更を行うには、コンピューターの Infinitary をアップデートしてください。</string>
     <string name="phoneSessionUpdatePhone">変更を行うには、このスマートフォンの Infinitary をアップデートしてください。</string>
+    <string name="phoneSettingsAbout">情報</string>
     <string name="phoneSettingsAppStore">App Store の Infinitary</string>
     <string name="phoneSettingsAppearance">外観</string>
     <string name="phoneSettingsApprovalCode">コード %1$s</string>
@@ -3969,10 +3970,8 @@
     <string name="phoneSettingsConversationStays">会話はコンピューターに残ります。</string>
     <string name="phoneSettingsCrewGrouping">乗組員のアニメーションをプロジェクトごとにまとめる</string>
     <string name="phoneSettingsCrewGroupingScope">乗組員のアニメーションで、どのコンピューターで動いていても、プロジェクトごとの乗組員が一緒に周回します。%1$s で設定されるため、そのウインドウも同じになります。</string>
-    <string name="phoneSettingsDevices">デバイス</string>
     <string name="phoneSettingsFoldSplit">折り目で分ける</string>
     <string name="phoneSettingsFoldSplitScope">本のように開くと、このスマートフォンは折り目の片側に「タスク」と「アクティビティ」、もう片側に「ホーム」を表示します。オフにすると iPad と同じ配置になります。</string>
-    <string name="phoneSettingsGeneral">一般</string>
     <string name="phoneSettingsGoogleSignedIn">サインイン済み</string>
     <string name="phoneSettingsGoogleSignedOut">サインインしていません</string>
     <string name="phoneSettingsGoogleSummary">Google：%1$s</string>
@@ -3980,6 +3979,9 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary はこの電話の言語に従います。%1$s は独自の言語を保ち、乗組員はその言語で書きます。</string>
     <string name="phoneSettingsLanguageOpen">設定で変更</string>
     <string name="phoneSettingsLanguageScope">この %2$s の設定にある Infinitary のページで設定します。%1$s は独自の言語を保ち、乗組員はその言語で書きます。</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="other">%2$s · ほかに %1$s 台のコンピューター</item>
+    </plurals>
     <string name="phoneSettingsNotifications">通知</string>
     <string name="phoneSettingsNotificationsNeedPlay">オフ：通知には Google Play 開発者サービスが必要ですが、この %1$s にはありません。</string>
     <string name="phoneSettingsNotificationsNotAsked">オフです。オンにすると、Infinitary を閉じている間も %1$s からの新しいカードと返信が表示されます。</string>
@@ -3992,6 +3994,11 @@
     <string name="phoneSettingsPrivacy">プライバシーポリシー</string>
     <string name="phoneSettingsSecretsApprovals">シークレットの承認</string>
     <string name="phoneSettingsSetUpAgain">承認をもう一度設定</string>
+    <string name="phoneSettingsSideFirstMate">一等航海士</string>
+    <string name="phoneSettingsSides">どちらの設定か</string>
+    <string name="phoneSettingsStateConfirm">%1$s で確認</string>
+    <string name="phoneSettingsStateOff">オフ</string>
+    <string name="phoneSettingsStateOn">オン</string>
     <string name="phoneSettingsSwipeToDecide">スワイプで決定</string>
     <string name="phoneSettingsSwipeToDecideScope">カードを主な選択肢の方向へスワイプすると選び、反対側へスワイプすると他の選択肢を開きます。この %1$s でのみ設定されます。</string>
     <string name="phoneSettingsTextSize">テキストサイズ</string>
@@ -5715,8 +5722,7 @@
     <string name="settingsDevicesTailscaleOnPlace">%1$sのTailscale</string>
     <string name="settingsDevicesTailscaleOtherTailnet">別のTailscaleネットワーク（%3$s）に参加しています。別のネットワークからは、%1$sは%2$sに接続できません。</string>
     <string name="settingsDevicesTailscalePhoneInApp">InfinitaryでTailscaleに参加しています。</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">%1$sのInfinitaryで、設定のデバイスからオンにしてください。</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">%1$sのInfinitaryで、設定のコンピューターからオンにしてください。</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">%1$sのInfinitaryで、設定の%2$sのページからオンにしてください。</string>
     <string name="settingsDevicesTailscaleSignIn">Tailscale にサインイン</string>
     <string name="settingsDevicesTailscaleSignOut">サインアウト</string>
     <string name="settingsDevicesTailscaleStarting">Tailscale を起動中…</string>

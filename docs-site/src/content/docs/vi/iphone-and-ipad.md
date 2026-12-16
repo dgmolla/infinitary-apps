@@ -7,9 +7,9 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#look-around-a-sample":
-    "713dc2a4a62d330a"
+    "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
-    "9d8c6a349f2d62d9"
+    "3a759e701433a8cc"
   "#what-it-shows":
     "d1dac04ffb8c65a6"
   "#swipe-to-decide":
@@ -31,13 +31,13 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "7ff5290fa5aced0a"
+    "844d7e3186ea912d"
   "#when-your-computer-is-out-of-reach":
-    "9b71f597f9a4f53e"
+    "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
-    "92123e0341046ac6"
+    "12d0371968b9a16a"
   "#leave-or-remove":
-    "059e1311ef9c76b1"
+    "3c0511c00174cc33"
 title: iPhone và iPad
 description: Tải Infinitary cho iPhone và iPad trên App Store, rồi tham gia máy tính của bạn để đọc thẻ và gửi tin nhắn.
 ---
@@ -81,16 +81,16 @@ Chỉ tham gia máy tính của chính bạn.
 Khi chưa có máy tính để tham gia, hãy chạm **Xem thử bản mẫu** bên dưới ba cách vào.
 Lựa chọn này mở một máy tính giả lập với vài thẻ, tác vụ và Hoạt động, để bạn có thể trả lời một thẻ và gửi một tin nhắn.
 Mọi thứ chỉ ở trên điện thoại của bạn, và một tin nhắn sẽ nhận một câu trả lời cho biết điều đó.
-Để quay lại, chạm **Rời bản mẫu** bên dưới thanh trên cùng, hoặc trong Cài đặt → **Máy tính của bạn**.
+Để quay lại, chạm **Rời bản mẫu** bên dưới thanh trên cùng, hoặc trong Cài đặt, trên chính hàng của bản mẫu.
 Màn hình đầu tiên cũng có liên kết **Tải Infinitary cho máy tính của bạn**, vì ứng dụng điện thoại hoạt động cùng Infinitary trên máy tính của bạn.
 
 ## Nhiều hơn một máy tính {#more-than-one-computer}
 
 Điện thoại của bạn có thể lưu nhiều hơn một máy tính, chẳng hạn một máy ở nhà và một máy ở chỗ làm, và hiển thị từng máy một.
-Để thêm máy khác, mở Cài đặt của điện thoại, chạm **Máy tính của bạn** và chọn **Thêm máy tính khác**, rồi quét mã của máy đó, dán liên kết của máy hoặc tham gia bằng địa chỉ của máy.
+Để thêm máy khác, mở Cài đặt của điện thoại, chạm tên máy tính của bạn và chọn **Thêm máy tính khác**, rồi quét mã của máy đó, dán liên kết của máy hoặc tham gia bằng địa chỉ của máy.
 Máy tính bạn đang hiển thị vẫn được lưu.
 
-**Máy tính của bạn**, hàng đầu tiên trong Cài đặt của điện thoại, ghi tên máy tính đang hiển thị, liệt kê các máy tính khác của bạn và đánh dấu từng máy trả lời được từ nơi bạn đang ở, chẳng hạn khi điện thoại của bạn ở trong mạng hoặc mạng riêng của máy tính đó.
+Hàng của máy tính bạn, hàng đầu tiên trong Cài đặt của điện thoại, ghi tên máy tính đang hiển thị và mở danh sách các máy tính khác của bạn, đánh dấu từng máy trả lời được từ nơi bạn đang ở, chẳng hạn khi điện thoại của bạn ở trong mạng hoặc mạng riêng của máy tính đó.
 Chạm vào một máy, hoặc nhấn Return trên máy đó bằng bàn phím, để hiển thị máy đó.
 Điện thoại không bao giờ tự chuyển: nó giữ lựa chọn của bạn cho đến khi bạn chọn máy khác.
 
@@ -208,7 +208,10 @@ Không hành động nào trả lời thẻ hay thay đổi công việc của b
 
 ## Cài đặt trên điện thoại {#settings-on-the-phone}
 
-Cài đặt của điện thoại hiển thị **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng** và **Tự động hóa** của máy tính bạn, bằng chính ngôn từ của máy tính.
+Cài đặt của điện thoại có hai phía, chọn ở trên cùng.
+**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
+Trang của máy tính bạn còn cho biết điện thoại này làm được gì ở đó, hiển thị Infinitary trên máy tính đó và chứa **Tailscale trong ứng dụng này**.
+**Điện thoại này** (**iPad này** trên iPad) chứa cài đặt của chính thiết bị: **Thông báo**, **Giao diện**, **Quyền duyệt Bí mật** và **Giới thiệu**, kèm phiên bản của ứng dụng và chính sách quyền riêng tư của chúng tôi.
 Khi máy tính của bạn có bản cập nhật sẵn sàng, điện thoại có thể bắt đầu cập nhật, sau khi hỏi bạn trước.
 Xem [Cập nhật và gỡ bỏ Infinitary](/vi/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -217,7 +220,7 @@ Xem [Cập nhật và gỡ bỏ Infinitary](/vi/update-and-remove/#your-other-co
 Điện thoại cần máy tính của bạn đang thức, với Infinitary đang mở.
 Nếu không liên lạc được với máy tính, điện thoại báo “Máy tính của bạn đang ngoài tầm với. Hãy kiểm tra xem Infinitary có đang mở và cả hai thiết bị có dùng chung mạng không.”
 
-Nếu máy tính của bạn giờ trả lời ở một địa chỉ khác, chẳng hạn sau khi thuyền phó của bạn chuyển đi, hãy mở Cài đặt của điện thoại, chạm **Máy tính của bạn** và dùng **Kết nối ở địa chỉ khác**: nhập địa chỉ rồi chạm **Thử**.
+Nếu máy tính của bạn giờ trả lời ở một địa chỉ khác, chẳng hạn sau khi thuyền phó của bạn chuyển đi, hãy mở Cài đặt của điện thoại, chạm tên máy tính của bạn và dùng **Kết nối ở địa chỉ khác**: nhập địa chỉ rồi chạm **Thử**.
 Điện thoại chỉ giữ địa chỉ nếu máy tính của bạn trả lời ở đó bằng chính khóa của nó, rồi kết nối ở đó.
 Trước khi thuyền phó của bạn chuyển sang máy tính khác, điện thoại cũng kiểm tra xem nó có liên lạc được với máy tính đó không, như các thiết bị khác của bạn.
 
@@ -229,13 +232,13 @@ Mỗi máy tính vẫn tiếp tục gửi thông báo trong khi bạn hiển th�
 
 ## Tailscale trong ứng dụng này {#tailscale-in-this-app}
 
-Nếu iPhone hoặc iPad của bạn đã dùng một ứng dụng VPN khác, iOS chỉ cho phép một ứng dụng VPN chạy cùng lúc. Mở **Cài đặt → Thiết bị** trong Infinitary và bật **Tailscale trong ứng dụng này** (tắt theo mặc định) để tham gia mạng Tailscale ngay bên trong Infinitary, không cần cài ứng dụng Tailscale và không chiếm khe VPN của iOS. Nếu lần tham gia đầu tiên qua liên kết không thành công trước khi máy tính của bạn trả lời và liên kết có mang địa chỉ Tailscale trong khi Tailscale đang tắt, dòng lỗi tham gia sẽ đề xuất **Bật Tailscale trong ứng dụng này** để bạn đăng nhập và thử lại liên kết khi Tailscale đã chạy.
+Nếu iPhone hoặc iPad của bạn đã dùng một ứng dụng VPN khác, iOS chỉ cho phép một ứng dụng VPN chạy cùng lúc. Mở Cài đặt trong Infinitary, chạm tên máy tính của bạn và bật **Tailscale trong ứng dụng này** (tắt theo mặc định) để tham gia mạng Tailscale ngay bên trong Infinitary, không cần cài ứng dụng Tailscale và không chiếm khe VPN của iOS. Nếu lần tham gia đầu tiên qua liên kết không thành công trước khi máy tính của bạn trả lời và liên kết có mang địa chỉ Tailscale trong khi Tailscale đang tắt, dòng lỗi tham gia sẽ đề xuất **Bật Tailscale trong ứng dụng này** để bạn đăng nhập và thử lại liên kết khi Tailscale đã chạy.
 
 Đăng nhập trên trang của Tailscale trong cửa sổ trình duyệt ngay trong ứng dụng; cần có tài khoản Tailscale miễn phí, và Infinitary tham gia với tên `infinitary-` cộng tên thiết bị của bạn với tính năng tải nhật ký Tailscale đã tắt; máy chủ điều phối của Tailscale vẫn biết tên thiết bị, địa chỉ và thời điểm thiết bị trực tuyến. Infinitary thử các địa chỉ trực tiếp đã lưu của máy tính trước và bắt đầu địa chỉ Tailscale sau 1,5 giây trong cùng vòng để tuyến nào mở được trước sẽ thắng, rồi quay lại thử trực tiếp trước ở lần kết nối lại tiếp theo. Phím tắt, nhiều máy tính và tham gia qua liên kết đều hoạt động qua đây; **Tiếp quản** vẫn kết nối trực tiếp. Khi kết nối theo cách này, dòng trạng thái hiển thị **Trực tiếp qua Tailscale**, và khi khóa hết hạn ứng dụng sẽ nhắc **Đăng nhập lại**.
 
 ## Rời khỏi hoặc gỡ bỏ {#leave-or-remove}
 
-Để ngừng hiển thị máy tính của bạn, mở Cài đặt của điện thoại, chạm **Máy tính của bạn** và chọn **Rời khỏi** kèm tên máy tính.
+Để ngừng hiển thị máy tính của bạn, mở Cài đặt của điện thoại, chạm tên máy tính của bạn và chọn **Rời khỏi** kèm tên máy tính.
 Điện thoại quên máy tính đó cùng các thông báo của nó, và để lại cho máy một ghi chú niêm phong để máy ngừng gửi thông báo trong vòng một ngày, ngay cả khi máy đang ngoài tầm với.
 Khi máy ngoài tầm với, **Quên** làm điều tương tự chỉ trên điện thoại.
 Các máy tính khác bạn đã lưu vẫn ở lại: máy bạn hiển thị gần nhất sẽ hiển thị tiếp theo, và khi không còn máy nào, điện thoại chào bạn như lần đầu.

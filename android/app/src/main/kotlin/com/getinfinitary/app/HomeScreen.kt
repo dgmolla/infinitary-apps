@@ -148,6 +148,7 @@ import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
 import com.getinfinitary.kit.PhoneTyping
 import com.getinfinitary.kit.secretsHome
+import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.isNull
@@ -1557,7 +1558,8 @@ private fun SamplePanel(home: PhoneHome) {
 /**
  * Your computer's one list, which Settings shows too: the computer shown with its reach and address and Leave, or Forget
  * while it is out of reach, behind one question; the other kept computers, each with whether it answered the phone's
- * last look; and Add another computer last. A press on another computer shows it: the phone never switches by itself.
+ * last look; and Add another computer last. Under it, what this phone may do there, the computer's own update and
+ * Tailscale in this app. A press on another computer shows it: the phone never switches by itself.
  * A choice there closes the sheet before it acts (`onClose`), so the computer shown next opens with no sheet over it.
  */
 @Composable
@@ -1632,6 +1634,16 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             }
             KeptRow(PhoneIcons.plus, PhoneMessages.`phoneComputerAddTitle`(), PhoneMessages.`phoneComputerAddLine`(), "add-computer") {
                 onClose(); home.addAnother()
+            }
+            // INF-14041: what this phone may do on the computer, then Infinitary on the computer and its update where it
+            // answers them, then Tailscale in this app, which exists only to reach the computer.
+            val changesOff by session.changesOff.collectAsState()
+            Spacer(Modifier.height(PhoneTheme.space2))
+            Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+            Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
+            if (session.homeUpdates) {
+                Spacer(Modifier.height(PhoneTheme.space2))
+                HomeUpdateControls(session, row = true)
             }
             TailscaleSection(home)
             // While the home is out of reach, a computer that keeps a copy can take over. It stays through a reopen's

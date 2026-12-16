@@ -32,6 +32,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -66,12 +69,12 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneContract
-import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.PhoneLook as LookChoice
 import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneGoogle
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneOwnTheme
+import com.getinfinitary.kit.PhonePushPermission
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
@@ -88,7 +91,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private enum class SettingsPage(val section: PhoneSettings.Section? = null) {
-    List, Computer, Appearance, Integrations, Devices,
+    List, Computer, Integrations, Notifications, Appearance, Approvals, About,
     Projects(PhoneSettings.Section.Projects),
     Intelligence(PhoneSettings.Section.Intelligence),
     Runbooks(PhoneSettings.Section.Runbooks),
@@ -115,18 +118,20 @@ private sealed interface SettingsDetail : java.io.Serializable {
 }
 
 /**
- * Settings, the iPhone's `PhoneSettingsSheet` with what this phone does: Your computer (Leave and Forget), Appearance
- * (the computer's crew grouping, theme, text size, language), Integrations (Google's sign-in on the computer), Devices
- * (This phone, what it may do, and Secrets approvals while the computer offers them), the computer's own Projects,
- * Intelligence, Runbooks, Usage and Automation pages in its own words (`SettingsPages.kt`), Notifications, and General:
- * the version, the computer's own update and the privacy policy. A page opens over the list and back, Escape or its Back returns to it.
+ * Settings, the iPhone's `PhoneSettingsSheet`: a switch at the top shows one side at a time (INF-14041, the captain's
+ * picks). First mate holds the computer's row, whose page is Your computer (Leave and Forget, what this phone may do,
+ * the computer's own update and Tailscale in this app), the computer's own Projects, Intelligence, Runbooks, Usage and
+ * Automation pages in its own words (`SettingsPages.kt`) and Integrations (Google's sign-in on the computer). This phone
+ * holds Notifications, Appearance (the computer's crew grouping, theme, text size, language), Secrets approvals while
+ * the computer offers them, and About: the version and the privacy policy. A page opens over the list and back, Escape
+ * or its Back returns to it.
  */
 @Composable
 fun SettingsSheet(
     home: PhoneHome, session: PhoneSession, appearance: PhoneAppearance?, google: PhoneGoogle?, frosted: Boolean,
     /**
-     * Where a panel opened Settings: Appearance, Integrations or Devices opens while its row shows, one of the computer's
-     * own pages once it is read, with the rule or project its item names; otherwise the list.
+     * Where a panel opened Settings: About, Your computer, Appearance or Integrations opens while its row shows, one of
+     * the computer's own pages once it is read, with the rule or project its item names; otherwise the list.
      */
     opening: PhoneSettingsPlace? = null,
     onClose: () -> Unit,
@@ -144,11 +149,14 @@ fun SettingsSheet(
             when {
                 opening?.section == PhoneSettingsPlace.Section.Appearance && appearance != null -> SettingsPage.Appearance
                 opening?.section == PhoneSettingsPlace.Section.Integrations && googleState?.read == true -> SettingsPage.Integrations
-                opening?.section == PhoneSettingsPlace.Section.Devices -> SettingsPage.Devices
+                opening?.section == PhoneSettingsPlace.Section.About -> SettingsPage.About
+                opening?.section == PhoneSettingsPlace.Section.Computer -> SettingsPage.Computer
                 else -> SettingsPage.entries.firstOrNull { it.section != null && it.section.name == opening?.section?.name } ?: SettingsPage.List
             },
         )
     }
+    // The side the list shows; a page opened on the other side, such as by a panel, shows its own side on Back.
+    var phoneSide by rememberSaveable { mutableStateOf(page.onPhoneSide) }
     val context = LocalContext.current
     // The window's strings name the language the person picked; a window made again after they pick another words the
     // next page in it.
@@ -169,7 +177,7 @@ fun SettingsSheet(
     fun shown(of: SettingsPage) = settingsRead && pages.of(of) != null
     val back = {
         settings?.clearProblem()
-        if (path.isNotEmpty()) path = path.dropLast(1) else page = SettingsPage.List
+        if (path.isNotEmpty()) path = path.dropLast(1) else { phoneSide = page.onPhoneSide; page = SettingsPage.List }
         if (path.none { it !is SettingsDetail.Project }) settings?.closeRule()
     }
     val scope = rememberCoroutineScope()
@@ -268,58 +276,61 @@ fun SettingsSheet(
             when (page) {
                 SettingsPage.List -> {
                     Heading(PhoneMessages.`phoneCommonSettings`())
-                    val look = appearance?.look?.collectAsState()?.value ?: LookChoice.Device
-                    val ownThemes = appearance?.ownThemes?.collectAsState()?.value.orEmpty()
-                    Group {
-                        SettingsRow(
-                            PhoneMessages.`phoneComputerTitle`(),
-                            PhoneMessages.`phoneSettingsComputerSummary`(`computer` = mac.name, `reach` = if (session.isSample) PhoneMessages.`phoneSampleReach`() else reachWords(reach, overTailscale)),
-                            PhoneIcons.computer, "settings-computer",
-                        ) { page = SettingsPage.Computer }
-                        if (appearance != null) {
+                    SideSwitch(phoneSide) { phoneSide = it }
+                    if (!phoneSide) {
+                        val kept by home.kept.collectAsState()
+                        val others = if (session.isSample) 0 else kept.others.count { it.pin != mac.pin }
+                        val reachLine = if (session.isSample) PhoneMessages.`phoneSampleReach`() else reachWords(reach, overTailscale)
+                        Group {
                             SettingsRow(
-                                PhoneMessages.`phoneSettingsAppearance`(),
-                                PhoneMessages.`phoneSettingsThemeSummary`(`theme` = lookWords(look, ownThemes)),
-                                PhoneIcons.palette, "settings-appearance",
-                            ) { page = SettingsPage.Appearance }
-                        }
-                        for (section in SettingsPage.entries.filter { it.section != null && shown(it) }) {
-                            SettingsRow(section.title, pages.of(section)?.summary.orEmpty(), null, "settings-${section.name.lowercase()}") {
-                                openPage(section)
+                                mac.name,
+                                if (others == 0) reachLine else PhoneMessages.`phoneSettingsMoreComputers`(`count` = others, `reach` = reachLine),
+                                PhoneIcons.computer, "settings-computer",
+                            ) { page = SettingsPage.Computer }
+                            for (section in SettingsPage.entries.filter { it.section != null && shown(it) }) {
+                                SettingsRow(section.title, pages.of(section)?.summary.orEmpty(), null, "settings-${section.name.lowercase()}") {
+                                    openPage(section)
+                                }
+                            }
+                            if (googleState?.read == true) {
+                                SettingsRow(
+                                    PhoneMessages.`phoneSettingsIntegrations`(),
+                                    PhoneMessages.`phoneSettingsGoogleSummary`(
+                                        `account` = googleState.row?.let { it.account ?: PhoneMessages.`phoneSettingsGoogleSignedIn`() }
+                                            ?: PhoneMessages.`phoneSettingsGoogleSignedOut`(),
+                                    ),
+                                    null, "settings-integrations",
+                                ) { page = SettingsPage.Integrations }
                             }
                         }
-                        if (googleState?.read == true) {
-                            SettingsRow(
-                                PhoneMessages.`phoneSettingsIntegrations`(),
-                                PhoneMessages.`phoneSettingsGoogleSummary`(
-                                    `account` = googleState.row?.let { it.account ?: PhoneMessages.`phoneSettingsGoogleSignedIn`() }
-                                        ?: PhoneMessages.`phoneSettingsGoogleSignedOut`(),
-                                ),
-                                PhoneIcons.plug, "settings-integrations",
-                            ) { page = SettingsPage.Integrations }
-                        }
-                        // Devices is always listed, as on the iPhone: its page says what this phone may do.
-                        SettingsRow(
-                            PhoneMessages.`phoneSettingsDevices`(), PhoneMessages.`phoneSettingsThisPhone`(),
-                            PhoneIcons.phone, "settings-devices",
-                        ) { page = SettingsPage.Devices }
-                    }
-                    val pushes = home.pushes
-                    if (pushes != null && !session.isSample) Group { CardAlertsSettings(pushes, session) }
-                    Heading(PhoneMessages.`phoneSettingsGeneral`())
-                    Group {
-                        Text(
-                            PhoneMessages.`phoneSettingsVersion`(`version` = appVersion(LocalContext.current)),
-                            style = PhoneFonts.callout, color = palette.secondary,
-                            modifier = Modifier.padding(start = PhoneTheme.space3, top = PhoneTheme.space3, end = PhoneTheme.space3)
-                                .testTag("settings-version"),
-                        )
-                        if (!session.isSample && session.homeUpdates) {
-                            Box(Modifier.padding(horizontal = PhoneTheme.space3).padding(top = PhoneTheme.space3)) {
-                                HomeUpdateControls(session, row = true)
+                    } else {
+                        val look = appearance?.look?.collectAsState()?.value ?: LookChoice.Device
+                        val ownThemes = appearance?.ownThemes?.collectAsState()?.value.orEmpty()
+                        val pushes = home.pushes
+                        Group {
+                            // The sample asks for no notifications.
+                            if (pushes != null && !session.isSample) {
+                                SettingsRow(PhoneMessages.`phoneSettingsNotifications`(), notificationsState(pushes, session), null, "settings-notifications") {
+                                    page = SettingsPage.Notifications
+                                }
                             }
+                            if (appearance != null) {
+                                SettingsRow(
+                                    PhoneMessages.`phoneSettingsAppearance`(),
+                                    PhoneMessages.`phoneSettingsThemeSummary`(`theme` = lookWords(look, ownThemes)),
+                                    null, "settings-appearance",
+                                ) { page = SettingsPage.Appearance }
+                            }
+                            if (secrets != null && approves) {
+                                SettingsRow(PhoneMessages.`phoneSettingsSecretsApprovals`(), approvalsState(secrets, mac.name), null, "settings-approvals") {
+                                    page = SettingsPage.Approvals
+                                }
+                            }
+                            SettingsRow(
+                                PhoneMessages.`phoneSettingsAbout`(), PhoneMessages.`phoneSettingsVersion`(`version` = appVersion(LocalContext.current)),
+                                null, "settings-about",
+                            ) { page = SettingsPage.About }
                         }
-                        PrivacyPolicyLink()
                     }
                 }
                 SettingsPage.Computer -> {
@@ -333,13 +344,22 @@ fun SettingsSheet(
                     Heading(PhoneMessages.`phoneSettingsIntegrations`())
                     GoogleSection(session, google)
                 }
-                SettingsPage.Devices -> {
-                    Heading(PhoneMessages.`phoneSettingsDevices`())
-                    Text(PhoneMessages.`phoneSettingsThisPhone`(), style = PhoneFonts.headline, color = palette.text)
-                    val changesOff by session.changesOff.collectAsState()
-                    Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
-                    Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
-                    if (secrets != null && approves) ApprovalsSection(session, secrets)
+                SettingsPage.Notifications -> home.pushes?.let { pushes ->
+                    Heading(PhoneMessages.`phoneSettingsNotifications`())
+                    Group { CardAlertsSettings(pushes, session) }
+                }
+                SettingsPage.Approvals -> if (secrets != null && approves) {
+                    Heading(PhoneMessages.`phoneSettingsSecretsApprovals`())
+                    ApprovalsSection(session, secrets)
+                }
+                SettingsPage.About -> {
+                    Heading(PhoneMessages.`phoneSettingsAbout`())
+                    Text("Infinitary", style = PhoneFonts.headline, color = palette.text)
+                    Text(
+                        PhoneMessages.`phoneSettingsVersion`(`version` = appVersion(LocalContext.current)),
+                        style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("settings-version"),
+                    )
+                    Group { PrivacyPolicyLink() }
                 }
                 SettingsPage.Appearance -> if (appearance != null) {
                     Heading(PhoneMessages.`phoneSettingsAppearance`())
@@ -585,7 +605,7 @@ private fun Window(palette: PhonePalette, shape: RoundedCornerShape, half: Boole
 }
 
 /**
- * General's last row, the published privacy policy in the phone's browser, as the iPhone's General ends; Google Play asks
+ * About's last row, the published privacy policy in the phone's browser, as the iPhone's About ends; Google Play asks
  * for the policy inside the app as well as on its listing.
  */
 @Composable
@@ -600,6 +620,55 @@ private fun PrivacyPolicyLink() {
             .padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2).wrapContentHeight(Alignment.CenterVertically)
             .testTag("privacy-policy"),
     )
+}
+
+/**
+ * The switch at the top of the list: First mate, the computer's settings (the captain's name for that side rather than
+ * the computer's own), and This phone. Each side is a button, so the arrows and Enter reach it as they reach a row.
+ */
+@Composable
+private fun SideSwitch(phoneSide: Boolean, choose: (Boolean) -> Unit) {
+    val palette = LocalPalette.current
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("settings-sides")) {
+        val sides = listOf(false to PhoneMessages.`phoneSettingsSideFirstMate`(), true to PhoneMessages.`phoneSettingsThisPhone`())
+        sides.forEachIndexed { index, (phone, label) ->
+            SegmentedButton(
+                selected = phoneSide == phone, onClick = { choose(phone) },
+                shape = SegmentedButtonDefaults.itemShape(index, sides.size),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = palette.accentDim, activeContentColor = palette.text,
+                    inactiveContainerColor = palette.panel, inactiveContentColor = palette.secondary,
+                    activeBorderColor = palette.line, inactiveBorderColor = palette.line,
+                ),
+                icon = {},
+                modifier = Modifier.testTag(if (phone) "settings-side-phone" else "settings-side-computer"),
+            ) { Text(label, style = PhoneFonts.subheadline, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
+    }
+}
+
+/** Notifications' row in a word: On while this phone gets a notification for each card, Off otherwise. */
+@Composable
+private fun notificationsState(pushes: com.getinfinitary.kit.PhonePushes, session: PhoneSession): String {
+    val permission by pushes.permission.collectAsState()
+    val available by pushes.available.collectAsState()
+    val takes by session.homeTakesPushes.collectAsState()
+    return if (available && takes != false && permission == PhonePushPermission.On) PhoneMessages.`phoneSettingsStateOn`()
+    else PhoneMessages.`phoneSettingsStateOff`()
+}
+
+/** Secrets approvals' row in a few words: On, Off, the computer to confirm on, or that approvals need setting up again. */
+@Composable
+private fun approvalsState(secrets: PhoneSecrets, computer: String): String {
+    // Each flow the standing reads beside the approvals the sheet already reads, so a new key or damage redraws the row.
+    secrets.key.collectAsState().value
+    secrets.damage.collectAsState().value
+    return when (secrets.standing) {
+        PhoneSecrets.Standing.Enrolled -> PhoneMessages.`phoneSettingsStateOn`()
+        PhoneSecrets.Standing.Offered -> PhoneMessages.`phoneSettingsStateConfirm`(`computer` = computer)
+        PhoneSecrets.Standing.Damaged -> PhoneMessages.`phoneSettingsSetUpAgain`()
+        else -> PhoneMessages.`phoneSettingsStateOff`()
+    }
 }
 
 @Composable
@@ -664,6 +733,10 @@ private data class SettingsPages(
 
     data class Summarized(val summary: String)
 }
+
+/** Whether the page is one of this phone's own, under the switch's This phone. */
+private val SettingsPage.onPhoneSide: Boolean
+    get() = this == SettingsPage.Notifications || this == SettingsPage.Appearance || this == SettingsPage.Approvals || this == SettingsPage.About
 
 private val SettingsPage.title: String
     get() = when (this) {

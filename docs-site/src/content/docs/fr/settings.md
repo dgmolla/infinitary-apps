@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "4044991c917bcb28"
+    "46958703c01b58fd"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -91,7 +91,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   Appuyez sur **Réinitialiser**, puis sur **Réinitialiser Infinitary**, et confirmez que c’est bien vous, comme votre ordinateur le demande.
   Voir [Réinitialiser Infinitary](/fr/update-and-remove/#reset-infinitary).
 - **Partage** contient l’interrupteur **Diagnostics**, une ligne sur ce que nous apprend la recherche de mises à jour quel que soit cet interrupteur, et **Ce qui quitterait cet ordinateur**.
-  **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Général** l’ont aussi.
+  **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Ce téléphone** → **À propos** l’ont aussi.
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** nomme la version que vous utilisez, et rouvre chaque note de version qui vous a été montrée.
   En dessous, Infinitary indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.

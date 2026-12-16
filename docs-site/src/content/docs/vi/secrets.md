@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "b52e6b6584befbef"
+    "bc9823f685084f63"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -171,7 +171,7 @@ Bạn có thể cho phép một lần dùng từ iPhone hoặc iPad khi bạn kh
 
 1. Trong Cài đặt → **Thiết bị**, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại.
 2. Mở Infinitary trên điện thoại, điện thoại sẽ hiển thị mã của nó.
-3. Chọn **So sánh mã**, và kiểm tra rằng mã trên thẻ ở máy tính của bạn khớp với mã trong Cài đặt của điện thoại.
+3. Chọn **So sánh mã**, và kiểm tra rằng mã trên thẻ ở máy tính của bạn khớp với mã trong Cài đặt của điện thoại → **Điện thoại này** → **Quyền duyệt Bí mật**.
 4. Chọn **Xác nhận và cho phép** trên máy tính của bạn, máy tính sẽ yêu cầu bạn xác nhận.
 
 Từ đó trở đi, thẻ của một yêu cầu trên điện thoại sẽ có **Chỉ lần này** và **Để sau**, và **Cho phép trong tác vụ này** khi thẻ có lựa chọn đó.

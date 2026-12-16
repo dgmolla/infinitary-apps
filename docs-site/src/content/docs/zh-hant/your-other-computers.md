@@ -29,7 +29,7 @@ source:
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "7070093998fca668"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
@@ -292,7 +292,7 @@ Infinitary 不得不用密碼放入自己金鑰的電腦不在其中。
 那裡會有一張卡片要求它缺少的每一項登入，除非它保留了你的機密，否則你要再加入一次。
 
 你的手機也可以要求一台電腦接手。
-當你的電腦連絡不上時，點一下手機頂端列下方說明這件事的那一行，或打開手機的設定並點一下 **你的電腦**。
+當你的電腦連絡不上時，點一下手機頂端列下方說明這件事的那一行，或打開手機的設定並點一下你電腦的名稱。
 那裡會為每一台可以執行大副的電腦提供 **接手**，然後要求 Face ID 或你的密碼。
 
 ### 如果遺失的電腦回來了 {#if-the-lost-computer-comes-back}

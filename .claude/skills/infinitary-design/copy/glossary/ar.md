@@ -14,6 +14,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | a panel by <name> | لوحة من صنع <name> | |
 | A phone (the item under Devices) | «هاتف» |  |
 | a stronger model | نموذج أقوى | |
+| About (the phone's Settings row) | حول | Under This phone; holds the app's version and the privacy policy. |
 | account | حساب | |
 | action (an integration action) | إجراء | Plural "إجراءات". |
 | administrative template (Windows) | قالب إداري | Windows' own Arabic word; the Group Policy editor's folder is «القوالب الإدارية». |
@@ -153,6 +154,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | mount (a FUSE file system's, on Linux) | نقطة ربط | Plural "نقاط الربط"; FUSE's limit is "حدّه من نقاط الربط". |
 | Not now | ليس الآن | |
 | note (a comment pointed at part of a card) | ملاحظة | The queued comment, "إرسال ملاحظتين"; the same word as feedback in the singular, so the sentence names which. |
+| Notifications (the phone's Settings row) | الإشعارات | Under This phone. |
 | Observe | المراقبة | |
 | offline, disconnected (never said) | خارج المتناول | |
 | Only this time (secrets approval button) | هذه المرة فقط | Gives the secret to one run. |
@@ -214,6 +216,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | saved reset (a provider's, refills the allowance) | إعادة تعيين محفوظة | ChatGPT's saved resets for Codex; plural "إعادات تعيين محفوظة"; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | seconds (short unit) | ث | Durations read "{minutes} د {seconds} ث". |
 | Secrets | الأسرار | |
+| Secrets approvals (the phone's Settings row) | موافقات الأسرار | Under This phone. |
 | send back (a change out of a batch) | إرجاع | A verbal noun on the button ("إرجاع مع ذكر السبب"). |
 | server (a model API server) | الخادم | Only for the custom API form, where the person types a server address; a computer is still never "خادم". |
 | session, transcript (never said) | المحادثة | |
@@ -241,6 +244,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | the record (a task's record) | سجل المهمة | |
 | Theme: Device / Dark / Light | السمة: الجهاز / داكن / فاتح |  |
 | this computer | هذا الحاسوب | |
+| This phone, This iPad (the phone's Settings side) | هذا الهاتف; جهاز iPad هذا | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | السلسلة | |
 | token (a sign-in token a command prints) | رمز الوصول | Only in the custom API form ("أمر رمز الوصول"), kept apart from "رموز" for counted model tokens. |
 | token, credential (never said) | تسجيل الدخول | "رموز" appears only for counted model tokens in Usage. |

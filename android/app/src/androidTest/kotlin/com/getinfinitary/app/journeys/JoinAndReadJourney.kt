@@ -2,6 +2,7 @@ package com.getinfinitary.app.journeys
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
+import com.getinfinitary.kit.PhoneMessages
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -57,11 +58,17 @@ class JoinAndReadJourney : Journey() {
         seeText("This card belongs to the disposable test home.")
         picture("cards")
 
-        // Settings: the bar's leading button opens the list, whose first row is Your computer.
+        // Settings: the bar's leading button opens the list at its First mate side (INF-14041), whose first row is the
+        // computer, by its name and reach, with no General or Devices row.
         tap(By.res("settings-button"))
         requireVisible(By.res("settings-sheet"), "By.res(\"settings-sheet\")")
-        seeText("Test Mac mini · Live")
-        seeText("Theme: Device")
+        requireVisible(By.res("settings-side-computer").text(PhoneMessages.`phoneSettingsSideFirstMate`()), "The switch's First mate side")
+        requireVisible(By.res("settings-side-phone").text(PhoneMessages.`phoneSettingsThisPhone`()), "The switch's This phone side")
+        requireVisible(By.res("settings-computer").hasDescendant(By.text("Test Mac mini")), "The computer's row names it")
+        requireVisible(By.res("settings-computer").hasDescendant(By.text("Live")), "The computer's row says its reach")
+        requireAbsent(By.res("settings-appearance"), "Appearance waits on the This phone side")
+        requireAbsent(By.res("settings-devices"), "No Devices row")
+        picture("settings-first-mate")
         tap(By.res("settings-computer"))
         requireVisible(By.res("computer-row"), "By.res(\"computer-row\")")
         seeText("Test Mac mini")
@@ -69,11 +76,21 @@ class JoinAndReadJourney : Journey() {
         requireVisible(By.textStartsWith("127.0.0.1:"), "The route reached is an address on this phone's side of the reverse")
         requireVisible(By.res("computer-leave"), "By.res(\"computer-leave\")")
         picture("computer-details")
+        // Under the computers, what this phone may do there, which Devices held.
+        settingsReveal(By.res("this-phone-capability"), "What this phone may do, on Your computer")
         tap(By.res("settings-back"))
+        // Back shows the First mate side it came from; This phone holds Appearance and About with the version.
+        requireVisible(By.res("settings-computer"), "Back shows the First mate side")
+        showThisPhoneSide()
+        seeText("Theme: Device")
+        picture("settings-this-phone")
         tap(By.res("settings-appearance"))
         requireVisible(By.res("phone-theme"), "By.res(\"phone-theme\")")
         tap(By.res("settings-back"))
-        settingsReveal(By.res("settings-version"), "The version is on the list")
+        settingsReveal(By.res("settings-about"), "Back shows the This phone side").click()
+        settingsReveal(By.res("settings-version"), "About holds the version")
+        settingsReveal(By.res("privacy-policy"), "About holds the privacy policy")
+        tap(By.res("settings-back"))
         back()
         assertTrue("Settings closes", waitForGone(By.res("settings-sheet")))
         assertTrue("Home is the lit tab", waitFor(By.res(if (isWide()) "message-box" else "tab-home")) != null)

@@ -42,16 +42,16 @@ Only join your own computer.
 Without a computer to join yet, tap **Look around a sample** under the three ways in.
 It opens a made-up computer with a few cards, tasks and Activity, so you can answer a card and send a message.
 Everything stays on your phone, and a message gets one reply saying so.
-To go back, tap **Leave the sample** under the top bar, or in Settings → **Your computer**.
+To go back, tap **Leave the sample** under the top bar, or in Settings on the sample's own row.
 The first screen also links **Get Infinitary for your computer**, since the phone app works with Infinitary on your computer.
 
 ## More than one computer
 
 Your phone can keep more than one computer, such as one at home and one at work, and shows one at a time.
-To add another, open the phone's Settings, tap **Your computer** and choose **Add another computer**, then scan its code, paste its link or join by its address.
+To add another, open the phone's Settings, tap your computer's name and choose **Add another computer**, then scan its code, paste its link or join by its address.
 The computer you were showing stays kept.
 
-**Your computer**, the first row of the phone's Settings, names the computer shown and lists your other computers and marks each one that answers from where you are now, such as when your phone is on that computer's network or private network.
+Your computer's row, the first in the phone's Settings, names the computer shown and opens a list of your other computers that marks each one that answers from where you are now, such as when your phone is on that computer's network or private network.
 Tap one, or press Return on it with a keyboard, to show it.
 The phone never switches by itself: it stays on your choice until you pick another.
 
@@ -169,7 +169,10 @@ No action answers a card or changes your work.
 
 ## Settings on the phone
 
-The phone's Settings shows your computer's **Projects**, **Intelligence**, **Runbooks**, **Usage** and **Automation**, in your computer's own words.
+The phone's Settings has two sides, chosen at its top.
+**First mate** holds your computer's settings: its row, then **Projects**, **Intelligence**, **Runbooks**, **Usage**, **Automation** and **Integrations**, in your computer's own words.
+Your computer's page also says what this phone can do there, shows Infinitary on that computer and holds **Tailscale in this app**.
+**This phone** (**This iPad** on an iPad) holds the device's own: **Notifications**, **Appearance**, **Secrets approvals** and **About**, with the app's version and our privacy policy.
 When your computer has an update ready, the phone can start it, after it asks you first.
 See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -178,7 +181,7 @@ See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-
 The phone needs your computer awake, with Infinitary open.
 If it cannot reach it, it says "Your computer is out of reach. Check that Infinitary is open and both devices share a network."
 
-If your computer now answers at another address, such as after your first mate moved, open the phone's Settings, tap **Your computer** and use **Reach it at another address**: type the address and tap **Try it**.
+If your computer now answers at another address, such as after your first mate moved, open the phone's Settings, tap your computer's name and use **Reach it at another address**: type the address and tap **Try it**.
 The phone keeps the address only if your computer answers there with its own key, then connects there.
 Before your first mate moves to another computer, your phone also checks that it can reach that computer, as your other devices do.
 
@@ -190,13 +193,13 @@ Each computer keeps sending them while you show another one: your phone leaves i
 
 ## Tailscale in this app
 
-If your iPhone or iPad already uses another VPN app, iOS lets only one VPN app run at a time. Open **Settings → Devices** in Infinitary and turn on **Tailscale in this app** (off by default) to join your Tailscale network directly inside Infinitary, with no Tailscale app installed and without taking iOS's VPN slot. If your first join by link fails before your computer answers and the link carries a Tailscale address while Tailscale is off, the join error offers **Turn on Tailscale in this app** so you can sign in and retry the link once Tailscale is running.
+If your iPhone or iPad already uses another VPN app, iOS lets only one VPN app run at a time. Open Settings in Infinitary, tap your computer's name and turn on **Tailscale in this app** (off by default) to join your Tailscale network directly inside Infinitary, with no Tailscale app installed and without taking iOS's VPN slot. If your first join by link fails before your computer answers and the link carries a Tailscale address while Tailscale is off, the join error offers **Turn on Tailscale in this app** so you can sign in and retry the link once Tailscale is running.
 
 Sign in on Tailscale's page in the in-app browser sheet; a free Tailscale account is needed, and Infinitary joins as `infinitary-` plus your device's name with Tailscale log upload turned off; Tailscale's coordination server still learns device names, addresses, and when devices are online. Infinitary tries your computer's direct saved addresses first and starts its Tailscale address 1.5 seconds later in the same round so whichever opens first wins, returning to direct first on the next reconnect. Shortcuts, multiple computers, and joining by link work through it; **Take over** stays direct. When connected this way, the reach line reads **Live over Tailscale**, and an expired key prompts **Sign in again**.
 
 ## Leave or remove
 
-To stop showing your computer, open the phone's Settings, tap **Your computer** and choose **Leave** with your computer's name.
+To stop showing your computer, open the phone's Settings, tap your computer's name and choose **Leave** with your computer's name.
 The phone forgets that computer and its notifications, and leaves it a sealed note so it stops sending them within a day, even while it is out of reach.
 When it is out of reach, **Forget** does the same on the phone alone.
 Your other kept computers stay: the one you showed most recently shows next, and with none left the phone welcomes you as at first.

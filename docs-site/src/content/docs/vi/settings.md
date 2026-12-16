@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "4044991c917bcb28"
+    "46958703c01b58fd"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -92,7 +92,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Nhấn **Đặt lại**, rồi **Đặt lại Infinitary**, và xác nhận đó là bạn theo cách máy tính của bạn yêu cầu.
   Xem [Đặt lại Infinitary](/vi/update-and-remove/#reset-infinitary).
 - **Chia sẻ** chứa công tắc **Chẩn đoán**, một dòng về những gì lần kiểm tra cập nhật cho chúng tôi biết bất kể công tắc đó ở trạng thái nào, và **Những gì sẽ rời khỏi máy tính này**.
-  **Chính sách quyền riêng tư** mở chính sách quyền riêng tư của chúng tôi, bằng tiếng Anh, trong trình duyệt của bạn; Cài đặt → **Chung** trên điện thoại cũng có mục này.
+  **Chính sách quyền riêng tư** mở chính sách quyền riêng tư của chúng tôi, bằng tiếng Anh, trong trình duyệt của bạn; Cài đặt → **Điện thoại này** → **Giới thiệu** trên điện thoại cũng có mục này.
   Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Phiên bản** nêu phiên bản bạn đang chạy, và mở lại từng ghi chú phát hành bạn đã được xem.
   Bên dưới, Infinitary cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.

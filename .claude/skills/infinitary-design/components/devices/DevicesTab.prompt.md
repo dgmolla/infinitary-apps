@@ -101,7 +101,7 @@ Under its switch, a Tailscale row says where its device stands in one `--text-sm
 On another network, Linux Box cannot reach this computer." in `--warn` with a `warn` dot (the first mate's computer's own row: "your other devices cannot reach this computer"), "On another Tailscale network, work.example.org. …" in `--warn` when it runs on another tailnet, and "On Tailscale through the Tailscale app.
 Built-in Tailscale is not needed there." in `--fg-2` with an `ok` dot when it holds the Tailscale app's address; a phone or computer too old to say reads nothing.
 A phone's row adds the same row titled "Tailscale on iPhone" with no switch, since only the phone turns it on: "On Tailscale in Infinitary." or the Tailscale app's line with an `ok` dot, or, with a `warn` dot, "Not on Tailscale.
-On another network, iPhone cannot reach this computer." then "Turn it on in Infinitary on iPhone, under Settings, Devices.", each in `--warn`.
+On another network, iPhone cannot reach this computer." then "Turn it on in Infinitary on iPhone, on the page for Mac mini in Settings.", each in `--warn`.
 While the first mate's computer cannot answer the list at all, such as while it is out of reach, this computer's row stands alone under the first mate's ways, named "This computer" with the mono line "Your other devices show once MacBook Pro answers.", and "Tailscale on this computer" under it, since built-in Tailscale is how this computer reaches the first mate from another network (the captain's pick on INF-10169's review).
 
 **What it can do** (the captain's ask: "every connected machine to toggle a few independent settings: can control first mate ... can take work"; their pick "in-view": the switches sit in view on the selected row, with the question asked in place).

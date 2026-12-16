@@ -14,6 +14,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | a panel by <name> | um painel de <nome> | |
 | A phone (the item under Devices) | Um celular |  |
 | a stronger model | um modelo mais forte | |
+| About (the phone's Settings row) | Sobre | Under This phone; holds the app's version and the privacy policy. |
 | account | conta | |
 | administrative template (Windows) | modelo administrativo | Windows' own Brazilian word; the Group Policy editor's folder is “Modelos Administrativos”. |
 | agent plugins | plugins de agente | Only the plugins turned on in the person's coding agent; a panel stays "painel". |
@@ -108,6 +109,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated; masculine article: "o Infinitary". |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
+| Integrations | Integrações | The Settings section. |
 | Intelligence | Inteligência | |
 | issue (where the project lives) | issue | As GitHub's Portuguese docs keep it; feminine: "Abrir a issue". |
 | join (the phone joins a computer) | conectar-se a |  |
@@ -136,6 +138,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | mount (a FUSE file system's, on Linux) | montagem | "limite de montagens" for FUSE's limit. |
 | Not now | Agora não | |
 | note (a comment pointed at part of a card) | nota | The queued comment, feminine: "Não enviada", "Enviar 2 notas". |
+| Notifications (the phone's Settings row) | Notificações | Under This phone. |
 | Only this time (secrets approval button) | Só desta vez | Gives the secret to one run. |
 | out of reach | fora de alcance | |
 | Overruled (the Wrapped number) | Corrigidas | |
@@ -197,6 +200,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Save secret / Don't save (an ask for a secret) | Salvar segredo / Não salvar | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | redefinição salva | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets | Segredos | The Settings section's name. |
+| Secrets approvals (the phone's Settings row) | Aprovações de Segredos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its crewmate. |
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
 | session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
@@ -223,6 +227,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | the record (a task's record) | o registro, registro da tarefa | |
 | Theme: Device / Dark / Light | Tema: Dispositivo / Escuro / Claro |  |
 | this computer | este computador | |
+| This phone, This iPad (the phone's Settings side) | Este celular; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | conversa | "conversa do cartão". |
 | token, credential (avoided) | login, chave | "tokens" stays only where it means billed model text. |
 | turn (one answer a model serves) | turno | “atender este turno”. |

@@ -6,6 +6,7 @@ import androidx.test.uiautomator.By
 import com.getinfinitary.app.CardAlertStore
 import com.getinfinitary.app.CardAlerts
 import com.getinfinitary.app.PhoneApp
+import com.getinfinitary.kit.PhoneMessages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -75,9 +76,13 @@ class PushJourney : AlertJourney() {
         assertEquals(registered.getJSONArray("keys").getString(0), sha256(kept.computers.single().key).take(16))
 
         tap(By.res("settings-button"))
+        showThisPhoneSide()
+        // This phone's Notifications row says its short state; its page holds the whole line.
+        settingsReveal(By.res("settings-notifications").hasDescendant(By.text(PhoneMessages.`phoneSettingsStateOn`())), "Notifications reads On").click()
         val state = settingsReveal(By.res("push-state"), "Settings' Notifications line")
         assertTrue(state.text, state.text.startsWith("On."))
         picture("push-settings-on")
+        tap(By.res("settings-back"))
         back()
 
         // In front with this computer in reach, Home shows a new card itself, and its push posts no alert.

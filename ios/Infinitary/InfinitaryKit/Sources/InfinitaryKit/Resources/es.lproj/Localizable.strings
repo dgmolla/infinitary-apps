@@ -3520,6 +3520,7 @@
 "phoneSessionRequestRefused" = "Tu computadora rechazó esta solicitud.";
 "phoneSessionUpdateComputer" = "Actualiza Infinitary en tu computadora para hacer cambios.";
 "phoneSessionUpdatePhone" = "Actualiza Infinitary en este teléfono para hacer cambios.";
+"phoneSettingsAbout" = "Acerca de";
 "phoneSettingsAppStore" = "Infinitary en el App Store";
 "phoneSettingsAppearance" = "Apariencia";
 "phoneSettingsApprovalCode" = "Código %1$@";
@@ -3540,10 +3541,8 @@
 "phoneSettingsConversationStays" = "La conversación se queda en tu computadora.";
 "phoneSettingsCrewGrouping" = "Agrupar la animación de la tripulación por proyecto";
 "phoneSettingsCrewGroupingScope" = "En la animación de la tripulación, los tripulantes de cada proyecto orbitan juntos, sea cual sea la computadora que los ejecuta. Se ajusta en %1$@, así que sus ventanas también lo siguen.";
-"phoneSettingsDevices" = "Dispositivos";
 "phoneSettingsFoldSplit" = "Dividir en el pliegue";
 "phoneSettingsFoldSplitScope" = "Abierto como un libro, este teléfono muestra Tareas y Actividad a un lado del pliegue e Inicio al otro. Desactívalo para que se organice como un iPad.";
-"phoneSettingsGeneral" = "General";
 "phoneSettingsGoogleSignedIn" = "Sesión iniciada";
 "phoneSettingsGoogleSignedOut" = "Sin sesión iniciada";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3563,6 +3562,11 @@
 "phoneSettingsPrivacy" = "Política de privacidad";
 "phoneSettingsSecretsApprovals" = "Aprobaciones de Secretos";
 "phoneSettingsSetUpAgain" = "Volver a configurar aprobaciones";
+"phoneSettingsSideFirstMate" = "Primer oficial";
+"phoneSettingsSides" = "De quién es la configuración";
+"phoneSettingsStateConfirm" = "Confirma en %1$@";
+"phoneSettingsStateOff" = "Desactivado";
+"phoneSettingsStateOn" = "Activado";
 "phoneSettingsSwipeToDecide" = "Deslizar para decidir";
 "phoneSettingsSwipeToDecideScope" = "Desliza una tarjeta hacia su opción principal para elegirla y hacia el otro lado para sus otras opciones. Solo se aplica en este %1$@.";
 "phoneSettingsTextSize" = "Tamaño del texto";
@@ -5097,8 +5101,7 @@
 "settingsDevicesTailscaleOnPlace" = "Tailscale en %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "En otra red de Tailscale, %3$@. Desde otra red, %1$@ no puede llegar a %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "En Tailscale dentro de Infinitary.";
-"settingsDevicesTailscalePhoneTurnOn" = "Actívalo en Infinitary en %1$@, en Configuración, Dispositivos.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "Actívalo en Infinitary en %1$@, en Configuración, Tu computadora.";
+"settingsDevicesTailscalePhoneTurnOn" = "Actívalo en Infinitary en %1$@, en la página de %2$@ en Configuración.";
 "settingsDevicesTailscaleSignIn" = "Iniciar sesión en Tailscale";
 "settingsDevicesTailscaleSignOut" = "Cerrar sesión";
 "settingsDevicesTailscaleStarting" = "Iniciando Tailscale…";

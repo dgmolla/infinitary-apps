@@ -29,7 +29,7 @@ source:
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "7070093998fca668"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
@@ -292,7 +292,7 @@ Deine anderen Computer und dein Telefon finden ihn dort von selbst, ohne neuen L
 Eine Karte dort fragt nach jeder Anmeldung, die fehlt, und du fügst deine Geheimnisse erneut hinzu, außer er hat sie behalten.
 
 Dein Telefon kann einen Computer ebenfalls bitten zu übernehmen.
-Solange dein Computer außer Reichweite ist, tipp auf die Zeile unter der oberen Leiste des Telefons, die das sagt, oder öffne die Einstellungen des Telefons und tipp auf **Dein Computer**.
+Solange dein Computer außer Reichweite ist, tipp auf die Zeile unter der oberen Leiste des Telefons, die das sagt, oder öffne die Einstellungen des Telefons und tipp auf den Namen deines Computers.
 Dort steht **Übernehmen** für jeden Computer, der deinen ersten Offizier ausführen kann, und danach wirst du nach Face ID oder deinem Code gefragt.
 
 ### Wenn der verlorene Computer zurückkommt {#if-the-lost-computer-comes-back}

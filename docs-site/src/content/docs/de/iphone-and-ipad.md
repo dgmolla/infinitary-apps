@@ -7,9 +7,9 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#look-around-a-sample":
-    "713dc2a4a62d330a"
+    "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
-    "9d8c6a349f2d62d9"
+    "3a759e701433a8cc"
   "#what-it-shows":
     "d1dac04ffb8c65a6"
   "#swipe-to-decide":
@@ -31,13 +31,13 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "7ff5290fa5aced0a"
+    "844d7e3186ea912d"
   "#when-your-computer-is-out-of-reach":
-    "9b71f597f9a4f53e"
+    "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
-    "92123e0341046ac6"
+    "12d0371968b9a16a"
   "#leave-or-remove":
-    "059e1311ef9c76b1"
+    "3c0511c00174cc33"
 title: iPhone und iPad
 description: Hol dir Infinitary für iPhone und iPad im App Store und verbinde dich dann mit deinem Computer, um Karten zu lesen und Nachrichten zu senden.
 ---
@@ -81,16 +81,16 @@ Verbinde dich nur mit deinem eigenen Computer.
 Wenn du noch keinen Computer zum Verbinden hast, tipp unter den drei Wegen auf **Ein Beispiel ansehen**.
 Es öffnet einen erfundenen Computer mit ein paar Karten, Aufgaben und Aktivität, damit du eine Karte beantworten und eine Nachricht senden kannst.
 Alles bleibt auf deinem Telefon, und eine Nachricht bekommt eine Antwort, die das sagt.
-Zurück geht es mit **Beispiel verlassen** unter der oberen Leiste oder unter Einstellungen → **Dein Computer**.
+Zurück geht es mit **Beispiel verlassen** unter der oberen Leiste oder in den Einstellungen in der eigenen Zeile des Beispiels.
 Der erste Bildschirm verlinkt außerdem **Infinitary für deinen Computer laden**, denn die App arbeitet mit Infinitary auf deinem Computer.
 
 ## Mehr als ein Computer {#more-than-one-computer}
 
 Dein Telefon kann mehr als einen Computer behalten, etwa einen zu Hause und einen bei der Arbeit, und zeigt jeweils einen.
-Um einen weiteren hinzuzufügen, öffne die Einstellungen des Telefons, tipp auf **Dein Computer** und wähl **Weiteren Computer hinzufügen**, dann scann seinen Code, füg seinen Link ein oder verbinde dich über seine Adresse.
+Um einen weiteren hinzuzufügen, öffne die Einstellungen des Telefons, tipp auf den Namen deines Computers und wähl **Weiteren Computer hinzufügen**, dann scann seinen Code, füg seinen Link ein oder verbinde dich über seine Adresse.
 Der Computer, den du gerade angezeigt hast, bleibt behalten.
 
-**Dein Computer**, die erste Zeile in den Einstellungen des Telefons, nennt den angezeigten Computer, listet deine anderen Computer auf und markiert jeden, der von deinem jetzigen Ort aus antwortet, etwa wenn dein Telefon im Netzwerk oder im privaten Netzwerk dieses Computers ist.
+Die Zeile deines Computers, die erste in den Einstellungen des Telefons, nennt den angezeigten Computer und öffnet eine Liste deiner anderen Computer, die jeden markiert, der von deinem jetzigen Ort aus antwortet, etwa wenn dein Telefon im Netzwerk oder im privaten Netzwerk dieses Computers ist.
 Tipp auf einen oder drück mit einer Tastatur Return darauf, um ihn anzuzeigen.
 Das Telefon wechselt nie von selbst: Es bleibt bei deiner Wahl, bis du einen anderen wählst.
 
@@ -208,7 +208,10 @@ Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
 
 ## Einstellungen auf dem Telefon {#settings-on-the-phone}
 
-Die Einstellungen des Telefons zeigen die **Projekte**, die **Intelligenz**, die **Leitfäden**, die **Nutzung** und die **Automatisierung** deines Computers, in den eigenen Worten deines Computers.
+Die Einstellungen des Telefons haben zwei Seiten, oben gewählt.
+**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung** und **Integrationen**, in den eigenen Worten deines Computers.
+Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt Infinitary auf diesem Computer und enthält **Tailscale in dieser App**.
+**Dieses Telefon** (**Dieses iPad** auf einem iPad) enthält die Einstellungen des Geräts selbst: **Mitteilungen**, **Erscheinungsbild**, **Geheimnisfreigaben** und **Über**, mit der Version der App und unserer Datenschutzerklärung.
 Wenn auf deinem Computer ein Update bereitsteht, kann das Telefon es starten, nachdem es dich vorher gefragt hat.
 Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -217,7 +220,7 @@ Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/#your-other
 Das Telefon braucht deinen Computer wach und mit geöffnetem Infinitary.
 Wenn es ihn nicht erreicht, sagt es: „Dein Computer ist außer Reichweite. Prüfe, ob Infinitary geöffnet ist und beide Geräte im selben Netzwerk sind.“
 
-Wenn dein Computer jetzt unter einer anderen Adresse antwortet, etwa nachdem dein erster Offizier umgezogen ist, öffne die Einstellungen des Telefons, tipp auf **Dein Computer** und nutze **unter einer anderen Adresse erreichen**: Gib die Adresse ein und tipp auf **Ausprobieren**.
+Wenn dein Computer jetzt unter einer anderen Adresse antwortet, etwa nachdem dein erster Offizier umgezogen ist, öffne die Einstellungen des Telefons, tipp auf den Namen deines Computers und nutze **unter einer anderen Adresse erreichen**: Gib die Adresse ein und tipp auf **Ausprobieren**.
 Das Telefon behält die Adresse nur, wenn dein Computer dort mit seinem eigenen Schlüssel antwortet, und verbindet sich dann dort.
 Bevor dein erster Offizier auf einen anderen Computer umzieht, prüft auch dein Telefon, ob es diesen Computer erreicht, wie deine anderen Geräte.
 
@@ -229,12 +232,12 @@ Jeder Computer sendet sie weiter, während du einen anderen anzeigst: Dein Telef
 
 ## Tailscale in dieser App {#tailscale-in-this-app}
 
-Wenn dein iPhone oder iPad bereits eine andere VPN-App nutzt, erlaubt iOS immer nur eine aktive VPN-App gleichzeitig. Öffne **Einstellungen → Geräte** in Infinitary und aktiviere **Tailscale in dieser App** (standardmäßig aus), um deinem Tailscale-Netzwerk direkt in Infinitary beizutreten — ohne installierte Tailscale-App und ohne den VPN-Platz von iOS zu belegen. Schlägt der erste Beitritt per Link fehl, bevor dein Computer antwortet, und enthält der Link eine Tailscale-Adresse, während Tailscale aus ist, bietet die Fehlermeldung **Tailscale in dieser App einschalten**, damit du dich anmelden und den Link erneut versuchen kannst, sobald Tailscale läuft.
+Wenn dein iPhone oder iPad bereits eine andere VPN-App nutzt, erlaubt iOS immer nur eine aktive VPN-App gleichzeitig. Öffne die Einstellungen in Infinitary, tipp auf den Namen deines Computers und aktiviere **Tailscale in dieser App** (standardmäßig aus), um deinem Tailscale-Netzwerk direkt in Infinitary beizutreten — ohne installierte Tailscale-App und ohne den VPN-Platz von iOS zu belegen. Schlägt der erste Beitritt per Link fehl, bevor dein Computer antwortet, und enthält der Link eine Tailscale-Adresse, während Tailscale aus ist, bietet die Fehlermeldung **Tailscale in dieser App einschalten**, damit du dich anmelden und den Link erneut versuchen kannst, sobald Tailscale läuft.
 
 Melde dich auf der Tailscale-Seite im In-App-Browser an; ein kostenloses Tailscale-Konto ist erforderlich, und Infinitary tritt als `infinitary-` plus Gerätename bei deaktiviertem Tailscale-Protokoll-Upload bei; der Koordinationsserver von Tailscale erfährt dennoch Gerätenamen, Adressen und Online-Zeiten. Infinitary versucht zuerst die gespeicherten Direktadressen deines Computers und startet die Tailscale-Adresse 1,5 Sekunden später in derselben Runde, sodass die erste offene Verbindung gewinnt, und kehrt beim nächsten Wiederverbinden wieder zu Direkt zuerst zurück. Kurzbefehle, mehrere Computer und der Beitritt per Link funktionieren darüber; **Übernehmen** bleibt direkt. Bei dieser Verbindung zeigt die Erreichbarkeitszeile **Live über Tailscale**, und ein abgelaufener Schlüssel zeigt **Erneut anmelden**.
 ## Verlassen oder entfernen {#leave-or-remove}
 
-Um deinen Computer nicht mehr anzuzeigen, öffne die Einstellungen des Telefons, tipp auf **Dein Computer** und wähl **Verlassen** mit dem Namen deines Computers.
+Um deinen Computer nicht mehr anzuzeigen, öffne die Einstellungen des Telefons, tipp auf den Namen deines Computers und wähl **Verlassen** mit dem Namen deines Computers.
 Das Telefon vergisst diesen Computer und seine Mitteilungen und hinterlässt ihm eine versiegelte Nachricht, damit er innerhalb eines Tages aufhört, sie zu senden, auch wenn er außer Reichweite ist.
 Wenn er außer Reichweite ist, macht **Vergessen** dasselbe nur auf dem Telefon.
 Deine anderen behaltenen Computer bleiben: Der zuletzt angezeigte erscheint als Nächstes, und wenn keiner übrig ist, begrüßt dich das Telefon wie beim ersten Mal.

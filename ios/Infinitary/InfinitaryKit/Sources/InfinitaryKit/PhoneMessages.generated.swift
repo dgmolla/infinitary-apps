@@ -3667,6 +3667,7 @@ public enum PhoneMessages {
     public static func `phoneSessionRequestRefused`() -> String { PhoneWords.format("phoneSessionRequestRefused", []) }
     public static func `phoneSessionUpdateComputer`() -> String { PhoneWords.format("phoneSessionUpdateComputer", []) }
     public static func `phoneSessionUpdatePhone`() -> String { PhoneWords.format("phoneSessionUpdatePhone", []) }
+    public static func `phoneSettingsAbout`() -> String { PhoneWords.format("phoneSettingsAbout", []) }
     public static func `phoneSettingsAppStore`() -> String { PhoneWords.format("phoneSettingsAppStore", []) }
     public static func `phoneSettingsAppearance`() -> String { PhoneWords.format("phoneSettingsAppearance", []) }
     public static func `phoneSettingsApprovalCode`(`code`: String) -> String { PhoneWords.format("phoneSettingsApprovalCode", [`code`]) }
@@ -3687,10 +3688,8 @@ public enum PhoneMessages {
     public static func `phoneSettingsConversationStays`() -> String { PhoneWords.format("phoneSettingsConversationStays", []) }
     public static func `phoneSettingsCrewGrouping`() -> String { PhoneWords.format("phoneSettingsCrewGrouping", []) }
     public static func `phoneSettingsCrewGroupingScope`(`computer`: String) -> String { PhoneWords.format("phoneSettingsCrewGroupingScope", [`computer`]) }
-    public static func `phoneSettingsDevices`() -> String { PhoneWords.format("phoneSettingsDevices", []) }
     public static func `phoneSettingsFoldSplit`() -> String { PhoneWords.format("phoneSettingsFoldSplit", []) }
     public static func `phoneSettingsFoldSplitScope`() -> String { PhoneWords.format("phoneSettingsFoldSplitScope", []) }
-    public static func `phoneSettingsGeneral`() -> String { PhoneWords.format("phoneSettingsGeneral", []) }
     public static func `phoneSettingsGoogleSignedIn`() -> String { PhoneWords.format("phoneSettingsGoogleSignedIn", []) }
     public static func `phoneSettingsGoogleSignedOut`() -> String { PhoneWords.format("phoneSettingsGoogleSignedOut", []) }
     public static func `phoneSettingsGoogleSummary`(`account`: String) -> String { PhoneWords.format("phoneSettingsGoogleSummary", [`account`]) }
@@ -3698,6 +3697,7 @@ public enum PhoneMessages {
     public static func `phoneSettingsLanguageFollowsAndroid`(`computer`: String) -> String { PhoneWords.format("phoneSettingsLanguageFollowsAndroid", [`computer`]) }
     public static func `phoneSettingsLanguageOpen`() -> String { PhoneWords.format("phoneSettingsLanguageOpen", []) }
     public static func `phoneSettingsLanguageScope`(`computer`: String, `device`: String) -> String { PhoneWords.format("phoneSettingsLanguageScope", [`computer`, `device`]) }
+    public static func `phoneSettingsMoreComputers`(`count`: Int, `reach`: String) -> String { PhoneWords.format("phoneSettingsMoreComputers", [`count`, `reach`]) }
     public static func `phoneSettingsNotifications`() -> String { PhoneWords.format("phoneSettingsNotifications", []) }
     public static func `phoneSettingsNotificationsNeedPlay`(`device`: String) -> String { PhoneWords.format("phoneSettingsNotificationsNeedPlay", [`device`]) }
     public static func `phoneSettingsNotificationsNotAsked`(`computer`: String) -> String { PhoneWords.format("phoneSettingsNotificationsNotAsked", [`computer`]) }
@@ -3710,6 +3710,11 @@ public enum PhoneMessages {
     public static func `phoneSettingsPrivacy`() -> String { PhoneWords.format("phoneSettingsPrivacy", []) }
     public static func `phoneSettingsSecretsApprovals`() -> String { PhoneWords.format("phoneSettingsSecretsApprovals", []) }
     public static func `phoneSettingsSetUpAgain`() -> String { PhoneWords.format("phoneSettingsSetUpAgain", []) }
+    public static func `phoneSettingsSideFirstMate`() -> String { PhoneWords.format("phoneSettingsSideFirstMate", []) }
+    public static func `phoneSettingsSides`() -> String { PhoneWords.format("phoneSettingsSides", []) }
+    public static func `phoneSettingsStateConfirm`(`computer`: String) -> String { PhoneWords.format("phoneSettingsStateConfirm", [`computer`]) }
+    public static func `phoneSettingsStateOff`() -> String { PhoneWords.format("phoneSettingsStateOff", []) }
+    public static func `phoneSettingsStateOn`() -> String { PhoneWords.format("phoneSettingsStateOn", []) }
     public static func `phoneSettingsSwipeToDecide`() -> String { PhoneWords.format("phoneSettingsSwipeToDecide", []) }
     public static func `phoneSettingsSwipeToDecideScope`(`device`: String) -> String { PhoneWords.format("phoneSettingsSwipeToDecideScope", [`device`]) }
     public static func `phoneSettingsTextSize`() -> String { PhoneWords.format("phoneSettingsTextSize", []) }
@@ -5307,8 +5312,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesTailscaleOnPlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOnPlace", [`place`]) }
     public static func `settingsDevicesTailscaleOtherTailnet`(`device`: String, `home`: String, `tailnet`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOtherTailnet", [`device`, `home`, `tailnet`]) }
     public static func `settingsDevicesTailscalePhoneInApp`() -> String { PhoneWords.format("settingsDevicesTailscalePhoneInApp", []) }
-    public static func `settingsDevicesTailscalePhoneTurnOn`(`device`: String) -> String { PhoneWords.format("settingsDevicesTailscalePhoneTurnOn", [`device`]) }
-    public static func `settingsDevicesTailscalePhoneTurnOnAndroid`(`device`: String) -> String { PhoneWords.format("settingsDevicesTailscalePhoneTurnOnAndroid", [`device`]) }
+    public static func `settingsDevicesTailscalePhoneTurnOn`(`device`: String, `home`: String) -> String { PhoneWords.format("settingsDevicesTailscalePhoneTurnOn", [`device`, `home`]) }
     public static func `settingsDevicesTailscaleSignIn`() -> String { PhoneWords.format("settingsDevicesTailscaleSignIn", []) }
     public static func `settingsDevicesTailscaleSignOut`() -> String { PhoneWords.format("settingsDevicesTailscaleSignOut", []) }
     public static func `settingsDevicesTailscaleStarting`() -> String { PhoneWords.format("settingsDevicesTailscaleStarting", []) }
@@ -11333,6 +11337,7 @@ extension PhoneWords {
         "phoneSessionRequestRefused": [],
         "phoneSessionUpdateComputer": [],
         "phoneSessionUpdatePhone": [],
+        "phoneSettingsAbout": [],
         "phoneSettingsAppStore": [],
         "phoneSettingsAppearance": [],
         "phoneSettingsApprovalCode": ["code"],
@@ -11353,10 +11358,8 @@ extension PhoneWords {
         "phoneSettingsConversationStays": [],
         "phoneSettingsCrewGrouping": [],
         "phoneSettingsCrewGroupingScope": ["computer"],
-        "phoneSettingsDevices": [],
         "phoneSettingsFoldSplit": [],
         "phoneSettingsFoldSplitScope": [],
-        "phoneSettingsGeneral": [],
         "phoneSettingsGoogleSignedIn": [],
         "phoneSettingsGoogleSignedOut": [],
         "phoneSettingsGoogleSummary": ["account"],
@@ -11364,6 +11367,7 @@ extension PhoneWords {
         "phoneSettingsLanguageFollowsAndroid": ["computer"],
         "phoneSettingsLanguageOpen": [],
         "phoneSettingsLanguageScope": ["computer", "device"],
+        "phoneSettingsMoreComputers": ["count", "reach"],
         "phoneSettingsNotifications": [],
         "phoneSettingsNotificationsNeedPlay": ["device"],
         "phoneSettingsNotificationsNotAsked": ["computer"],
@@ -11376,6 +11380,11 @@ extension PhoneWords {
         "phoneSettingsPrivacy": [],
         "phoneSettingsSecretsApprovals": [],
         "phoneSettingsSetUpAgain": [],
+        "phoneSettingsSideFirstMate": [],
+        "phoneSettingsSides": [],
+        "phoneSettingsStateConfirm": ["computer"],
+        "phoneSettingsStateOff": [],
+        "phoneSettingsStateOn": [],
         "phoneSettingsSwipeToDecide": [],
         "phoneSettingsSwipeToDecideScope": ["device"],
         "phoneSettingsTextSize": [],
@@ -12973,8 +12982,7 @@ extension PhoneWords {
         "settingsDevicesTailscaleOnPlace": ["place"],
         "settingsDevicesTailscaleOtherTailnet": ["device", "home", "tailnet"],
         "settingsDevicesTailscalePhoneInApp": [],
-        "settingsDevicesTailscalePhoneTurnOn": ["device"],
-        "settingsDevicesTailscalePhoneTurnOnAndroid": ["device"],
+        "settingsDevicesTailscalePhoneTurnOn": ["device", "home"],
         "settingsDevicesTailscaleSignIn": [],
         "settingsDevicesTailscaleSignOut": [],
         "settingsDevicesTailscaleStarting": [],
@@ -15477,6 +15485,7 @@ extension PhoneWords {
         "phoneSceneProgramParts": "count",
         "phoneSecretsGiveRows": "count",
         "phoneSecretsGiveTask": "count",
+        "phoneSettingsMoreComputers": "count",
         "phoneShortcutMoreCards": "count",
         "phoneShortcutWaiting": "count",
         "phoneShortcutWorking": "count",

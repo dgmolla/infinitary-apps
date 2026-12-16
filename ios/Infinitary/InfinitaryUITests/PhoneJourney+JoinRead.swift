@@ -58,12 +58,22 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["reached-address"].label.hasPrefix("127.0.0.1:"), "Your computer names the route reached, not the saved preference")
         XCTAssertTrue(app.buttons["leave"].exists)
         XCTAssertTrue(app.buttons["add-computer"].exists)
-        // Back from Your computer lands on Settings' list, where it is the first row and names the computer and its reach.
+        // INF-14041: under the computers, what this phone may do there and Tailscale in this app, which Devices held.
+        XCTAssertTrue(app.staticTexts["this-phone-capability"].exists, app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Conversation stays on your computer."].exists, app.debugDescription)
+        XCTAssertTrue(app.descendants(matching: .any)["tailscale-section"].exists, app.debugDescription)
+        // Back from Your computer lands on Settings' list at its First mate side, where the computer is the first row
+        // and names the computer and its reach.
         try await settingsBack()
+        let sides = phoneSettingsSides
+        let firstMate = sides.buttons["First mate"], thisDevice = sides.buttons[UIDevice.current.userInterfaceIdiom == .pad ? "This iPad" : "This phone"]
+        XCTAssertTrue(firstMate.exists && thisDevice.exists, "The switch names First mate and this device: \(app.debugDescription)")
+        XCTAssertTrue(firstMate.isSelected, "Settings shows the First mate side")
         let computerRow = app.buttons["phone-settings-computer"]
         XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(app.staticTexts["Test Mac mini · Live"].exists, "The row names the computer shown and its reach: \(app.debugDescription)")
-        XCTAssertLessThan(computerRow.frame.maxY, app.buttons["phone-settings-general"].frame.minY, "Your computer is the list's first row")
+        XCTAssertTrue(computerRow.staticTexts["Test Mac mini"].exists, "The row names the computer shown: \(app.debugDescription)")
+        XCTAssertTrue(computerRow.staticTexts["Live"].exists, "The row names its reach: \(app.debugDescription)")
+        XCTAssertLessThan(sides.frame.maxY, computerRow.frame.minY, "The switch sits above the computer's row")
         try await appearances("phone-settings-list", showing: computerRow)
         closeComputerDetails()
         // INF-1062, the captain's pick: Settings at the bar's left is this phone's own sheet, with no Leave in it.
@@ -72,53 +82,65 @@ extension PhoneJourney {
         // Accepted phone Settings plan: the same section list on iPhone and iPad, with keyboard reach to each page.
         // Real data: this part's joined disposable home, the built version and this install's saved Theme.
         // Completion: each destination's content, Back restoring the list, and Done closing the sheet.
-        let general = app.buttons["phone-settings-general"]
-        let appearance = app.buttons["phone-settings-appearance"]
         let integrations = app.buttons["phone-settings-integrations"]
-        let devicesSection = app.buttons["phone-settings-devices"]
-        XCTAssertTrue(general.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
         // INF-3454: Integrations joins the list once the computer answers its connections, in the desktop's place.
         XCTAssertTrue(integrations.waitForPresence(timeout: 20), app.debugDescription)
         // INF-3563: the five sections the computer answers join the list together. INF-4241: their order, each in the
         // desktop's place, is the settings-pages part's to read (testSettingsPages); the keys below need them listed.
         let computerSections = ["projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
         for row in computerSections { XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription) }
-        XCTAssertFalse(app.staticTexts["app-version"].exists, "Version content lives on General, not the list")
+        // INF-14041: General and Devices are gone, and this phone's own pages wait on the other side.
+        for gone in ["general", "devices", "appearance", "about"] {
+            XCTAssertFalse(app.buttons["phone-settings-\(gone)"].exists, "No \(gone) row on the First mate side: \(app.debugDescription)")
+        }
+        XCTAssertFalse(app.staticTexts["app-version"].exists, "Version content lives on About, not the list")
         XCTAssertFalse(phoneThemeTiles.exists)
         XCTAssertFalse(app.buttons["leave"].exists, "Leave stays on Your computer's page, not the list")
         // The list starts on its first row, Your computer. As PhoneKeys owns, Xcode emits the physical Return for LF,
         // not CR. Unmodified keys have no BackBoard registration; send each physical key once and prove its result.
-        waitForSteadyTarget(app.buttons["phone-settings-computer"])
+        waitForSteadyTarget(computerRow)
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.buttons["add-computer"].waitForPresence(timeout: 10), app.debugDescription)
         try await settingsBack()
-        waitForSteadyTarget(general)
-        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        waitForSteadyTarget(integrations)
+        // Down passes the five sections the computer answers (the settings-pages part opens them) to Integrations.
+        for _ in 0..<(computerSections.count + 1) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+        app.typeKey("\n", modifierFlags: [])
+        XCTAssertTrue(app.descendants(matching: .any)["google-section"].waitForPresence(timeout: 10), app.debugDescription)
+        try await settingsBack()
+        // The right arrow shows This phone, ringing its first row; the left arrow comes back to First mate.
+        let about = app.buttons["phone-settings-about"], appearance = app.buttons["phone-settings-appearance"]
+        waitForSteadyTarget(integrations)
+        app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
+        XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(thisDevice.isSelected, "The right arrow shows this device's side")
+        XCTAssertFalse(integrations.exists, "The First mate side's rows leave with it")
+        try await appearances("phone-settings-this-phone", showing: about)
+        app.typeKey(XCUIKeyboardKey.leftArrow.rawValue, modifierFlags: [])
+        XCTAssertTrue(integrations.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(firstMate.isSelected, "The left arrow shows the First mate side again")
+        app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
+        XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
+        // About is this side's last row: Down as many times as the side has rows rests there, whichever rows show.
+        let phoneRows = ["notifications", "appearance", "approvals", "about"].filter { app.buttons["phone-settings-\($0)"].exists }
+        for _ in 1..<phoneRows.count { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["app-version"].label.hasPrefix("Version "), app.staticTexts["app-version"].label)
+        XCTAssertTrue(app.links["privacy-policy"].exists && app.links["app-store"].exists, app.debugDescription)
         try await settingsBack()
+        // Back from About shows the This phone side it came from; Up from About rings Appearance, the row above
+        // Secrets approvals when the computer offers them.
+        XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
         waitForSteadyTarget(appearance)
-        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        let aboveAbout = phoneRows.firstIndex(of: "about")! - phoneRows.firstIndex(of: "appearance")!
+        for _ in 0..<aboveAbout { app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: []) }
         app.typeKey("\n", modifierFlags: [])
         try await phoneTheme()
         try await phoneFoldSplit()
         try await settingsBack()
         XCTAssertTrue(app.staticTexts["Theme: Device"].exists, "The list reads the current saved choice")
-        // INF-4241: the list's Google line is the google part's to read (testGoogleSignInAndOut).
-        waitForSteadyTarget(integrations)
-        // Down passes the five sections the computer answers (the settings-pages part opens them) to Integrations.
-        for _ in 0...computerSections.count { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
-        app.typeKey("\n", modifierFlags: [])
-        XCTAssertTrue(app.descendants(matching: .any)["google-section"].waitForPresence(timeout: 10), app.debugDescription)
-        try await settingsBack()
-        waitForSteadyTarget(devicesSection)
-        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
-        app.typeKey("\n", modifierFlags: [])
-        let device = UIDevice.current.userInterfaceIdiom == .pad ? "This iPad" : "This phone"
-        XCTAssertTrue(app.staticTexts[device].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(app.staticTexts["Conversation stays on your computer."].exists)
-        XCTAssertFalse(phoneThemeTiles.exists)
         tapOnPhone(app.buttons["close-phone-settings"])
         XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10))
         let settings = app.buttons["phone-settings"]
@@ -234,7 +256,7 @@ extension PhoneJourney {
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
         waitForSteadyTarget(back)
         try await pressPhoneKey("[", modifiers: .command, in: app)
-        XCTAssertTrue(app.buttons["phone-settings-general"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(phoneSettingsSides.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(back.waitForAbsence(timeout: 10), "Back leaves the destination once its navigation transition finishes")
     }
 
@@ -263,8 +285,10 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["Your phone is reading your Mac"].waitForPresence(timeout: 10), app.debugDescription)
         try drawn("phone-theme-dark-relaunched", dark: true)
         try await pressPhoneKey(",", modifiers: .command, in: app)
+        XCTAssertTrue(phoneSettingsSides.waitForPresence(timeout: 10), "Command-Comma opens the list after relaunch")
+        showThisPhoneSide()
         let appearance = app.buttons["phone-settings-appearance"]
-        XCTAssertTrue(appearance.waitForPresence(timeout: 10), "Command-Comma opens the list after relaunch")
+        XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(theme.exists)
         tapOnPhone(appearance)
         XCTAssertTrue(theme.waitForPresence(timeout: 10), app.debugDescription)
@@ -416,6 +440,7 @@ extension PhoneJourney {
 
     func reopenAppearance() throws {
         tapOnPhone(app.buttons["phone-settings"])
+        showThisPhoneSide()
         let appearance = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearance)
@@ -479,6 +504,9 @@ extension PhoneJourney {
 
     private func openAppearanceByKeys() async throws {
         try await pressPhoneKey(",", modifiers: .command, in: app)
+        // INF-14041: the right arrow shows the This phone side, where Appearance is.
+        waitForSteadyTarget(app.buttons["phone-settings-computer"])
+        app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
         let appearance = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearance)

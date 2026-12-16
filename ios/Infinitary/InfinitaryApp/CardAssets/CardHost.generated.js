@@ -142111,67 +142111,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsDevicesTailscalePhoneTurnOn(input2) {
     const device = input2.device;
+    const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `شغّله في Infinitary على ${device}، ضمن الإعدادات، الأجهزة.`;
+        return `شغّله في Infinitary على ${device}، في صفحة ${home} ضمن الإعدادات.`;
       case "de":
-        return `Schalte es in Infinitary auf ${device} ein, unter Einstellungen, Geräte.`;
+        return `Schalte es in Infinitary auf ${device} ein, auf der Seite von ${home} unter Einstellungen.`;
       case "es":
-        return `Actívalo en Infinitary en ${device}, en Configuración, Dispositivos.`;
+        return `Actívalo en Infinitary en ${device}, en la página de ${home} en Configuración.`;
       case "fr":
-        return `Activez-le dans Infinitary sur ${device}, dans Réglages, Appareils.`;
+        return `Activez-le dans Infinitary sur ${device}, sur la page de ${home} dans Réglages.`;
       case "ja":
-        return `${device}のInfinitaryで、設定のデバイスからオンにしてください。`;
+        return `${device}のInfinitaryで、設定の${home}のページからオンにしてください。`;
       case "ko":
-        return `${device}의 Infinitary에서 설정, 기기에서 켜세요.`;
+        return `${device}의 Infinitary에서 설정의 ${home} 페이지에서 켜세요.`;
       case "pt-BR":
-        return `Ative no Infinitary em ${device}, em Ajustes, Dispositivos.`;
+        return `Ative no Infinitary em ${device}, na página de ${home} em Ajustes.`;
       case "ru":
-        return `Включите его в Infinitary на устройстве ${device}: Настройки, Устройства.`;
+        return `Включите его в Infinitary на устройстве ${device}: в Настройках откройте страницу «${home}».`;
       case "vi":
-        return `Hãy bật trong Infinitary trên ${device}, ở Cài đặt, Thiết bị.`;
+        return `Hãy bật trong Infinitary trên ${device}, ở trang ${home} trong Cài đặt.`;
       case "zh-Hans":
-        return `请在 ${device} 上的 Infinitary 中打开它：设置，设备。`;
+        return `请在 ${device} 上的 Infinitary 中打开它：设置里 ${home} 的页面。`;
       case "zh-Hant":
-        return `請在 ${device} 上的 Infinitary 中開啟它：設定，裝置。`;
+        return `請在 ${device} 上的 Infinitary 中開啟它：設定裡 ${home} 的頁面。`;
       case "en-XA":
-        return `[Ţûŕñ îţ öñ îñ Îñƒîñîţáŕý öñ ${device}, ûñðéŕ Šéţţîñĝš, Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ îţ öñ îñ Îñƒîñîţáŕý öñ ${device}, öñ ţĥé þáĝé ƒöŕ ${home} îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn it on in Infinitary on ‬${device}‮, under Settings, Devices.‬`;
+        return `‮Turn it on in Infinitary on ‬${device}‮, on the page for ‬${home}‮ in Settings.‬`;
     }
-    return `Turn it on in Infinitary on ${device}, under Settings, Devices.`;
-  }
-  function settingsDevicesTailscalePhoneTurnOnAndroid(input2) {
-    const device = input2.device;
-    switch (currentLanguage()) {
-      case "ar":
-        return `شغّله في Infinitary على ${device}، ضمن الإعدادات، حاسوبك.`;
-      case "de":
-        return `Schalte es in Infinitary auf ${device} ein, unter Einstellungen, Dein Computer.`;
-      case "es":
-        return `Actívalo en Infinitary en ${device}, en Configuración, Tu computadora.`;
-      case "fr":
-        return `Activez-le dans Infinitary sur ${device}, dans Réglages, Votre ordinateur.`;
-      case "ja":
-        return `${device}のInfinitaryで、設定のコンピューターからオンにしてください。`;
-      case "ko":
-        return `${device}의 Infinitary에서 설정, 내 컴퓨터에서 켜세요.`;
-      case "pt-BR":
-        return `Ative no Infinitary em ${device}, em Ajustes, Seu computador.`;
-      case "ru":
-        return `Включите его в Infinitary на устройстве ${device}: Настройки, Ваш компьютер.`;
-      case "vi":
-        return `Hãy bật trong Infinitary trên ${device}, ở Cài đặt, Máy tính của bạn.`;
-      case "zh-Hans":
-        return `请在 ${device} 上的 Infinitary 中打开它：设置，你的电脑。`;
-      case "zh-Hant":
-        return `請在 ${device} 上的 Infinitary 中開啟它：設定，你的電腦。`;
-      case "en-XA":
-        return `[Ţûŕñ îţ öñ îñ Îñƒîñîţáŕý öñ ${device}, ûñðéŕ Šéţţîñĝš, Ýöûŕ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Turn it on in Infinitary on ‬${device}‮, under Settings, Your computer.‬`;
-    }
-    return `Turn it on in Infinitary on ${device}, under Settings, Your computer.`;
+    return `Turn it on in Infinitary on ${device}, on the page for ${home} in Settings.`;
   }
   function settingsDevicesTailscaleSignIn() {
     switch (currentLanguage()) {
@@ -224576,7 +224545,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesTailscaleOtherTailnet,
     settingsDevicesTailscalePhoneInApp,
     settingsDevicesTailscalePhoneTurnOn,
-    settingsDevicesTailscalePhoneTurnOnAndroid,
     settingsDevicesTailscaleSignIn,
     settingsDevicesTailscaleSignOut,
     settingsDevicesTailscaleStarting,
@@ -230919,8 +230887,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesTailscaleOnPlace": ["place"],
     "settingsDevicesTailscaleOtherTailnet": ["device", "home", "tailnet"],
     "settingsDevicesTailscalePhoneInApp": [],
-    "settingsDevicesTailscalePhoneTurnOn": ["device"],
-    "settingsDevicesTailscalePhoneTurnOnAndroid": ["device"],
+    "settingsDevicesTailscalePhoneTurnOn": ["device", "home"],
     "settingsDevicesTailscaleSignIn": [],
     "settingsDevicesTailscaleSignOut": [],
     "settingsDevicesTailscaleStarting": [],

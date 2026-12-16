@@ -7,17 +7,18 @@ import Foundation
 /// (`PanelPoint.openSettings` in src/shared/personal/contracts.ts).
 public struct PhoneSettingsPlace: Equatable, Sendable {
     /// The phone's Settings sections, by the raw value the sheet's own sections carry.
-    public enum Section: String, Sendable { case general, appearance, projects, intelligence, runbooks, usage, automation, integrations, devices }
+    public enum Section: String, Sendable { case computer, about, appearance, projects, intelligence, runbooks, usage, automation, integrations }
     public enum Detail: Equatable, Sendable { case rule(String), project(String) }
 
     public let section: Section
     public let detail: Detail?
 
     /// The desktop's id for each section the phone has (`SETTINGS_SECTION_NAMES` in src/shared/showActions.ts): every
-    /// one is the phone's own name but Intelligence, which the desktop registers as `subscriptions`.
+    /// one is the phone's own name but three. The desktop registers Intelligence as `subscriptions`; its General holds
+    /// the version the phone keeps in About, and its Devices the computers the phone lists on the computer's own page.
     private static let sections: [String: Section] = [
-        "general": .general, "appearance": .appearance, "projects": .projects, "subscriptions": .intelligence,
-        "runbooks": .runbooks, "usage": .usage, "automation": .automation, "integrations": .integrations, "devices": .devices,
+        "general": .about, "appearance": .appearance, "projects": .projects, "subscriptions": .intelligence,
+        "runbooks": .runbooks, "usage": .usage, "automation": .automation, "integrations": .integrations, "devices": .computer,
     ]
 
     /// The item that names a kept job in Automation (`KEPT_ITEM_PREFIX` in src/shared/keptJobs.ts); the phone lists no kept jobs.

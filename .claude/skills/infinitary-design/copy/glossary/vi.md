@@ -13,6 +13,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | a panel by <name> | bảng của <tên> | |
 | A phone (the item under Devices) | Một điện thoại | |
 | a stronger model | mô hình mạnh hơn | "Đã chuyển sang mô hình mạnh hơn". |
+| About (the phone's Settings row) | Giới thiệu | Under This phone; holds the app's version and the privacy policy. |
 | account | tài khoản | |
 | action (an integration's) | thao tác | "Các thao tác của {name}"; kept apart from "tác vụ" (task). |
 | administrative template (Windows) | mẫu quản trị | The Group Policy editor's own folder names (Administrative Templates, Computer Configuration, Enabled) stay in English, as most administrators see them. |
@@ -117,6 +118,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | idle (a count under Working) | đang nghỉ | The tasks under Working whose row mark is not the ember working mark. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | lượt tiếp nhận | A scheduled task that reads new issues and pull requests and drafts replies. |
+| Integrations | Tích hợp | The Settings section. |
 | Intelligence | Trí tuệ | |
 | issue (where the project lives) | vấn đề (issue) | Or "vấn đề" in plain UI; "issue" where GitHub's own term is clearer. |
 | join (the phone joins a computer) | tham gia | "Tham gia máy tính của bạn"; "In reach" is "Trong tầm với". |
@@ -148,6 +150,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | mount (a FUSE file system's, on Linux) | điểm gắn kết | |
 | Not now | Để sau | |
 | note (a comment pointed at part of a card) | ghi chú | The queued comment: "Chưa gửi", "Gửi {count} ghi chú". |
+| Notifications (the phone's Settings row) | Thông báo | Under This phone. |
 | offline, disconnected (never said) | ngoài tầm với | |
 | Only this time (secrets approval button) | Chỉ lần này | Gives the secret to one run. |
 | out of reach | ngoài tầm với | Never "ngoại tuyến" or "mất kết nối". |
@@ -215,6 +218,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Save secret / Don't save (an ask for a secret) | Lưu bí mật / Không lưu | The ask card's buttons. |
 | saved reset (a provider's, refills the allowance) | lượt đặt lại đã lưu | ChatGPT's saved resets for Codex. |
 | Secrets | Bí mật | The Settings section's name. |
+| Secrets approvals (the phone's Settings row) | Quyền duyệt Bí mật | Under This phone. |
 | send back (a change out of a batch) | gửi trả lại | "Gửi trả lại kèm lý do". |
 | server, address (a custom API's) | máy chủ, địa chỉ | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | cuộc trò chuyện | |
@@ -247,6 +251,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | the version (instead of SHA, hash or head) | phiên bản | Used for a commit or branch version (never "SHA", "hash" or "head"); shares the word with "revision (of a knowledge record)", so keep both senses clear from context. |
 | Theme: Device / Dark / Light | Chủ đề: Theo thiết bị / Tối / Sáng | Kept apart from Appearance ("Giao diện"). |
 | this computer | máy tính này | |
+| This phone, This iPad (the phone's Settings side) | Điện thoại này; iPad này | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | chuỗi trao đổi | "chuỗi trao đổi của thẻ". |
 | ticket (an outside work item) | phiếu | |
 | token (a custom API's sign-in token) | mã thông báo | "Lệnh lấy mã thông báo"; billable model tokens stay "token". |

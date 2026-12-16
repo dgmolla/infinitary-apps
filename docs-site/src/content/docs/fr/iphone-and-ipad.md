@@ -7,9 +7,9 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#look-around-a-sample":
-    "713dc2a4a62d330a"
+    "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
-    "9d8c6a349f2d62d9"
+    "3a759e701433a8cc"
   "#what-it-shows":
     "d1dac04ffb8c65a6"
   "#swipe-to-decide":
@@ -31,13 +31,13 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "7ff5290fa5aced0a"
+    "844d7e3186ea912d"
   "#when-your-computer-is-out-of-reach":
-    "9b71f597f9a4f53e"
+    "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
-    "92123e0341046ac6"
+    "12d0371968b9a16a"
   "#leave-or-remove":
-    "059e1311ef9c76b1"
+    "3c0511c00174cc33"
 title: iPhone et iPad
 description: Téléchargez Infinitary pour iPhone et iPad dans l’App Store, puis rejoignez votre ordinateur pour lire les cartes et envoyer des messages.
 ---
@@ -81,16 +81,16 @@ Ne rejoignez que votre propre ordinateur.
 Si vous n’avez pas encore d’ordinateur à rejoindre, touchez **Découvrir un exemple** sous les trois façons d’entrer.
 Il ouvre un ordinateur inventé avec quelques cartes, tâches et Activité, pour répondre à une carte et envoyer un message.
 Tout reste sur votre téléphone, et un message reçoit une réponse qui le dit.
-Pour revenir, touchez **Quitter l’exemple** sous la barre du haut, ou dans Réglages → **Votre ordinateur**.
+Pour revenir, touchez **Quitter l’exemple** sous la barre du haut, ou dans Réglages, sur la ligne propre à l’exemple.
 Le premier écran donne aussi le lien **Obtenir Infinitary pour votre ordinateur**, car l’app fonctionne avec Infinitary sur votre ordinateur.
 
 ## Plus d’un ordinateur {#more-than-one-computer}
 
 Votre téléphone peut garder plus d’un ordinateur, comme un à la maison et un au travail, et en affiche un à la fois.
-Pour en ajouter un autre, ouvrez Réglages sur le téléphone, touchez **Votre ordinateur** et choisissez **Ajouter un autre ordinateur**, puis scannez son code, collez son lien ou rejoignez-le par son adresse.
+Pour en ajouter un autre, ouvrez Réglages sur le téléphone, touchez le nom de votre ordinateur et choisissez **Ajouter un autre ordinateur**, puis scannez son code, collez son lien ou rejoignez-le par son adresse.
 L’ordinateur que vous affichiez reste gardé.
 
-**Votre ordinateur**, la première ligne de Réglages sur le téléphone, nomme l’ordinateur affiché, liste vos autres ordinateurs et marque chacun de ceux qui répondent depuis l’endroit où vous êtes, comme quand votre téléphone est sur le réseau ou le réseau privé de cet ordinateur.
+La ligne de votre ordinateur, la première de Réglages sur le téléphone, nomme l’ordinateur affiché et ouvre une liste de vos autres ordinateurs qui marque chacun de ceux qui répondent depuis l’endroit où vous êtes, comme quand votre téléphone est sur le réseau ou le réseau privé de cet ordinateur.
 Touchez-en un, ou appuyez sur Return dessus avec un clavier, pour l’afficher.
 Le téléphone ne change jamais de lui-même : il reste sur votre choix jusqu’à ce que vous en choisissiez un autre.
 
@@ -208,7 +208,10 @@ Aucune action ne répond à une carte ni ne change votre travail.
 
 ## Les réglages sur le téléphone {#settings-on-the-phone}
 
-Les Réglages du téléphone affichent **Projets**, **Intelligence**, **Procédures**, **Utilisation** et **Automatisation** de votre ordinateur, avec les mots de votre ordinateur.
+Les Réglages du téléphone ont deux côtés, à choisir en haut.
+**Second** contient les réglages de votre ordinateur : sa ligne, puis **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation** et **Intégrations**, avec les mots de votre ordinateur.
+La page de votre ordinateur dit aussi ce que ce téléphone peut y faire, affiche Infinitary sur cet ordinateur et contient **Tailscale dans cette app**.
+**Ce téléphone** (**Cet iPad** sur un iPad) contient ceux de l’appareil lui-même : **Notifications**, **Apparence**, **Approbations des secrets** et **À propos**, avec la version de l’app et notre politique de confidentialité.
 Quand votre ordinateur a une mise à jour prête, le téléphone peut la lancer, après vous avoir demandé d’abord.
 Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/#your-other-computers-and-your-phone).
 
@@ -217,7 +220,7 @@ Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/#your-other-
 Le téléphone a besoin que votre ordinateur soit éveillé, avec Infinitary ouvert.
 S’il ne peut pas le joindre, il indique « Votre ordinateur est hors de portée. Vérifiez qu’Infinitary est ouvert et que les deux appareils partagent un réseau. »
 
-Si votre ordinateur répond maintenant à une autre adresse, par exemple après le déménagement de votre second, ouvrez les Réglages du téléphone, touchez **Votre ordinateur** et utilisez **Joindre à une autre adresse** : saisissez l’adresse et touchez **Essayer**.
+Si votre ordinateur répond maintenant à une autre adresse, par exemple après le déménagement de votre second, ouvrez les Réglages du téléphone, touchez le nom de votre ordinateur et utilisez **Joindre à une autre adresse** : saisissez l’adresse et touchez **Essayer**.
 Le téléphone ne garde l’adresse que si votre ordinateur y répond avec sa propre clé, puis s’y connecte.
 Avant que votre second ne déménage vers un autre ordinateur, votre téléphone vérifie aussi qu’il peut joindre cet ordinateur, comme vos autres appareils.
 
@@ -229,12 +232,12 @@ Chaque ordinateur continue de les envoyer pendant que vous en affichez un autre�
 
 ## Tailscale dans cette app {#tailscale-in-this-app}
 
-Si votre iPhone ou iPad utilise déjà une autre app VPN, iOS n’autorise qu’une seule app VPN active à la fois. Ouvrez **Réglages → Appareils** dans Infinitary et activez **Tailscale dans cette app** (désactivé par défaut) pour rejoindre votre réseau Tailscale directement dans Infinitary, sans installer l’app Tailscale et sans occuper l’emplacement VPN d’iOS. Si votre première connexion par lien échoue avant que votre ordinateur réponde et que le lien contient une adresse Tailscale alors que Tailscale est désactivé, l’erreur propose **Activer Tailscale dans cette app** afin de vous connecter et de réessayer le lien dès que Tailscale tourne.
+Si votre iPhone ou iPad utilise déjà une autre app VPN, iOS n’autorise qu’une seule app VPN active à la fois. Ouvrez Réglages dans Infinitary, touchez le nom de votre ordinateur et activez **Tailscale dans cette app** (désactivé par défaut) pour rejoindre votre réseau Tailscale directement dans Infinitary, sans installer l’app Tailscale et sans occuper l’emplacement VPN d’iOS. Si votre première connexion par lien échoue avant que votre ordinateur réponde et que le lien contient une adresse Tailscale alors que Tailscale est désactivé, l’erreur propose **Activer Tailscale dans cette app** afin de vous connecter et de réessayer le lien dès que Tailscale tourne.
 
 Connectez-vous sur la page Tailscale dans le navigateur intégré ; un compte Tailscale gratuit est nécessaire, et Infinitary rejoint le réseau sous le nom `infinitary-` suivi du nom de votre appareil avec l’envoi des journaux Tailscale désactivé ; le serveur de coordination de Tailscale connaît toujours les noms des appareils, leurs adresses et leurs périodes de connexion. Infinitary essaie d’abord les adresses directes enregistrées de votre ordinateur et lance son adresse Tailscale 1,5 seconde plus tard dans la même manche afin que la première ouverte l’emporte, puis revient au direct d’abord à la reconnexion suivante. Les Raccourcis, plusieurs ordinateurs et la connexion par lien passent par là ; **Prendre le relais** reste direct. Dans ce cas, la ligne d’état affiche **En direct via Tailscale**, et une clé expirée affiche **Se reconnecter**.
 ## Quitter ou retirer {#leave-or-remove}
 
-Pour ne plus afficher votre ordinateur, ouvrez Réglages sur le téléphone, touchez **Votre ordinateur** et choisissez **Quitter** suivi du nom de votre ordinateur.
+Pour ne plus afficher votre ordinateur, ouvrez Réglages sur le téléphone, touchez le nom de votre ordinateur et choisissez **Quitter** suivi du nom de votre ordinateur.
 Le téléphone oublie cet ordinateur et ses notifications, et lui laisse une note scellée pour qu’il cesse de les envoyer dans la journée, même quand il est hors de portée.
 Quand il est hors de portée, **Oublier** fait la même chose sur le téléphone seul.
 Vos autres ordinateurs gardés restent : celui que vous avez affiché le plus récemment s’affiche ensuite, et s’il n’en reste aucun, le téléphone vous accueille comme au début.

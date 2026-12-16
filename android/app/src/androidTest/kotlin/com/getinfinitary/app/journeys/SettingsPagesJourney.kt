@@ -55,16 +55,17 @@ class SettingsPagesJourney : TalkJourney() {
         val books = start.getJSONObject("runbooks")
         val on = books.keys().asSequence().count { books.getBoolean(it) }
 
-        // The list: the computer's five sections between Appearance and Integrations, each row saying its state in the
-        // computer's words.
+        // The list opens on its First mate side: the computer's row, then its five sections, each row saying its state
+        // in the computer's words; Appearance waits on the This phone side (INF-14041).
         tap(By.res("settings-button"))
-        val names = listOf("computer", "appearance", "projects", "intelligence", "runbooks", "usage", "automation")
+        val names = listOf("computer", "projects", "intelligence", "runbooks", "usage", "automation")
         val rows = names.map { By.res("settings-$it") }
         fact("The list shows the computer's sections in the computer's order") {
             for (row in rows) settingsReveal(row, "the $row row", 30_000)
             settingsToTop()
             val tops = rows.map { settingsReveal(it, "$it").visibleBounds.top }
             requireThat(tops == tops.sorted(), "The rows stand in the order ${names.zip(tops)}")
+            requireThat(!exists(By.res("settings-appearance")), "Appearance shows on the First mate side")
         }
         rowSays("projects", "2 projects")
         rowSays("intelligence", "4 accounts · 1 needs a sign-in")

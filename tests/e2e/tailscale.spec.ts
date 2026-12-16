@@ -683,7 +683,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     const way = row.locator("[data-phone-tailscale]");
     await expect(way.locator('[data-tailscale-standing="gap"]')).toHaveText([
       m.settingsDevicesTailscaleGap({ device: "iPhone", home: m.placeThisComputer() }),
-      m.settingsDevicesTailscalePhoneTurnOn({ device: "iPhone" }),
+      m.settingsDevicesTailscalePhoneTurnOn({ device: "iPhone", home: m.placeThisComputer() }),
     ]);
     await expect(way.getByRole("switch")).toHaveCount(0);
     const ipadRow = await selectDevice(pro.page, ipad.id);

@@ -15,6 +15,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | a panel by <name> | <name> 作のパネル | 作 marks who made it. |
 | A phone (the item under Devices) | 「スマートフォン」 |  |
 | a stronger model | より強力なモデル | Replaces escalation. |
+| About (the phone's Settings row) | 情報 | Under This phone; holds the app's version and the privacy policy. |
 | account | アカウント | Standard. |
 | address (of a computer) | アドレス | A computer's SSH address, and a browser page's address. |
 | administrative template (Windows) | 管理用テンプレート | Windows's own Japanese name in the Group Policy editor. |
@@ -153,6 +154,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Not now | 今はしない | Consent button. |
 | note (a comment pointed at part of a card) | メモ | The queued comment, 「2件のメモを送信」; a note card stays お知らせ. |
 | note (card kind) | お知らせ | A note card carries a fact for the person; メモ is kept for a crewmate's own notes and first mate's noted lines. |
+| Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | Only this time (secrets approval button) | 今回のみ | Gives the secret to one run. |
 | out of reach | 連絡がつきません | Replaces offline; the short label is the same phrase. |
 | Overruled (the Wrapped number) | 推奨を変更 | |
@@ -206,6 +208,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Save secret / Don't save (an ask for a secret) | シークレットを保存 / 保存しない | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 保存済みのリセット | ChatGPT's saved resets for Codex, counted with 回分; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets (settings section) | シークレット | The section's own name. |
+| Secrets approvals (the phone's Settings row) | シークレットの承認 | Under This phone. |
 | send back (a change out of a batch) | 差し戻す | The usual word for returning work with a reason. |
 | server (a custom API's) | サーバー | Long-vowel mark, as for コンピューター. |
 | Set by your organization | 組織による設定 | Settings → General's heading on a managed computer. |
@@ -235,6 +238,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | the record (a task's record) | 記録 | 「タスクの記録」 for the pane's title. |
 | Theme: Device / Dark / Light | テーマ: デバイスに合わせる / ダーク / ライト |  |
 | this computer | このコンピューター | Never 本機 or ホスト. |
+| This phone, This iPad (the phone's Settings side) | このスマートフォン; この iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | time zone | タイムゾーン | The common software word; Apple's 時間帯 also means a time of day and would blur beside a schedule. |
 | token (a custom API's token command and model sizes) | トークン | Only where the person chose a command that prints one, and for context and output sizes. |
 | token (what Usage counts) | トークン | The same unit as the model sizes in the custom API row above; a sign-in or a key is never a トークン. |

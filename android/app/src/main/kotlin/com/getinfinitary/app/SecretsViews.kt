@@ -62,7 +62,7 @@ import kotlinx.serialization.json.JsonElement
 val LocalSecrets = compositionLocalOf<PhoneSecrets?> { null }
 
 /**
- * Settings → Devices → This phone's approvals (docs/secrets.md, "Remote decisions"), the iPhone's: shown only while the
+ * Settings → This phone → Secrets approvals (docs/secrets.md, "Remote decisions"), the iPhone's: shown only while the
  * computer offers Secrets. One switch, Approves secret uses, the same one the computer's Settings → Devices shows beside
  * this phone; turning it on offers this phone's key, and the computer's code comparison stays the one confirmation.
  * Turning it off is the computer's, which confirms that too, so here it says where.
@@ -87,7 +87,6 @@ internal fun ApprovalsSection(session: PhoneSession, secrets: PhoneSecrets) {
     val code = key?.code.orEmpty()
 
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2), modifier = Modifier.testTag("approvals")) {
-        Text(PhoneMessages.`phoneSettingsSecretsApprovals`(), style = PhoneFonts.headline, color = palette.text)
         if (standing == PhoneSecrets.Standing.Damaged) {
             // A record this phone reads but cannot use. Only this choice replaces it, under a new device name, so the
             // computer confirms the new key like a first one and keeps any earlier one.

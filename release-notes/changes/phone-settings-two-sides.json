@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "id": "phone-settings-two-sides",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Phone Settings has two sides: First mate and This phone",
+      "body": "On your iPhone, iPad and Android phone, a switch at the top of Settings shows one side at a time. First mate holds your computer's row, with its name and reach, then Projects, Intelligence, Runbooks, Usage, Automation and Integrations. This phone holds Notifications, Appearance, Secrets approvals and About. General and Devices are gone: what the phone can do, the computer's update and Tailscale in this app are on your computer's page, and the version and privacy policy are under About.",
+      "picture": {
+        "dark": "phone-settings-two-sides-dark.webp",
+        "light": "phone-settings-two-sides-light.webp",
+        "alt": "An iPhone's Settings with the First mate and This phone switch at its top, First mate chosen, over the computer's row and its pages"
+      },
+      "docsSite": [
+        "iphone-and-ipad",
+        "settings",
+        "your-other-computers",
+        "secrets"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

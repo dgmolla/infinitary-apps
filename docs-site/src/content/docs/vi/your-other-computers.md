@@ -29,7 +29,7 @@ source:
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "e9f0cebe983eee11"
+    "7070093998fca668"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
@@ -292,7 +292,7 @@ Các máy tính khác và điện thoại của bạn tự tìm thấy thuyền 
 Một thẻ ở đó hỏi từng đăng nhập mà máy còn thiếu, và bạn thêm lại Bí mật của mình trừ khi máy đã giữ chúng.
 
 Điện thoại của bạn cũng có thể yêu cầu một máy tính tiếp quản.
-Khi máy tính của bạn ở ngoài tầm với, hãy chạm vào dòng dưới thanh trên cùng của điện thoại báo điều đó, hoặc mở Cài đặt của điện thoại và chạm **Máy tính của bạn**.
+Khi máy tính của bạn ở ngoài tầm với, hãy chạm vào dòng dưới thanh trên cùng của điện thoại báo điều đó, hoặc mở Cài đặt của điện thoại và chạm tên máy tính của bạn.
 Điện thoại đưa ra **Tiếp quản** cho từng máy tính có thể chạy thuyền phó của bạn, rồi yêu cầu Face ID hoặc mật mã của bạn.
 
 ### Nếu máy tính đã mất quay lại {#if-the-lost-computer-comes-back}

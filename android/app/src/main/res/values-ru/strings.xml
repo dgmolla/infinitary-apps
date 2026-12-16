@@ -4375,6 +4375,7 @@
     <string name="phoneSessionRequestRefused">Ваш компьютер отклонил этот запрос.</string>
     <string name="phoneSessionUpdateComputer">Чтобы вносить изменения, обновите Infinitary на вашем компьютере.</string>
     <string name="phoneSessionUpdatePhone">Чтобы вносить изменения, обновите Infinitary на этом телефоне.</string>
+    <string name="phoneSettingsAbout">О программе</string>
     <string name="phoneSettingsAppStore">Infinitary в App Store</string>
     <string name="phoneSettingsAppearance">Оформление</string>
     <string name="phoneSettingsApprovalCode">Код %1$s</string>
@@ -4395,10 +4396,8 @@
     <string name="phoneSettingsConversationStays">Разговор остаётся на вашем компьютере.</string>
     <string name="phoneSettingsCrewGrouping">Группировать анимацию экипажа по проектам</string>
     <string name="phoneSettingsCrewGroupingScope">Члены экипажа каждого проекта кружат вместе в анимации экипажа, на каком бы компьютере они ни работали. Задаётся на компьютере %1$s, поэтому его окна тоже следуют этой настройке.</string>
-    <string name="phoneSettingsDevices">Устройства</string>
     <string name="phoneSettingsFoldSplit">Разделять по сгибу</string>
     <string name="phoneSettingsFoldSplitScope">Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на iPad.</string>
-    <string name="phoneSettingsGeneral">Основные</string>
     <string name="phoneSettingsGoogleSignedIn">Вход выполнен</string>
     <string name="phoneSettingsGoogleSignedOut">Вход не выполнен</string>
     <string name="phoneSettingsGoogleSummary">Google: %1$s</string>
@@ -4406,6 +4405,12 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary следует языку этого телефона. Компьютер %1$s использует свой язык, и экипаж пишет на нём.</string>
     <string name="phoneSettingsLanguageOpen">Изменить в Настройках</string>
     <string name="phoneSettingsLanguageScope">Задаётся на странице Infinitary в Настройках этого %2$s. Компьютер %1$s использует свой язык, и экипаж пишет на нём.</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="one">%2$s · ещё %1$s компьютер</item>
+        <item quantity="few">%2$s · ещё %1$s компьютера</item>
+        <item quantity="many">%2$s · ещё %1$s компьютеров</item>
+        <item quantity="other">%2$s · ещё %1$s компьютера</item>
+    </plurals>
     <string name="phoneSettingsNotifications">Уведомления</string>
     <string name="phoneSettingsNotificationsNeedPlay">Выключены: для уведомлений нужны сервисы Google Play, которых нет на этом %1$s.</string>
     <string name="phoneSettingsNotificationsNotAsked">Выключены. Включите их, чтобы видеть каждую новую карточку и ответ с компьютера %1$s, пока приложение Infinitary закрыто.</string>
@@ -4418,6 +4423,11 @@
     <string name="phoneSettingsPrivacy">Политика конфиденциальности</string>
     <string name="phoneSettingsSecretsApprovals">Одобрение секретов</string>
     <string name="phoneSettingsSetUpAgain">Настроить одобрения заново</string>
+    <string name="phoneSettingsSideFirstMate">Старпом</string>
+    <string name="phoneSettingsSides">Чьи настройки</string>
+    <string name="phoneSettingsStateConfirm">Подтвердите на компьютере %1$s</string>
+    <string name="phoneSettingsStateOff">Выкл.</string>
+    <string name="phoneSettingsStateOn">Вкл.</string>
     <string name="phoneSettingsSwipeToDecide">Смахивание для выбора</string>
     <string name="phoneSettingsSwipeToDecideScope">Смахните карточку в сторону основного варианта, чтобы выбрать его, или в другую сторону — для остальных вариантов. Действует только на этом %1$s.</string>
     <string name="phoneSettingsTextSize">Размер текста</string>
@@ -6330,8 +6340,7 @@
     <string name="settingsDevicesTailscaleOnPlace">Tailscale на компьютере %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">В другой сети Tailscale: %3$s. Из другой сети %1$s не сможет подключиться: %2$s будет недоступен.</string>
     <string name="settingsDevicesTailscalePhoneInApp">В Tailscale в Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Включите его в Infinitary на устройстве %1$s: Настройки, Устройства.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">Включите его в Infinitary на устройстве %1$s: Настройки, Ваш компьютер.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Включите его в Infinitary на устройстве %1$s: в Настройках откройте страницу «%2$s».</string>
     <string name="settingsDevicesTailscaleSignIn">Войти в Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Выйти</string>
     <string name="settingsDevicesTailscaleStarting">Запуск Tailscale…</string>

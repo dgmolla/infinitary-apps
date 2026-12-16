@@ -129,16 +129,16 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         assertEquals("the pill is centered over the Home column", homeMiddle.value, ((pill.left + pill.right) / 2).value, 1f)
     }
 
-    // docs/ios.md, Settings: Devices always holds This phone, saying what the phone may do on the computer and that the
-    // conversation stays there.
+    // docs/ios.md, Settings: the computer's page always says, under its computers, what this phone may do on the computer
+    // and that the conversation stays there (INF-14041).
 
     @Test fun thisPhoneSaysWhatItMayDo() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-sheet").assertIsDisplayed()
-        picture("settings-list-devices")
-        compose.onNodeWithTag("settings-devices").performScrollTo().performClick()
+        compose.onNodeWithTag("settings-computer").performClick()
         compose.waitForIdle()
+        compose.onNodeWithTag("this-phone-capability").performScrollTo()
         picture("settings-this-phone")
         compose.onNodeWithTag("this-phone-capability").assertTextEquals(PhoneMessages.`phoneSettingsCapabilityFull`())
         compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`()).assertIsDisplayed()
@@ -147,8 +147,9 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
     @Test fun aPhoneThatOnlyReadsSaysWhichSideToUpdate() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)), access = "read")
         compose.onNodeWithTag("settings-button").performClick()
-        compose.onNodeWithTag("settings-devices").performScrollTo().performClick()
+        compose.onNodeWithTag("settings-computer").performClick()
         compose.waitForIdle()
+        compose.onNodeWithTag("this-phone-capability").performScrollTo()
         picture("settings-this-phone-reads")
         // The stand-in runs this phone's own contract version, so the phone is the side to update.
         compose.onNodeWithTag("this-phone-capability")

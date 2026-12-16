@@ -3520,6 +3520,7 @@
 "phoneSessionRequestRefused" = "컴퓨터가 이 요청을 거부했어요.";
 "phoneSessionUpdateComputer" = "변경하려면 컴퓨터의 Infinitary를 업데이트하세요.";
 "phoneSessionUpdatePhone" = "변경하려면 이 휴대폰의 Infinitary를 업데이트하세요.";
+"phoneSettingsAbout" = "정보";
 "phoneSettingsAppStore" = "App Store의 Infinitary";
 "phoneSettingsAppearance" = "모양";
 "phoneSettingsApprovalCode" = "코드 %1$@";
@@ -3540,10 +3541,8 @@
 "phoneSettingsConversationStays" = "대화는 컴퓨터에 머물러요.";
 "phoneSettingsCrewGrouping" = "선원 애니메이션을 프로젝트별로 묶기";
 "phoneSettingsCrewGroupingScope" = "선원 애니메이션에서 어느 컴퓨터에서 실행되든 프로젝트마다 선원들이 함께 궤도를 돌아요. %1$@에서 설정되므로 그 창들도 똑같이 따라요.";
-"phoneSettingsDevices" = "기기";
 "phoneSettingsFoldSplit" = "접히는 부분에서 나누기";
 "phoneSettingsFoldSplitScope" = "책처럼 펼치면 이 휴대폰은 접히는 부분 한쪽에 작업과 활동을, 다른 쪽에 홈을 표시해요. 끄면 iPad처럼 배치돼요.";
-"phoneSettingsGeneral" = "일반";
 "phoneSettingsGoogleSignedIn" = "로그인됨";
 "phoneSettingsGoogleSignedOut" = "로그인 안 됨";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3563,6 +3562,11 @@
 "phoneSettingsPrivacy" = "개인정보 처리방침";
 "phoneSettingsSecretsApprovals" = "비밀 정보 승인";
 "phoneSettingsSetUpAgain" = "승인 다시 설정";
+"phoneSettingsSideFirstMate" = "일등항해사";
+"phoneSettingsSides" = "누구의 설정인지";
+"phoneSettingsStateConfirm" = "%1$@에서 확인";
+"phoneSettingsStateOff" = "꺼짐";
+"phoneSettingsStateOn" = "켜짐";
 "phoneSettingsSwipeToDecide" = "스와이프로 결정";
 "phoneSettingsSwipeToDecideScope" = "카드를 주요 선택지 쪽으로 스와이프하면 선택하고, 반대쪽으로 스와이프하면 다른 선택지를 열어요. 이 %1$@에서만 설정돼요.";
 "phoneSettingsTextSize" = "텍스트 크기";
@@ -5097,8 +5101,7 @@
 "settingsDevicesTailscaleOnPlace" = "%1$@의 Tailscale";
 "settingsDevicesTailscaleOtherTailnet" = "다른 Tailscale 네트워크(%3$@)에 있습니다. 다른 네트워크에서는 %1$@이(가) %2$@에 연결할 수 없습니다.";
 "settingsDevicesTailscalePhoneInApp" = "Infinitary에서 Tailscale에 있습니다.";
-"settingsDevicesTailscalePhoneTurnOn" = "%1$@의 Infinitary에서 설정, 기기에서 켜세요.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "%1$@의 Infinitary에서 설정, 내 컴퓨터에서 켜세요.";
+"settingsDevicesTailscalePhoneTurnOn" = "%1$@의 Infinitary에서 설정의 %2$@ 페이지에서 켜세요.";
 "settingsDevicesTailscaleSignIn" = "Tailscale에 로그인";
 "settingsDevicesTailscaleSignOut" = "로그아웃";
 "settingsDevicesTailscaleStarting" = "Tailscale 시작 중…";

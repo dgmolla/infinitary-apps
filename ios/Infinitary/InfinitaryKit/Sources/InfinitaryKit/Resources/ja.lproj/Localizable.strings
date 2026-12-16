@@ -3520,6 +3520,7 @@
 "phoneSessionRequestRefused" = "コンピューターはこのリクエストを拒否しました。";
 "phoneSessionUpdateComputer" = "変更を行うには、コンピューターの Infinitary をアップデートしてください。";
 "phoneSessionUpdatePhone" = "変更を行うには、このスマートフォンの Infinitary をアップデートしてください。";
+"phoneSettingsAbout" = "情報";
 "phoneSettingsAppStore" = "App Store の Infinitary";
 "phoneSettingsAppearance" = "外観";
 "phoneSettingsApprovalCode" = "コード %1$@";
@@ -3540,10 +3541,8 @@
 "phoneSettingsConversationStays" = "会話はコンピューターに残ります。";
 "phoneSettingsCrewGrouping" = "乗組員のアニメーションをプロジェクトごとにまとめる";
 "phoneSettingsCrewGroupingScope" = "乗組員のアニメーションで、どのコンピューターで動いていても、プロジェクトごとの乗組員が一緒に周回します。%1$@ で設定されるため、そのウインドウも同じになります。";
-"phoneSettingsDevices" = "デバイス";
 "phoneSettingsFoldSplit" = "折り目で分ける";
 "phoneSettingsFoldSplitScope" = "本のように開くと、このスマートフォンは折り目の片側に「タスク」と「アクティビティ」、もう片側に「ホーム」を表示します。オフにすると iPad と同じ配置になります。";
-"phoneSettingsGeneral" = "一般";
 "phoneSettingsGoogleSignedIn" = "サインイン済み";
 "phoneSettingsGoogleSignedOut" = "サインインしていません";
 "phoneSettingsGoogleSummary" = "Google：%1$@";
@@ -3563,6 +3562,11 @@
 "phoneSettingsPrivacy" = "プライバシーポリシー";
 "phoneSettingsSecretsApprovals" = "シークレットの承認";
 "phoneSettingsSetUpAgain" = "承認をもう一度設定";
+"phoneSettingsSideFirstMate" = "一等航海士";
+"phoneSettingsSides" = "どちらの設定か";
+"phoneSettingsStateConfirm" = "%1$@ で確認";
+"phoneSettingsStateOff" = "オフ";
+"phoneSettingsStateOn" = "オン";
 "phoneSettingsSwipeToDecide" = "スワイプで決定";
 "phoneSettingsSwipeToDecideScope" = "カードを主な選択肢の方向へスワイプすると選び、反対側へスワイプすると他の選択肢を開きます。この %1$@ でのみ設定されます。";
 "phoneSettingsTextSize" = "テキストサイズ";
@@ -5097,8 +5101,7 @@
 "settingsDevicesTailscaleOnPlace" = "%1$@のTailscale";
 "settingsDevicesTailscaleOtherTailnet" = "別のTailscaleネットワーク（%3$@）に参加しています。別のネットワークからは、%1$@は%2$@に接続できません。";
 "settingsDevicesTailscalePhoneInApp" = "InfinitaryでTailscaleに参加しています。";
-"settingsDevicesTailscalePhoneTurnOn" = "%1$@のInfinitaryで、設定のデバイスからオンにしてください。";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "%1$@のInfinitaryで、設定のコンピューターからオンにしてください。";
+"settingsDevicesTailscalePhoneTurnOn" = "%1$@のInfinitaryで、設定の%2$@のページからオンにしてください。";
 "settingsDevicesTailscaleSignIn" = "Tailscale にサインイン";
 "settingsDevicesTailscaleSignOut" = "サインアウト";
 "settingsDevicesTailscaleStarting" = "Tailscale を起動中…";

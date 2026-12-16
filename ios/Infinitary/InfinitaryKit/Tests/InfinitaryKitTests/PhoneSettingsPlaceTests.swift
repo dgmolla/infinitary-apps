@@ -19,6 +19,13 @@ struct PhoneSettingsPlaceTests {
         #expect(PhoneSettingsPlace(section: "subscriptions", item: nil)?.section == .intelligence)
     }
 
+    /// INF-14041's approved plan: the phone has no General or Devices page, so the desktop's General opens About and
+    /// its Devices the computer's own page.
+    @Test func theDesktopsGeneralOpensAboutAndDevicesTheComputersPage() {
+        #expect(PhoneSettingsPlace(section: "general", item: nil)?.section == .about)
+        #expect(PhoneSettingsPlace(section: "devices", item: nil)?.section == .computer)
+    }
+
     @Test func aSectionThePhoneDoesNotHaveOpensNothing() {
         for section in ["panels", "keyboard", "secrets", "observe", "intelligence", "my-plugin"] {
             #expect(PhoneSettingsPlace(section: section, item: nil) == nil, "\(section)")

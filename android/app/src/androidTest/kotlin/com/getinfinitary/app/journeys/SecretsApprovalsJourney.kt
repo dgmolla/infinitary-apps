@@ -109,7 +109,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
 
         // Settings offers this phone's key when its Approves secret uses switch is turned on; the computer raises its
         // card with the code this phone shows.
-        openDevices()
+        openApprovals()
         val setUp = requireVisible(By.res("approval-switch"), "Approves secret uses")
         assertFalse("The switch starts off", setUp.isChecked)
         picture("secrets-settings")
@@ -138,7 +138,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertEquals(shown, devices.first().getString("code"))
         val enrolled = devices.first().getString("device")
         cardGone(enrollment)
-        openDevices()
+        openApprovals()
         requireVisible(By.res("approval-enrolled"), "the enrolled line", 20_000)
         assertTrue("The switch reads on once the computer confirmed", device.findObject(By.res("approval-switch")).isChecked)
         picture("secrets-settings-enrolled")
@@ -307,9 +307,11 @@ class SecretsApprovalsJourney : SecretsJourney() {
         Settings.Global.getString(instrumentation.targetContext.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() }?.take(64)
             ?: Build.MODEL.take(64)
 
-    private fun openDevices() {
+    /** Secrets approvals, this phone's own page under This phone (INF-14041), where Devices held them. */
+    private fun openApprovals() {
         tap(By.res("settings-button"))
-        settingsReveal(By.res("settings-devices"), "Settings' Devices row").click()
+        showThisPhoneSide()
+        settingsReveal(By.res("settings-approvals"), "Settings' Secrets approvals row").click()
     }
 
     private fun closeSettings() {

@@ -3520,6 +3520,7 @@
 "phoneSessionRequestRefused" = "Ваш компьютер отклонил этот запрос.";
 "phoneSessionUpdateComputer" = "Чтобы вносить изменения, обновите Infinitary на вашем компьютере.";
 "phoneSessionUpdatePhone" = "Чтобы вносить изменения, обновите Infinitary на этом телефоне.";
+"phoneSettingsAbout" = "О программе";
 "phoneSettingsAppStore" = "Infinitary в App Store";
 "phoneSettingsAppearance" = "Оформление";
 "phoneSettingsApprovalCode" = "Код %1$@";
@@ -3540,10 +3541,8 @@
 "phoneSettingsConversationStays" = "Разговор остаётся на вашем компьютере.";
 "phoneSettingsCrewGrouping" = "Группировать анимацию экипажа по проектам";
 "phoneSettingsCrewGroupingScope" = "Члены экипажа каждого проекта кружат вместе в анимации экипажа, на каком бы компьютере они ни работали. Задаётся на компьютере %1$@, поэтому его окна тоже следуют этой настройке.";
-"phoneSettingsDevices" = "Устройства";
 "phoneSettingsFoldSplit" = "Разделять по сгибу";
 "phoneSettingsFoldSplitScope" = "Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на iPad.";
-"phoneSettingsGeneral" = "Основные";
 "phoneSettingsGoogleSignedIn" = "Вход выполнен";
 "phoneSettingsGoogleSignedOut" = "Вход не выполнен";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3563,6 +3562,11 @@
 "phoneSettingsPrivacy" = "Политика конфиденциальности";
 "phoneSettingsSecretsApprovals" = "Одобрение секретов";
 "phoneSettingsSetUpAgain" = "Настроить одобрения заново";
+"phoneSettingsSideFirstMate" = "Старпом";
+"phoneSettingsSides" = "Чьи настройки";
+"phoneSettingsStateConfirm" = "Подтвердите на компьютере %1$@";
+"phoneSettingsStateOff" = "Выкл.";
+"phoneSettingsStateOn" = "Вкл.";
 "phoneSettingsSwipeToDecide" = "Смахивание для выбора";
 "phoneSettingsSwipeToDecideScope" = "Смахните карточку в сторону основного варианта, чтобы выбрать его, или в другую сторону — для остальных вариантов. Действует только на этом %1$@.";
 "phoneSettingsTextSize" = "Размер текста";
@@ -5097,8 +5101,7 @@
 "settingsDevicesTailscaleOnPlace" = "Tailscale на компьютере %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "В другой сети Tailscale: %3$@. Из другой сети %1$@ не сможет подключиться: %2$@ будет недоступен.";
 "settingsDevicesTailscalePhoneInApp" = "В Tailscale в Infinitary.";
-"settingsDevicesTailscalePhoneTurnOn" = "Включите его в Infinitary на устройстве %1$@: Настройки, Устройства.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "Включите его в Infinitary на устройстве %1$@: Настройки, Ваш компьютер.";
+"settingsDevicesTailscalePhoneTurnOn" = "Включите его в Infinitary на устройстве %1$@: в Настройках откройте страницу «%2$@».";
 "settingsDevicesTailscaleSignIn" = "Войти в Tailscale";
 "settingsDevicesTailscaleSignOut" = "Выйти";
 "settingsDevicesTailscaleStarting" = "Запуск Tailscale…";

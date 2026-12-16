@@ -139,6 +139,7 @@ class LanguagesJourney : TalkJourney() {
     /** Appearance, opened at its top, where Theme and Back are. */
     private fun openAppearance() {
         tap(By.res("settings-button"))
+        showThisPhoneSide()
         tap(By.res("settings-appearance"))
         requireVisible(By.res("phone-theme"), "Appearance's Theme")
     }
@@ -153,12 +154,16 @@ class LanguagesJourney : TalkJourney() {
     private fun pseudoLanguage() {
         speak("en-XA")
         tap(By.res("settings-button"))
-        for (row in listOf("settings-computer", "settings-appearance")) {
-            fact("$row is a catalog word") {
-                val words = wordsIn(requireVisible(By.res(row), row))
-                requireThat(words.startsWith("["), "$row reads \"$words\"")
-            }
+        // The computer's row carries its own name, so the switch's two sides and This phone's rows are the catalog words read.
+        fun catalogWords(row: String) = fact("$row is a catalog word") {
+            val words = wordsIn(requireVisible(By.res(row), row))
+            requireThat(words.startsWith("["), "$row reads \"$words\"")
         }
+        catalogWords("settings-side-computer")
+        catalogWords("settings-side-phone")
+        showThisPhoneSide()
+        catalogWords("settings-appearance")
+        catalogWords("settings-about")
         tap(By.res("settings-appearance"))
         revealLanguage()
         fact("Words on Appearance come from the catalog and fit the screen") {

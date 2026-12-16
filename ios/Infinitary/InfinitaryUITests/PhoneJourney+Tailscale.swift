@@ -49,13 +49,13 @@ extension PhoneJourney {
         XCTAssertGreaterThan(proxy.forwardedCount, 0, "Connection must have traversed the authenticated SOCKS5 proxy")
         try await waitForPhoneOnTailscaleInApp()
 
-        // Leg 2: Settings -> Devices -> Tailscale in this app (on -> off -> on).
+        // Leg 2: Settings -> the computer's row -> Tailscale in this app (on -> off -> on), where INF-14041 put it.
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(settings)
-        let devices = app.buttons["phone-settings-devices"]
-        XCTAssertTrue(devices.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(devices)
+        let computer = app.buttons["phone-settings-computer"]
+        XCTAssertTrue(computer.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(computer)
 
         let section = app.otherElements["tailscale-section"]
         XCTAssertTrue(section.waitForPresence(timeout: 10), app.debugDescription)
@@ -109,8 +109,8 @@ extension PhoneJourney {
         app.launch()
         XCTAssertTrue(settings.waitForPresence(timeout: 15), app.debugDescription)
         tapOnPhone(settings)
-        XCTAssertTrue(devices.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(devices)
+        XCTAssertTrue(computer.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(computer)
         let signInAgain = app.buttons["tailscale-sign-in-again"]
         XCTAssertTrue(signInAgain.waitForPresence(timeout: 10), "Expired key must offer Sign in again: \(app.debugDescription)")
         picture("tailscale-settings-expired")

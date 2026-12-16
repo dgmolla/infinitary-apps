@@ -53,7 +53,8 @@ class TailscaleJourney : Journey() {
         requireVisible(By.res("settings-button"), "Home shows once the link joins through the device", REACH_MS)
         assertTrue("The connection went through the device's SOCKS5 port", socks.forwarded > 0)
         tap(By.res("settings-button"))
-        says("settings-computer", "Test Mac mini · Live over Tailscale", "Settings says the computer is in reach over Tailscale", REACH_MS)
+        says("settings-computer", "Test Mac mini", "Settings names the computer", REACH_MS)
+        says("settings-computer", "Live over Tailscale", "Settings says the computer is in reach over Tailscale", REACH_MS)
         phoneOnTailscaleInApp()
 
         // Your computer: the device's own address while on, and the free account's link while off.
@@ -73,7 +74,7 @@ class TailscaleJourney : Journey() {
         submitLink(directAndTailscale(linkFrom("link")))
         reach()
         tap(By.res("settings-button"))
-        says("settings-computer", "Test Mac mini · Live", "Settings says the computer is in reach", REACH_MS)
+        says("settings-computer", "Live", "Settings says the computer is in reach", REACH_MS)
         requireAbsent(By.textContains("Live over Tailscale"), "A direct answer wins before the device's turn")
         assertEquals("Nothing went through the device", through, socks.forwarded)
 

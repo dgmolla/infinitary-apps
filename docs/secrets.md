@@ -824,7 +824,7 @@ On the phone (`ApprovalKey.swift`, `PhoneSecrets.swift`), the key lives in the S
 A device refuses a software key, whether kept or loaded, and signs with none; without a Secure Enclave it keeps no key rather than falling back to one.
 A new key keeps the phone's device name and replaces the kept record in one write, so the earlier key stays when that write fails.
 A Keychain the phone cannot read now stops the replacement, rather than counting as no key.
-The phone's Settings shows the same switch, Approves secret uses, which turning on offers its key as the computer's asking does; while it approves the switch stays on and says to turn it off in Settings → Devices on the computer, which confirms that too.
+The phone's Settings shows the same switch, Approves secret uses, under This phone → Secrets approvals, whose row says On, Off, Confirm on the computer or Set up approvals again; turning it on offers its key as the computer's asking does; while it approves the switch stays on and says to turn it off in Settings → Devices on the computer, which confirms that too.
 Offering the key (`setUp`) reads the kept key again before it makes a new one, so a key the phone could not read while it was locked keeps its enrollment; only a record the phone refuses, a software key on a device (`PhoneError.unusableApproval`), is replaced.
 A record the Keychain gives back whole but the phone cannot decode is damaged (`PhoneError.damagedApproval`), never a read that failed: loading, offering the key and a new key all refuse it and write nothing.
 Settings then says the phone's approval setup is damaged and offers Set up approvals again, the only choice that replaces it.

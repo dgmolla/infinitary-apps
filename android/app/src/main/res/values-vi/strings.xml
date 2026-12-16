@@ -3949,6 +3949,7 @@
     <string name="phoneSessionRequestRefused">Máy tính của bạn đã từ chối yêu cầu này.</string>
     <string name="phoneSessionUpdateComputer">Cập nhật Infinitary trên máy tính của bạn để thực hiện thay đổi.</string>
     <string name="phoneSessionUpdatePhone">Cập nhật Infinitary trên điện thoại này để thực hiện thay đổi.</string>
+    <string name="phoneSettingsAbout">Giới thiệu</string>
     <string name="phoneSettingsAppStore">Infinitary trên App Store</string>
     <string name="phoneSettingsAppearance">Giao diện</string>
     <string name="phoneSettingsApprovalCode">Mã %1$s</string>
@@ -3969,10 +3970,8 @@
     <string name="phoneSettingsConversationStays">Cuộc trò chuyện vẫn nằm trên máy tính của bạn.</string>
     <string name="phoneSettingsCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn theo dự án</string>
     <string name="phoneSettingsCrewGroupingScope">Thủy thủ đoàn của từng dự án sẽ xoay quanh nhau trong hoạt ảnh, bất kể máy tính nào đang chạy. Thiết lập này lưu trên %1$s, nên các cửa sổ trên máy đó cũng áp dụng theo.</string>
-    <string name="phoneSettingsDevices">Thiết bị</string>
     <string name="phoneSettingsFoldSplit">Chia đôi tại nếp gấp</string>
     <string name="phoneSettingsFoldSplitScope">Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên iPad.</string>
-    <string name="phoneSettingsGeneral">Cài đặt chung</string>
     <string name="phoneSettingsGoogleSignedIn">Đã đăng nhập</string>
     <string name="phoneSettingsGoogleSignedOut">Chưa đăng nhập</string>
     <string name="phoneSettingsGoogleSummary">Google: %1$s</string>
@@ -3980,6 +3979,9 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary dùng theo ngôn ngữ của điện thoại này. %1$s giữ nguyên ngôn ngữ riêng của máy và thủy thủ đoàn viết bằng ngôn ngữ đó.</string>
     <string name="phoneSettingsLanguageOpen">Thay đổi trong Cài đặt</string>
     <string name="phoneSettingsLanguageScope">Đặt trên trang của Infinitary trong Cài đặt của %2$s này. %1$s giữ nguyên ngôn ngữ riêng của máy và thủy thủ đoàn viết bằng ngôn ngữ đó.</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="other">%2$s · thêm %1$s máy tính</item>
+    </plurals>
     <string name="phoneSettingsNotifications">Thông báo</string>
     <string name="phoneSettingsNotificationsNeedPlay">Đang tắt: thông báo cần dịch vụ Google Play, mà %1$s này không có.</string>
     <string name="phoneSettingsNotificationsNotAsked">Đang tắt. Bật lên để xem từng thẻ mới và phản hồi từ %1$s khi Infinitary đang đóng.</string>
@@ -3992,6 +3994,11 @@
     <string name="phoneSettingsPrivacy">Chính sách quyền riêng tư</string>
     <string name="phoneSettingsSecretsApprovals">Quyền duyệt Bí mật</string>
     <string name="phoneSettingsSetUpAgain">Thiết lập lại quyền duyệt</string>
+    <string name="phoneSettingsSideFirstMate">Thuyền phó</string>
+    <string name="phoneSettingsSides">Cài đặt của ai</string>
+    <string name="phoneSettingsStateConfirm">Xác nhận trên %1$s</string>
+    <string name="phoneSettingsStateOff">Tắt</string>
+    <string name="phoneSettingsStateOn">Bật</string>
     <string name="phoneSettingsSwipeToDecide">Vuốt để quyết định</string>
     <string name="phoneSettingsSwipeToDecideScope">Vuốt thẻ về phía lựa chọn chính để chọn, và vuốt ngược lại cho các lựa chọn khác. Chỉ áp dụng trên %1$s này.</string>
     <string name="phoneSettingsTextSize">Cỡ chữ</string>
@@ -5715,8 +5722,7 @@
     <string name="settingsDevicesTailscaleOnPlace">Tailscale trên %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">Đang ở mạng Tailscale khác, %3$s. Ở mạng khác, %1$s không thể kết nối tới %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">Đang dùng Tailscale trong Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Hãy bật trong Infinitary trên %1$s, ở Cài đặt, Thiết bị.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">Hãy bật trong Infinitary trên %1$s, ở Cài đặt, Máy tính của bạn.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Hãy bật trong Infinitary trên %1$s, ở trang %2$s trong Cài đặt.</string>
     <string name="settingsDevicesTailscaleSignIn">Đăng nhập Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Đăng xuất</string>
     <string name="settingsDevicesTailscaleStarting">Đang khởi động Tailscale…</string>

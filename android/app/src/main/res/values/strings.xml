@@ -4091,6 +4091,7 @@
     <string name="phoneSessionRequestRefused">Your computer refused this request.</string>
     <string name="phoneSessionUpdateComputer">Update Infinitary on your computer to make changes.</string>
     <string name="phoneSessionUpdatePhone">Update Infinitary on this phone to make changes.</string>
+    <string name="phoneSettingsAbout">About</string>
     <string name="phoneSettingsAppStore">Infinitary on the App Store</string>
     <string name="phoneSettingsAppearance">Appearance</string>
     <string name="phoneSettingsApprovalCode">Code %1$s</string>
@@ -4111,10 +4112,8 @@
     <string name="phoneSettingsConversationStays">Conversation stays on your computer.</string>
     <string name="phoneSettingsCrewGrouping">Group crew animation by project</string>
     <string name="phoneSettingsCrewGroupingScope">Each project\'s crew orbit together in the crew animation, whichever computer runs them. Set on %1$s, so its windows follow it too.</string>
-    <string name="phoneSettingsDevices">Devices</string>
     <string name="phoneSettingsFoldSplit">Split at the fold</string>
     <string name="phoneSettingsFoldSplitScope">Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as an iPad does.</string>
-    <string name="phoneSettingsGeneral">General</string>
     <string name="phoneSettingsGoogleSignedIn">Signed in</string>
     <string name="phoneSettingsGoogleSignedOut">Not signed in</string>
     <string name="phoneSettingsGoogleSummary">Google: %1$s</string>
@@ -4122,6 +4121,10 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary follows this phone\'s language. %1$s keeps its own language, and the crew writes in it.</string>
     <string name="phoneSettingsLanguageOpen">Change in Settings</string>
     <string name="phoneSettingsLanguageScope">Set on Infinitary\'s page in this %2$s\'s Settings. %1$s keeps its own language, and the crew writes in it.</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="one">%2$s · %1$s more computer</item>
+        <item quantity="other">%2$s · %1$s more computers</item>
+    </plurals>
     <string name="phoneSettingsNotifications">Notifications</string>
     <string name="phoneSettingsNotificationsNeedPlay">Off: notifications need Google Play services, which this %1$s does not have.</string>
     <string name="phoneSettingsNotificationsNotAsked">Off. Turn them on to see each new card and reply from %1$s while Infinitary is closed.</string>
@@ -4134,6 +4137,11 @@
     <string name="phoneSettingsPrivacy">Privacy policy</string>
     <string name="phoneSettingsSecretsApprovals">Secrets approvals</string>
     <string name="phoneSettingsSetUpAgain">Set up approvals again</string>
+    <string name="phoneSettingsSideFirstMate">First mate</string>
+    <string name="phoneSettingsSides">Whose settings</string>
+    <string name="phoneSettingsStateConfirm">Confirm on %1$s</string>
+    <string name="phoneSettingsStateOff">Off</string>
+    <string name="phoneSettingsStateOn">On</string>
     <string name="phoneSettingsSwipeToDecide">Swipe to decide</string>
     <string name="phoneSettingsSwipeToDecideScope">Swipe a card toward its main choice to choose it, and the other way for its other choices. Set on this %1$s only.</string>
     <string name="phoneSettingsTextSize">Text size</string>
@@ -5920,8 +5928,7 @@
     <string name="settingsDevicesTailscaleOnPlace">Tailscale on %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">On another Tailscale network, %3$s. On another network, %1$s cannot reach %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">On Tailscale in Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Turn it on in Infinitary on %1$s, under Settings, Devices.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">Turn it on in Infinitary on %1$s, under Settings, Your computer.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Turn it on in Infinitary on %1$s, on the page for %2$s in Settings.</string>
     <string name="settingsDevicesTailscaleSignIn">Sign in to Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Sign out</string>
     <string name="settingsDevicesTailscaleStarting">Starting Tailscale…</string>

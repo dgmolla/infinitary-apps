@@ -3949,6 +3949,7 @@
     <string name="phoneSessionRequestRefused">你的电脑拒绝了这个请求。</string>
     <string name="phoneSessionUpdateComputer">请更新你电脑上的 Infinitary 以进行更改。</string>
     <string name="phoneSessionUpdatePhone">请更新这台手机上的 Infinitary 以进行更改。</string>
+    <string name="phoneSettingsAbout">关于</string>
     <string name="phoneSettingsAppStore">App Store 中的 Infinitary</string>
     <string name="phoneSettingsAppearance">外观</string>
     <string name="phoneSettingsApprovalCode">代码 %1$s</string>
@@ -3969,10 +3970,8 @@
     <string name="phoneSettingsConversationStays">对话保留在你的电脑上。</string>
     <string name="phoneSettingsCrewGrouping">按项目分组船员动画</string>
     <string name="phoneSettingsCrewGroupingScope">在船员动画中，每个项目的船员一起环绕，无论它们在哪台电脑上运行。此设置保存在 %1$s 上，因此它的窗口也会跟随。</string>
-    <string name="phoneSettingsDevices">设备</string>
     <string name="phoneSettingsFoldSplit">在折痕处分开</string>
     <string name="phoneSettingsFoldSplitScope">像书一样展开时，这部手机在折痕一侧显示任务和动态，另一侧显示主页。关闭后按 iPad 的方式排布。</string>
-    <string name="phoneSettingsGeneral">通用</string>
     <string name="phoneSettingsGoogleSignedIn">已登录</string>
     <string name="phoneSettingsGoogleSignedOut">未登录</string>
     <string name="phoneSettingsGoogleSummary">Google：%1$s</string>
@@ -3980,6 +3979,9 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary 跟随这部手机的语言。%1$s 保留自己的语言，船员们用它来写。</string>
     <string name="phoneSettingsLanguageOpen">在设置中更改</string>
     <string name="phoneSettingsLanguageScope">在这台 %2$s 的“设置”里 Infinitary 的页面上设置。%1$s 保留自己的语言，船员们用它来写。</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="other">%2$s · 另有 %1$s 台电脑</item>
+    </plurals>
     <string name="phoneSettingsNotifications">通知</string>
     <string name="phoneSettingsNotificationsNeedPlay">已关闭：通知需要 Google Play 服务，而这台 %1$s 没有。</string>
     <string name="phoneSettingsNotificationsNotAsked">已关闭。打开后，即使 Infinitary 没有打开，也能看到来自 %1$s 的每张新卡片和回复。</string>
@@ -3992,6 +3994,11 @@
     <string name="phoneSettingsPrivacy">隐私政策</string>
     <string name="phoneSettingsSecretsApprovals">机密批准</string>
     <string name="phoneSettingsSetUpAgain">重新设置批准</string>
+    <string name="phoneSettingsSideFirstMate">大副</string>
+    <string name="phoneSettingsSides">谁的设置</string>
+    <string name="phoneSettingsStateConfirm">请在 %1$s 上确认</string>
+    <string name="phoneSettingsStateOff">关</string>
+    <string name="phoneSettingsStateOn">开</string>
     <string name="phoneSettingsSwipeToDecide">滑动决定</string>
     <string name="phoneSettingsSwipeToDecideScope">将卡片向主选项一侧滑动即可选中，向另一侧滑动可处理其他选项。仅在这台 %1$s 上设置。</string>
     <string name="phoneSettingsTextSize">文字大小</string>
@@ -5715,8 +5722,7 @@
     <string name="settingsDevicesTailscaleOnPlace">%1$s 上的 Tailscale</string>
     <string name="settingsDevicesTailscaleOtherTailnet">在另一个 Tailscale 网络 %3$s 上。在其他网络中，%1$s 无法连接 %2$s。</string>
     <string name="settingsDevicesTailscalePhoneInApp">在 Infinitary 中使用 Tailscale。</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">请在 %1$s 上的 Infinitary 中打开它：设置，设备。</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">请在 %1$s 上的 Infinitary 中打开它：设置，你的电脑。</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">请在 %1$s 上的 Infinitary 中打开它：设置里 %2$s 的页面。</string>
     <string name="settingsDevicesTailscaleSignIn">登录 Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">退出登录</string>
     <string name="settingsDevicesTailscaleStarting">正在启动 Tailscale…</string>

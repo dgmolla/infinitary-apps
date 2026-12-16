@@ -257,6 +257,15 @@ abstract class Journey {
 
     protected fun waitForGone(selector: BySelector, timeout: Long = WAIT_MS): Boolean = device.wait(Until.gone(selector), timeout)
 
+    /**
+     * INF-14041, the captain's picks: Settings shows one side at a time under a switch, First mate (the computer's rows)
+     * as it opens and This phone (Notifications, Appearance, Secrets approvals, About), which this shows.
+     */
+    protected fun showThisPhoneSide() {
+        tap(By.res("settings-side-phone"))
+        settingsReveal(By.res("settings-about"), "This phone's About row")
+    }
+
     /** True once something matches, without waiting longer than the app takes to draw. */
     protected fun exists(selector: BySelector): Boolean = device.hasObject(selector)
 

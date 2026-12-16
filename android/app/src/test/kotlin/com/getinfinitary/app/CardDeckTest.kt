@@ -65,6 +65,7 @@ class CardDeckTest : PhoneScreenFixture() {
     private fun theSwitch(look: String, dark: Boolean = false) {
         inReach(StandInComputer(), dark = dark, appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-language"))
         repeat(3) { compose.onNodeWithTag("settings-sheet").performTouchInput { swipeUp() } }

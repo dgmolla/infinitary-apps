@@ -2843,6 +2843,26 @@
       <string>Передать секреты %1$ld программы для их задач</string>
     </dict>
   </dict>
+  <key>phoneSettingsMoreComputers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · ещё %1$ld компьютер</string>
+      <key>few</key>
+      <string>%2$@ · ещё %1$ld компьютера</string>
+      <key>many</key>
+      <string>%2$@ · ещё %1$ld компьютеров</string>
+      <key>other</key>
+      <string>%2$@ · ещё %1$ld компьютера</string>
+    </dict>
+  </dict>
   <key>phoneShortcutMoreCards</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

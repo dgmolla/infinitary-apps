@@ -492,7 +492,7 @@ extension PhoneJourney {
         let back = app.buttons["phone-settings-back"]
         XCTAssertTrue(back.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(app.staticTexts["Automation"].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.buttons["phone-settings-general"].exists, "Settings opens on the section, not its list")
+        XCTAssertFalse(phoneSettingsSides.exists, "Settings opens on the section, not its list")
         picture("panel-opens-settings")
         tapOnPhone(app.buttons["close-phone-settings"])
         XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), app.debugDescription)

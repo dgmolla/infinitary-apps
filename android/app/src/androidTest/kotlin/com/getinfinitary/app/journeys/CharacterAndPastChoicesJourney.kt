@@ -539,6 +539,7 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
     /** Presses the phone's Group crew animation by project switch and reads what the computer's own setting became. */
     private fun pressGrouping(want: String, page: String? = null, after: String? = null) {
         tap(By.res("settings-button"))
+        showThisPhoneSide()
         tap(By.res("settings-appearance"))
         requireVisible(By.res("phone-theme"), "the Appearance page")
         page?.let(::picture)
