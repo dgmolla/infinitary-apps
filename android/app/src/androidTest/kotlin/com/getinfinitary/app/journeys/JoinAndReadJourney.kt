@@ -73,7 +73,7 @@ class JoinAndReadJourney : Journey() {
         tap(By.res("settings-appearance"))
         requireVisible(By.res("phone-theme"), "By.res(\"phone-theme\")")
         tap(By.res("settings-back"))
-        requireVisible(By.res("settings-version"), "The version is on the list")
+        settingsReveal(By.res("settings-version"), "The version is on the list")
         back()
         assertTrue("Settings closes", waitForGone(By.res("settings-sheet")))
         assertTrue("Home is the lit tab", waitFor(By.res(if (isWide()) "message-box" else "tab-home")) != null)

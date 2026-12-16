@@ -309,7 +309,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
 
     private fun openDevices() {
         tap(By.res("settings-button"))
-        tap(By.res("settings-devices"))
+        settingsReveal(By.res("settings-devices"), "Settings' Devices row").click()
     }
 
     private fun closeSettings() {

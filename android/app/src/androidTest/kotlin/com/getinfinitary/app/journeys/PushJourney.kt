@@ -75,7 +75,7 @@ class PushJourney : AlertJourney() {
         assertEquals(registered.getJSONArray("keys").getString(0), sha256(kept.computers.single().key).take(16))
 
         tap(By.res("settings-button"))
-        val state = requireVisible(By.res("push-state"), "Settings' Notifications line")
+        val state = settingsReveal(By.res("push-state"), "Settings' Notifications line")
         assertTrue(state.text, state.text.startsWith("On."))
         picture("push-settings-on")
         back()
