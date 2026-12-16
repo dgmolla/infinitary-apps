@@ -1149,6 +1149,11 @@ export class FirstmateAgent {
     });
   }
 
+  /** Whether any of the captain's messages was spoken on a call (`captain_asks.spoken`). */
+  private anySpoken(askIds: readonly string[]): boolean {
+    return askIds.some((id) => this.options.tasks.capture.getAsk(id)?.spoken === true);
+  }
+
   /**
    * Every word of the captain's the turn read - messages, clicks' labels and
    * other acts of theirs - for the digest a seat move carries.
@@ -1198,7 +1203,7 @@ export class FirstmateAgent {
     // earlier one names what the work answers, never who asked it now, so an
     // action naming only earlier ones resolves as one naming no message.
     const held = named?.messages.filter((id) => messages.includes(id)) ?? [];
-    if (held.length > 0) return messageAuthority(this.wordsOf(held));
+    if (held.length > 0) return messageAuthority(this.wordsOf(held), this.anySpoken(held));
     if (named?.origin) {
       const read = reads.find((entry) => entry.turnOrigin === named.origin);
       return read ? sourceAuthority(read.source) : NO_AUTHORITY;
@@ -1212,7 +1217,10 @@ export class FirstmateAgent {
       }
       const current = this.asks.current()?.id;
       const latest = current && messages.includes(current) ? current : messages.at(-1);
-      return messageAuthority(this.wordsOf(latest ? [latest] : []));
+      return messageAuthority(
+        this.wordsOf(latest ? [latest] : []),
+        latest ? this.anySpoken([latest]) : false,
+      );
     }
     const unnamed = unnamedAuthority(others);
     if (!("refused" in unnamed)) return unnamed;

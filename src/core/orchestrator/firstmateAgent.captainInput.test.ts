@@ -9,8 +9,8 @@ import { initOverflowDir } from "../overflow";
  * input, not attached files or a replay of accepted work. These disposable
  * submissions use the real composer producer, agent and SQLite ask owner.
  * Classification quality and provider access are not simulated here.
- * INF-13678: a message spoken on a voice call is never the captain's own
- * text, so the actions that need their typed words stay typed-only.
+ * INF-13678: a message spoken on a voice call keeps no captain text, so the
+ * correction detector and a retry never read a transcript as typed input.
  */
 fakeClockEachTest();
 

@@ -55,7 +55,8 @@ Grok reads no conversation item as context, so the card rides the session's inst
 
 Each `work` call goes to the first mate's real turn loop (`FirstmateAgent.converse`) as a message marked spoken, with the card in front as its visible card.
 A spoken message is saved like a typed one, with `captain_asks.spoken = 1`, and the first mate's wake carries a note that it was spoken: it answers every spoken message since its last reply in one or two short sentences for the ear, puts anything longer and any choice on a card, and asks on a card for an action that needs the person's own typed words (`SPOKEN_ON_A_CALL_NOTE`, `src/core/orchestrator/wakes.ts`).
-A spoken message is never the captain's own text, so the own-words actions stay typed-only.
+A spoken message keeps no captain text (`captainAskText`), so the correction detector and a retry never read it as typed input, and its authority is marked spoken (`ActionAuthority.spoken`), so a direction cannot cite it as heard from `turn` (docs/knowledge.md, "Heard from the captain").
+It still passes the holds an ask passes, such as the card-question hold, and the actions that need the person's own typed words and every merge stay on cards.
 
 `CallBridge` (`src/core/call/callBridge.ts`) matches the first mate's replies to the voice's requests:
 

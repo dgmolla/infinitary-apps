@@ -35,14 +35,19 @@ export type HeldRead = { source: HeldSource; turnOrigin?: TurnOrigin | undefined
  * What one action may do on the source it names, as every consent check
  * reads it. `origin` is the knowledge stamp, `canCreate` whether kept words
  * on the record may be cited, `appWake` the app actor's wake, `typed` whether
- * the source is words the captain typed, `asked` the captain's words it
- * carries and `clicks` the card choices it is.
+ * the source is words the captain typed, `spoken` whether any of those
+ * words were spoken on a call rather than typed, `asked` the captain's words
+ * it carries and `clicks` the card choices it is. A spoken message is still
+ * `typed` for every hold an ask passes (the approved call plan counts spoken
+ * words as an ask); only the citation of the captain's own typed words, a
+ * direction heard from `turn`, reads `spoken`.
  */
 export type ActionAuthority = {
   origin: KnowledgeOrigin;
   canCreate: boolean;
   appWake: "captain" | "captain-choice" | "scheduled" | "other";
   typed: boolean;
+  spoken?: true;
   asked: readonly string[];
   clicks: readonly ChoseOrigin[];
 };
@@ -57,13 +62,14 @@ export const NO_AUTHORITY: ActionAuthority = {
   clicks: [],
 };
 
-/** Messages the captain typed: full authority, with their words. */
-export function messageAuthority(words: readonly string[]): ActionAuthority {
+/** The captain's messages: full authority, with their words, `spoken` when any came from a call. */
+export function messageAuthority(words: readonly string[], spoken = false): ActionAuthority {
   return {
     origin: "captain-turn",
     canCreate: true,
     appWake: "captain",
     typed: true,
+    ...(spoken ? { spoken: true as const } : {}),
     asked: words,
     clicks: [],
   };

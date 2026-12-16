@@ -246,6 +246,37 @@ describe("what a change that cites none of the turn's words is told first", () =
     expect(readDirection(knowledge, "squash").heard).toBeUndefined();
   });
 
+  // INF-13678's approved call plan: the actions that need the captain's own
+  // typed words stay on cards on a call; docs/knowledge.md says `turn` is
+  // for words the captain typed this turn.
+  it("refuses turn for words spoken on a call, and offers no turn citation when it saves unheard", async () => {
+    const h = setup({ silent: true });
+    const knowledge = h.knowledge as KnowledgeService;
+    bindDirections(h.agent, knowledge);
+    await h.agent.converse({ text: "From now on, squash-merge every pull request.", spoken: true });
+    expect(
+      await direction(
+        h,
+        { op: "add", id: "squash", text: "Squash-merge every pull request.", from: "turn" },
+        "The captain said it on the call.",
+      ),
+    ).toContain(
+      `${DIRECTION_REFUSED} This turn's words were spoken on a call, not typed: save the change on your own judgment by leaving from out, or ask the captain on a card and cite that card's id.`,
+    );
+    expect(knowledge.directions.read({ id: "squash" })).toEqual({ state: "missing" });
+    const answer = await direction(
+      h,
+      { op: "add", id: "squash", text: "Squash-merge every pull request." },
+      "The captain said it on the call.",
+    );
+    expect(JSON.parse(answer).notice).toBe(
+      "Not heard: this change cited no words of the captain's, though this turn carries words the captain spoke on a call. " +
+        "Revision 1 of d:squash is saved on your judgment alone, so no crewmate can use it as the captain's yes. " +
+        "None of this turn's words or clicks would pass as its citation.",
+    );
+    expect(readDirection(knowledge, "squash").heard).toBeUndefined();
+  });
+
   it("names the clicked card as the citation that passes, and that citation hears it", async () => {
     const h = setup({ silent: true });
     const knowledge = h.knowledge as KnowledgeService;
