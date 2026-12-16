@@ -1,6 +1,7 @@
 package com.getinfinitary.app.journeys
 
 import android.content.Intent
+import android.graphics.Rect
 import android.net.Uri
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -364,16 +365,34 @@ abstract class Journey {
 
     /**
      * Pages the open Settings sheet a step, false once it is at that end. The sheet animates a step, so the step waits
-     * until the sheet stops scrolling: a reading taken mid-step sees rows the next step carries past unread. The end is
-     * read from the sheet's offered actions, since a step's answer can say no while the sheet still moves on.
+     * until the sheet's parts stand still on two readings in a row, at most a second: a reading taken mid-step sees rows
+     * the next step carries past unread. The end is read from the sheet's offered actions, since a step's answer can say
+     * no while the sheet still moves on.
      */
     private fun settingsScroll(forward: Boolean): Boolean {
         val action = if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
         val page = settingsSheet() ?: return false
         if (page.actionList.none { it.id == action }) return false
-        device.performActionAndWait({ page.performAction(action) }, Until.scrollFinished(if (forward) Direction.DOWN else Direction.UP), SCROLL_SETTLE_MS)
-        device.waitForIdle()
+        val before = settingsPlaces()
+        page.performAction(action)
+        val deadline = SystemClock.uptimeMillis() + SCROLL_SETTLE_MS
+        var last = before
+        var moved = false
+        while (SystemClock.uptimeMillis() < deadline) {
+            SystemClock.sleep(SCROLL_READ_MS)
+            val now = settingsPlaces()
+            if (now != before) moved = true
+            if (moved && now == last) break
+            last = now
+        }
         return true
+    }
+
+    /** Where the open Settings sheet's parts stand on screen, which changes while the sheet scrolls. */
+    private fun settingsPlaces(): List<Int> {
+        val page = settingsSheet() ?: return emptyList()
+        val bounds = Rect()
+        return (0 until page.childCount).mapNotNull { index -> page.getChild(index)?.let { it.getBoundsInScreen(bounds); bounds.top } }
     }
 
     protected fun settingsSheet(): AccessibilityNodeInfo? {
@@ -427,8 +446,10 @@ abstract class Journey {
         const val SHEET_SCROLLS = 6
         const val SETTINGS_SCROLLS = 20
         const val SETTINGS_NUDGES = 4
-        /** The longest a step of the Settings sheet is waited for; a refused step sends no scroll and waits it all. */
+        /** The longest a step of the Settings sheet is waited for; a refused step moves nothing and waits it all. */
         private const val SCROLL_SETTLE_MS = 1_000L
+        /** How far apart the sheet's places are read while a step settles: under a frame would read one frame twice. */
+        private const val SCROLL_READ_MS = 50L
         /** The longest a turn of the row is waited for; on a busy emulator a turn takes about a second. */
         private const val TURN_MS = 5_000L
         private const val CONTROL_BUDGET_MS = 60_000

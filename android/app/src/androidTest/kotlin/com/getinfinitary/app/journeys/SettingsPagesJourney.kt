@@ -10,6 +10,7 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.UiObject2
 import com.getinfinitary.app.SettingsScript
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Test
@@ -99,7 +100,8 @@ class SettingsPagesJourney : TalkJourney() {
      * The script's two ways give the same page: the page the shared runner last built is built again in a web view of its
      * own, from the same answers, and the two agree word for word. The runner's way follows what the system offers. A
      * process holds one sandbox at a time, so the journey reads only whether the system offers one: every system image the
-     * check runs on that offers it runs a script past the transaction limit too.
+     * check runs on that offers it runs a script past the transaction limit too. A page given up while its sandbox connects
+     * leaves the next page in a sandbox.
      */
     private fun engine() {
         val context = instrumentation.targetContext
@@ -111,6 +113,16 @@ class SettingsPagesJourney : TalkJourney() {
         val other = runBlocking { web.page(name, input) }
         requireThat(web.way == "web", "The second runner built its page in ${web.way}")
         requireThat(shared == other, "The $name page differs between ${script.way} and the web view:\n$shared\n---\n$other")
+        if (sandboxed) {
+            // A page given up while its sandbox connects, as a closed page is: javascriptengine 1.1.1 keeps its own bound
+            // flag set after a cancelled connect, which once left every later page in the web view.
+            runBlocking {
+                script.end()
+                withTimeoutOrNull(1) { script.page(name, input) }
+                script.page(name, input)
+            }
+            requireThat(script.way == "sandbox", "After a page was given up while its sandbox connected, the next was built in ${script.way}")
+        }
     }
 
     private fun intelligence() {
