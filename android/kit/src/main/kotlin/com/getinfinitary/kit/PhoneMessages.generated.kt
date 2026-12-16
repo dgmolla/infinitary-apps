@@ -1170,8 +1170,6 @@ object PhoneMessages {
     fun `commandBrowserControlWords`(): String = PhoneWords.format("commandBrowserControlWords", listOf())
     fun `commandBrowserPage`(): String = PhoneWords.format("commandBrowserPage", listOf())
     fun `commandBrowserPageWords`(): String = PhoneWords.format("commandBrowserPageWords", listOf())
-    fun `commandCallToggle`(): String = PhoneWords.format("commandCallToggle", listOf())
-    fun `commandCallToggleWords`(): String = PhoneWords.format("commandCallToggleWords", listOf())
     fun `commandCancel`(): String = PhoneWords.format("commandCancel", listOf())
     fun `commandCancelWords`(): String = PhoneWords.format("commandCancelWords", listOf())
     fun `commandCardsChoice1`(): String = PhoneWords.format("commandCardsChoice1", listOf())

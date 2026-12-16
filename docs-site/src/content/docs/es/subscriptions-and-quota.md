@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Suscripciones y asignación
@@ -435,7 +435,7 @@ Tab llega a cada interruptor y Espacio lo activa o desactiva.
 
 ## Voz en vivo {#live-voice}
 
-En **Inteligencia**, **Modelos** termina con **Voz en vivo**: el modelo con el que habla tu primer oficial cuando lo [llamas](/es/the-first-mate/#talk-on-a-call).
+En **Inteligencia**, **Modelos** termina con **Voz en vivo**: el modelo con el que habla tu primer oficial cuando lo llamas.
 Enumera cada modelo de voz en vivo al que llegan tus inicios de sesión:
 
 - **Grok Voice** aparece mientras haya una suscripción de Grok conectada en esta computadora, y cada llamada cuenta para su asignación.

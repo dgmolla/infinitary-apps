@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abonnements et allocation
@@ -435,7 +435,7 @@ Tab atteint chaque interrupteur, et Espace l’active ou le désactive.
 
 ## Voix en direct {#live-voice}
 
-Sous **Intelligence**, **Modèles** se termine par **Voix en direct** : le modèle dans lequel votre second parle quand vous [l’appelez](/fr/the-first-mate/#talk-on-a-call).
+Sous **Intelligence**, **Modèles** se termine par **Voix en direct** : le modèle dans lequel votre second parle quand vous l’appelez.
 Elle liste chaque modèle de voix en direct que vos connexions atteignent :
 
 - **Grok Voice** s’affiche tant qu’un abonnement Grok est connecté sur cet ordinateur, et chaque appel compte sur son allocation.

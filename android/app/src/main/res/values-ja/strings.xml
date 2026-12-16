@@ -1296,8 +1296,6 @@
     <string name="commandBrowserControlWords">引き渡し, 引き継ぐ, 戻す, ブラウザ</string>
     <string name="commandBrowserPage">ブラウザのページへ移動</string>
     <string name="commandBrowserPageWords">ページ, ブラウザ, 戻る, フォーカス</string>
-    <string name="commandCallToggle">一等航海士に電話をかける、または通話を終了</string>
-    <string name="commandCallToggleWords">音声, 話す, 電話, しゃべる, 切る</string>
     <string name="commandCancel">キャンセル</string>
     <string name="commandCancelWords">エスケープ, 閉じる, 戻る</string>
     <string name="commandCardsChoice1">推奨の選択肢を押す</string>

@@ -6,6 +6,7 @@ To the person the voice is the first mate: it speaks in the first person and nev
 Dictation (`docs/architecture.md` §8) is unchanged and stays on this computer; a call is the one place speech leaves it, and only on the person's own provider account.
 
 The call's look is not built here; it sits on `useCallStore` (`src/renderer/src/call/callController.ts`), which any control reads.
+Nothing in the window starts a call yet: no key, no command and no control calls `startCall` until the call's look adds them, so a call never runs without something on screen saying so.
 
 ## Settings
 
@@ -38,7 +39,7 @@ The session itself carries only that token, so the key never reaches the call or
 
 `inf:call:start` opens a call for the window that asks (`Calls`, `src/core/call/calls.ts`); one call at a time.
 Its pushes, `inf:call:live`, go to that window alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, and how many requests are still working.
-It ends when the person hangs up, the window goes, the provider closes it, or it fails. ⌥⌘C (`call.toggle`, `docs/keyboard.md`) starts a call or ends the one on; while a call is on the dictation key does nothing else and the ambient music hushes.
+It ends when the person hangs up (`endCall`), the window goes, the provider closes it, or it fails; while a call is on the dictation key does nothing else and the ambient music hushes.
 
 ### What the voice is told
 
@@ -76,6 +77,7 @@ The main process allows the window's microphone during a call even with dictatio
 The person's spoken words reach the record as the messages the first mate answers, marked spoken; the first mate's replies are its own replies.
 The provider's transcript of the call stays in the window's memory for captions and goes with it.
 A call's tokens land in usage with the task id `live-voice-call`, and a test call's with `live-voice-check`, on the Grok account or as Google's model, so both count as other work (`docs/usage.md`).
+Usage holds only what the provider reports: a call's minutes are not recorded, and a provider that reports no tokens, as Grok Voice did in every measured call, leaves nothing in usage.
 
 ## Stand-ins
 

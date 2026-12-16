@@ -15,9 +15,11 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
  * "a real time continuous chat experience ... like a phone call with the
  * first mate". With a Grok subscription sign-in, Settings > Intelligence >
  * Models lists Grok Voice under Live voice; picking it goes through its
- * approval screen and one test call, by keyboard alone; then ⌥⌘C starts a
- * call whose microphone asks for echo cancellation, whose spoken request
- * reaches the first mate as a message marked spoken, and ⌥⌘C again hangs up.
+ * approval screen and one test call, by keyboard alone; then a call through
+ * the window's call connection sends its speech to the voice, its spoken
+ * request reaches the first mate as a message marked spoken, and hanging up
+ * closes the voice's session. No key or control starts a call until the
+ * call's own look adds one, so this starts it where that look will.
  *
  * The voice is a stand-in for xAI's realtime address (docs/live-voice.md,
  * "Stand-ins"), so this shows what the app sends and does, never what a
@@ -79,7 +81,7 @@ const spokenMessages = (userDataDir: string) =>
       }[],
   );
 
-test("a Grok subscription's Grok Voice is picked by keyboard after its test call, and ⌥⌘C holds a call with it", async () => {
+test("a Grok subscription's Grok Voice is picked by keyboard after its test call, and holds a call", async () => {
   standIn = new GrokVoiceStandIn();
   const url = await standIn.start();
   const userDataDir = scratchDir("infinitary-live-voice-call-");
@@ -128,29 +130,17 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
     await group.screenshot({ path: test.info().outputPath("live-voice-group.png") });
   });
 
-  await test.step("⌥⌘C starts a call with echo cancellation and hangs up", async () => {
-    await pressKey(page.locator("body"), "Escape");
-    await page.evaluate(() => {
-      const asked: MediaStreamConstraints[] = [];
-      const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-      (window as { callMicrophone?: MediaStreamConstraints[] }).callMicrophone = asked;
-      navigator.mediaDevices.getUserMedia = (constraints) => {
-        if (constraints) asked.push(constraints);
-        return real(constraints);
-      };
+  await test.step("a call sends speech to the voice and hangs up", async () => {
+    const callId = await page.evaluate(async () => {
+      const started = await window.infinitary.voice.callStart({});
+      return started.started ? started.callId : started.reason;
     });
-    await pressWindowKey(app.app, "C", ["meta", "alt"]);
-
     await expect.poll(() => standIn?.urls.length).toBe(2);
-    await expect
-      .poll(() =>
-        page.evaluate(
-          () =>
-            (window as { callMicrophone?: MediaStreamConstraints[] }).callMicrophone?.[0]?.audio,
-        ),
-      )
-      .toMatchObject({ echoCancellation: true, noiseSuppression: true, autoGainControl: true });
-    // The fake microphone's sound reaches the voice.
+    // 100 ms of 16 kHz silence, as the window's capture sends it.
+    await page.evaluate(([id, pcm]) => window.infinitary.voice.callAudio(id, pcm), [
+      callId,
+      btoa("\0".repeat(3200)),
+    ] as const);
     await expect
       .poll(() => standIn?.received.some((message) => message.type === "input_audio_buffer.append"))
       .toBe(true);
@@ -160,7 +150,7 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
       .poll(() => spokenMessages(userDataDir), { timeout: 30_000 })
       .toEqual([{ text: "Show me the board" }]);
 
-    await pressWindowKey(app.app, "C", ["meta", "alt"]);
+    await page.evaluate((id) => window.infinitary.voice.callEnd(id), callId);
     await expect.poll(() => standIn?.closes).toBe(2);
   });
 });

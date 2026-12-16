@@ -70,17 +70,6 @@ What you say is turned into text on your computer, and you can edit it before se
 You can talk for as long as you need: every two minutes or so, the words so far go into the message while Infinitary keeps listening. After 20 minutes it stops listening, keeps every word and says so under the message box; the press you meant as stop starts nothing new.
 To change the key, or turn dictation off, use **Dictation** in [Settings → General](/settings/#general).
 
-### Talk on a call
-
-You can also hold a spoken conversation with your first mate, like a phone call.
-First pick the voice it talks in, under **Live voice** in [Settings → Intelligence](/subscriptions-and-quota/#live-voice).
-Then press ⌥⌘C to call, and ⌥⌘C again to hang up; **Call your first mate or end the call** in command search does the same.
-Your first mate hears you, answers out loud, and knows which card is in front of you.
-When you ask for something to be done, it does it as it would for a typed message, and tells you when it is done.
-Anything long, and any choice, it puts on a card for you to read.
-An action that waits for your own click, such as a merge, still waits for it on its card.
-Your words on a call go into your conversation as text. The sound itself is never kept.
-
 ### Answer it on a card
 
 The header of a card your first mate writes names the model that wrote that version and, when known, its reasoning level.

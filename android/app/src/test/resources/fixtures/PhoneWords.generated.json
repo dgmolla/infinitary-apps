@@ -1144,8 +1144,6 @@
   {"said":{"m":"commandBrowserControlWords"},"words":"handback, take, return, browser"},
   {"said":{"m":"commandBrowserPage"},"words":"Go to the browser page"},
   {"said":{"m":"commandBrowserPageWords"},"words":"page, browser, back, focus"},
-  {"said":{"m":"commandCallToggle"},"words":"Call your first mate or end the call"},
-  {"said":{"m":"commandCallToggleWords"},"words":"voice, talk, phone, speak, hang up"},
   {"said":{"m":"commandCancel"},"words":"Cancel"},
   {"said":{"m":"commandCancelWords"},"words":"escape, esc, close, back"},
   {"said":{"m":"commandCardsChoice1"},"words":"Press the recommended choice"},

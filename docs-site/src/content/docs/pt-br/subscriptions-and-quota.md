@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Assinaturas e franquia
@@ -435,7 +435,7 @@ Tab chega a cada botão, e Espaço liga ou desliga.
 
 ## Voz ao vivo {#live-voice}
 
-Em **Inteligência**, **Modelos** termina com **Voz ao vivo**: o modelo em que o seu imediato fala quando você [liga para ele](/pt-br/the-first-mate/#talk-on-a-call).
+Em **Inteligência**, **Modelos** termina com **Voz ao vivo**: o modelo em que o seu imediato fala quando você liga para ele.
 Ela lista cada modelo de voz ao vivo que os seus logins alcançam:
 
 - **Grok Voice** aparece enquanto uma assinatura do Grok está conectada neste computador, e cada ligação conta na franquia dela.

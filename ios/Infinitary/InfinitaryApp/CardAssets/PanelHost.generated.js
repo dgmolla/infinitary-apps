@@ -42048,68 +42048,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `page, browser, back, focus`;
   }
-  function commandCallToggle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الاتصال بنائب القبطان أو إنهاء المكالمة`;
-      case "de":
-        return `Deinen ersten Offizier anrufen oder den Anruf beenden`;
-      case "es":
-        return `Llamar a tu primer oficial o colgar`;
-      case "fr":
-        return `Appeler votre second ou terminer l’appel`;
-      case "ja":
-        return `一等航海士に電話をかける、または通話を終了`;
-      case "ko":
-        return `일등항해사에게 전화하거나 통화 끝내기`;
-      case "pt-BR":
-        return `Ligar para seu imediato ou encerrar a ligação`;
-      case "ru":
-        return `Позвонить старпому или завершить звонок`;
-      case "vi":
-        return `Gọi thuyền phó hoặc kết thúc cuộc gọi`;
-      case "zh-Hans":
-        return `呼叫你的大副或结束通话`;
-      case "zh-Hant":
-        return `呼叫你的大副或結束通話`;
-      case "en-XA":
-        return `[Çáļļ ýöûŕ ƒîŕšţ ɱáţé öŕ éñð ţĥé çáļļ ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Call your first mate or end the call‬`;
-    }
-    return `Call your first mate or end the call`;
-  }
-  function commandCallToggleWords() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `صوت, تحدث, هاتف, كلام, إنهاء المكالمة`;
-      case "de":
-        return `Stimme, sprechen, Telefon, reden, auflegen`;
-      case "es":
-        return `voz, hablar, teléfono, conversar, colgar`;
-      case "fr":
-        return `voix, parler, téléphone, dire, raccrocher`;
-      case "ja":
-        return `音声, 話す, 電話, しゃべる, 切る`;
-      case "ko":
-        return `음성, 대화, 전화, 말하기, 끊기`;
-      case "pt-BR":
-        return `voz, falar, telefone, conversar, desligar`;
-      case "ru":
-        return `голос, говорить, телефон, разговор, положить трубку`;
-      case "vi":
-        return `giọng nói, nói chuyện, điện thoại, nói, cúp máy`;
-      case "zh-Hans":
-        return `语音, 说话, 电话, 讲话, 挂断`;
-      case "zh-Hant":
-        return `語音, 說話, 電話, 講話, 掛斷`;
-      case "en-XA":
-        return `[ṽöîçé, ţáļķ, þĥöñé, šþéáķ, ĥáñĝ ûþ ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮voice, talk, phone, speak, hang up‬`;
-    }
-    return `voice, talk, phone, speak, hang up`;
-  }
   function commandCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -220674,8 +220612,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandBrowserControlWords,
     commandBrowserPage,
     commandBrowserPageWords,
-    commandCallToggle,
-    commandCallToggleWords,
     commandCancel,
     commandCancelWords,
     commandCardsChoice1,
@@ -226999,8 +226935,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandBrowserControlWords": [],
     "commandBrowserPage": [],
     "commandBrowserPageWords": [],
-    "commandCallToggle": [],
-    "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
     "commandCardsChoice1": [],
@@ -233461,21 +233395,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [],
       get searchWords() {
         return searchWords(commandFirstmateReplyWords());
-      }
-    },
-    // A call with the first mate (docs/live-voice.md): the same key starts
-    // one and ends the one on.
-    "call.toggle": {
-      get label() {
-        return commandCallToggle();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "navigate",
-      keys: [{ key: "c", meta: true, alt: true }],
-      get searchWords() {
-        return searchWords(commandCallToggleWords());
       }
     },
     // Taking back the newest message within a minute of sending it

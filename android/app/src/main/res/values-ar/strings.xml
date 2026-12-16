@@ -1616,8 +1616,6 @@
     <string name="commandBrowserControlWords">تسليم, تولّي, إعادة, متصفح</string>
     <string name="commandBrowserPage">الانتقال إلى صفحة المتصفح</string>
     <string name="commandBrowserPageWords">صفحة, متصفح, رجوع, تركيز</string>
-    <string name="commandCallToggle">الاتصال بنائب القبطان أو إنهاء المكالمة</string>
-    <string name="commandCallToggleWords">صوت, تحدث, هاتف, كلام, إنهاء المكالمة</string>
     <string name="commandCancel">إلغاء</string>
     <string name="commandCancelWords">هروب, إغلاق, رجوع</string>
     <string name="commandCardsChoice1">ضغط الخيار الموصى به</string>

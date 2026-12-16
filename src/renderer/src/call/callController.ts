@@ -154,9 +154,3 @@ export function endCall(): void {
   if (callId) void window.infinitary.voice.callEnd(callId).catch(() => {});
   stopHere("hung-up");
 }
-
-/** The keyboard command: a call starts, or the one on ends. */
-export function toggleCall(): void {
-  if (useCallStore.getState().state === "idle") void startCall();
-  else endCall();
-}

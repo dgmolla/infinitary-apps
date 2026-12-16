@@ -537,8 +537,6 @@ const REFUSALS: Readonly<
   // From anywhere, Settings included: it goes home to the conversation,
   // which says so while it holds nothing yet.
   "firstmate.reply": () => null,
-  // Whether a live voice model is ready is the core's to say; the call says why it could not start.
-  "call.toggle": (s) => (s.recording ? m.refuseARecordingIsRunning() : null),
   // Only the newest message, for a minute after it was sent, from a window that may change things.
   "message.take-back": (s) =>
     changesOff(s.thisMac) && isView(s.thisMac)

@@ -1296,8 +1296,6 @@
     <string name="commandBrowserControlWords">交還, 接手, 歸還, 瀏覽器</string>
     <string name="commandBrowserPage">前往瀏覽器頁面</string>
     <string name="commandBrowserPageWords">頁面, 瀏覽器, 返回, 焦點</string>
-    <string name="commandCallToggle">呼叫你的大副或結束通話</string>
-    <string name="commandCallToggleWords">語音, 說話, 電話, 講話, 掛斷</string>
     <string name="commandCancel">取消</string>
     <string name="commandCancelWords">跳出, 關閉, 返回</string>
     <string name="commandCardsChoice1">按下建議的選項</string>

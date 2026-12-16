@@ -19,8 +19,6 @@
   "commandBrowserControlWords": "handback, take, return, browser",
   "commandBrowserPage": "Go to the browser page",
   "commandBrowserPageWords": "page, browser, back, focus",
-  "commandCallToggle": "Call your first mate or end the call",
-  "commandCallToggleWords": "voice, talk, phone, speak, hang up",
   "commandCancel": "Cancel",
   "commandCancelWords": "escape, esc, close, back",
   "commandCardsChoice1": "Press the recommended choice",

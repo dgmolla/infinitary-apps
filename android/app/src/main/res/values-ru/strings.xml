@@ -1488,8 +1488,6 @@
     <string name="commandBrowserControlWords">передать, взять, вернуть, браузер</string>
     <string name="commandBrowserPage">Перейти к странице в браузере</string>
     <string name="commandBrowserPageWords">страница, браузер, назад, фокус</string>
-    <string name="commandCallToggle">Позвонить старпому или завершить звонок</string>
-    <string name="commandCallToggleWords">голос, говорить, телефон, разговор, положить трубку</string>
     <string name="commandCancel">Отменить</string>
     <string name="commandCancelWords">escape, esc, закрыть, назад</string>
     <string name="commandCardsChoice1">Нажать рекомендуемый вариант</string>

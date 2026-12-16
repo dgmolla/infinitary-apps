@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: 訂閱方案與額度
@@ -435,7 +435,7 @@ Tab 可移到每個開關，Space 可開啟或關閉它。
 
 ## 即時語音 {#live-voice}
 
-在 **智慧等級** 底下，**模型** 的最後一項是 **即時語音**：你[呼叫大副](/zh-hant/the-first-mate/#talk-on-a-call)時它說話所用的模型。
+在 **智慧等級** 底下，**模型** 的最後一項是 **即時語音**：你呼叫大副時它說話所用的模型。
 這裡列出你的登入能用到的每個即時語音模型：
 
 - **Grok Voice** 在這台電腦上連接了 Grok 訂閱時才會顯示，每次通話都計入其額度。

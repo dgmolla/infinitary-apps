@@ -14,8 +14,6 @@ source:
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
     "3adc744187b46873"
-  "#talk-on-a-call":
-    "f2935d3ec2b507b2"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -94,17 +92,6 @@ Sous Linux et Windows, la touche est Ctrl droite.
 Ce que vous dites est transformé en texte sur votre ordinateur, et vous pouvez le modifier avant de l’envoyer.
 Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant qu'Infinitary continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
 Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [Réglages → Général](/fr/settings/#general).
-
-### Parler pendant un appel {#talk-on-a-call}
-
-Vous pouvez aussi tenir une conversation à voix haute avec votre second, comme un appel téléphonique.
-Choisissez d’abord la voix dans laquelle il parle, sous **Voix en direct** dans [Réglages → Intelligence](/fr/subscriptions-and-quota/#live-voice).
-Appuyez ensuite sur ⌥⌘C pour appeler, et de nouveau sur ⌥⌘C pour raccrocher ; **Appeler votre second ou terminer l’appel** dans la recherche de commandes fait de même.
-Votre second vous entend, répond à voix haute et sait quelle carte se trouve devant vous.
-Quand vous demandez que quelque chose soit fait, il le fait comme pour un message tapé, et vous dit quand c’est fait.
-Il met tout ce qui est long, et chaque choix, sur une carte que vous lirez.
-Une action qui attend votre propre clic, comme une fusion, l’attend toujours sur sa carte.
-Vos paroles pendant un appel entrent dans votre conversation sous forme de texte. Le son lui-même n’est jamais conservé.
 
 ### Lui répondre sur une carte {#answer-it-on-a-card}
 

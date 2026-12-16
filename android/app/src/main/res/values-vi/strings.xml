@@ -1296,8 +1296,6 @@
     <string name="commandBrowserControlWords">bàn giao, tiếp quản, trả lại, trình duyệt</string>
     <string name="commandBrowserPage">Đi tới trang trình duyệt</string>
     <string name="commandBrowserPageWords">trang, trình duyệt, quay lại, tiêu điểm</string>
-    <string name="commandCallToggle">Gọi thuyền phó hoặc kết thúc cuộc gọi</string>
-    <string name="commandCallToggleWords">giọng nói, nói chuyện, điện thoại, nói, cúp máy</string>
     <string name="commandCancel">Hủy</string>
     <string name="commandCancelWords">escape, esc, đóng, quay lại</string>
     <string name="commandCardsChoice1">Nhấn lựa chọn được khuyên dùng</string>

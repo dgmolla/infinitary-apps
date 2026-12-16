@@ -1360,8 +1360,6 @@
     <string name="commandBrowserControlWords">übergeben, übernehmen, zurückgeben, Browser</string>
     <string name="commandBrowserPage">Zur Browserseite wechseln</string>
     <string name="commandBrowserPageWords">Seite, Browser, zurück, Fokus</string>
-    <string name="commandCallToggle">Deinen ersten Offizier anrufen oder den Anruf beenden</string>
-    <string name="commandCallToggleWords">Stimme, sprechen, Telefon, reden, auflegen</string>
     <string name="commandCancel">Abbrechen</string>
     <string name="commandCancelWords">Esc, schließen, zurück, abbrechen</string>
     <string name="commandCardsChoice1">Die empfohlene Wahl drücken</string>

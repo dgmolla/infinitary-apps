@@ -14,8 +14,6 @@ source:
     "db34374a8b8bda8c"
   "#talk-instead-of-typing":
     "3adc744187b46873"
-  "#talk-on-a-call":
-    "f2935d3ec2b507b2"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -94,17 +92,6 @@ Unter Linux und Windows ist die Taste die rechte Ctrl-Taste.
 Was du sagst, wird auf deinem Computer in Text umgewandelt, und du kannst es vor dem Senden bearbeiten.
 Du kannst so lange sprechen, wie du brauchst: etwa alle zwei Minuten kommen die bisherigen Worte in die Nachricht, während Infinitary weiter zuhört. Nach 20 Minuten hört es auf zuzuhören, behält jedes Wort und sagt es unter dem Nachrichtenfeld; der Tastendruck, mit dem du aufhören wolltest, startet nichts Neues.
 Um die Taste zu ändern oder das Diktat auszuschalten, nutz **Diktat** unter [Einstellungen → Allgemein](/de/settings/#general).
-
-### Bei einem Anruf sprechen {#talk-on-a-call}
-
-Du kannst mit deinem ersten Offizier auch eine gesprochene Unterhaltung führen, wie bei einem Telefonanruf.
-Wähl zuerst die Stimme, in der er spricht, unter **Live-Sprache** in [Einstellungen → Intelligenz](/de/subscriptions-and-quota/#live-voice).
-Drück dann ⌥⌘C, um anzurufen, und noch einmal ⌥⌘C, um aufzulegen; **Deinen ersten Offizier anrufen oder den Anruf beenden** in der Befehlssuche tut dasselbe.
-Dein erster Offizier hört dich, antwortet laut und weiß, welche Karte du gerade vor dir hast.
-Bittest du um etwas, erledigt er es wie bei einer getippten Nachricht und sagt dir, wenn es erledigt ist.
-Alles Lange und jede Entscheidung legt er dir zum Lesen auf eine Karte.
-Eine Aktion, die auf deinen eigenen Klick wartet, etwa ein Zusammenführen, wartet auf ihrer Karte weiter darauf.
-Deine Worte bei einem Anruf kommen als Text in deine Unterhaltung. Der Ton selbst wird nie gespeichert.
 
 ### Auf einer Karte antworten {#answer-it-on-a-card}
 

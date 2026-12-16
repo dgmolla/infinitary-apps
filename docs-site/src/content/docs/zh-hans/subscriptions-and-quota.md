@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: 订阅和额度
@@ -435,7 +435,7 @@ Tab 可移到每个开关，Space 可开启或关闭它。
 
 ## 实时语音 {#live-voice}
 
-在 **智能** 下，**模型** 的最后一项是 **实时语音**：你[呼叫大副](/zh-hans/the-first-mate/#talk-on-a-call)时它说话所用的模型。
+在 **智能** 下，**模型** 的最后一项是 **实时语音**：你呼叫大副时它说话所用的模型。
 这里列出你的登录能用到的每个实时语音模型：
 
 - **Grok Voice** 在这台电脑上连接了 Grok 订阅时才会显示，每次通话都计入其额度。

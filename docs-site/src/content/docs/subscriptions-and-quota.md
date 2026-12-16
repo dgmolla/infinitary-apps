@@ -382,7 +382,7 @@ Tab reaches each switch, and Space turns it on or off.
 
 ## Live voice
 
-Under **Intelligence**, **Models** ends with **Live voice**: the model your first mate talks in when you [call it](/the-first-mate/#talk-on-a-call).
+Under **Intelligence**, **Models** ends with **Live voice**: the model your first mate talks in when you call it.
 It lists every live voice model your sign-ins reach:
 
 - **Grok Voice** shows while a Grok subscription is connected on this computer, and each call counts on its allowance.

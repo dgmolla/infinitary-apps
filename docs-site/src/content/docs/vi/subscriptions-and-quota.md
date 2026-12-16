@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Gói đăng ký và hạn mức
@@ -435,7 +435,7 @@ Tab tới từng công tắc, và Space bật hoặc tắt nó.
 
 ## Giọng nói trực tiếp {#live-voice}
 
-Dưới **Trí tuệ**, **Mô hình** kết thúc bằng **Giọng nói trực tiếp**: mô hình mà thuyền phó dùng để nói khi bạn [gọi cho thuyền phó](/vi/the-first-mate/#talk-on-a-call).
+Dưới **Trí tuệ**, **Mô hình** kết thúc bằng **Giọng nói trực tiếp**: mô hình mà thuyền phó dùng để nói khi bạn gọi cho thuyền phó.
 Mục này liệt kê mọi mô hình giọng nói trực tiếp mà các đăng nhập của bạn tới được:
 
 - **Grok Voice** hiện khi có một gói đăng ký Grok được kết nối trên máy tính này, và mỗi cuộc gọi tính vào hạn mức của gói.

@@ -1424,8 +1424,6 @@
     <string name="commandBrowserControlWords">devolver, tomar, control, navegador</string>
     <string name="commandBrowserPage">Ir a la página del navegador</string>
     <string name="commandBrowserPageWords">página, navegador, volver, foco</string>
-    <string name="commandCallToggle">Llamar a tu primer oficial o colgar</string>
-    <string name="commandCallToggleWords">voz, hablar, teléfono, conversar, colgar</string>
     <string name="commandCancel">Cancelar</string>
     <string name="commandCancelWords">escape, cerrar, volver, atrás</string>
     <string name="commandCardsChoice1">Presionar la opción recomendada</string>

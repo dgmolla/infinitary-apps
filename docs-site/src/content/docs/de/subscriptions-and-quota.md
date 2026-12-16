@@ -49,7 +49,7 @@ source:
   "#image-generation":
     "c71828a1d99f3fb1"
   "#live-voice":
-    "2391647b04b5ce7f"
+    "8437309c70e55224"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abos und Kontingent
@@ -435,7 +435,7 @@ Tab erreicht jeden Schalter, und die Leertaste schaltet ihn ein oder aus.
 
 ## Live-Sprache {#live-voice}
 
-Unter **Intelligenz** endet **Modelle** mit **Live-Sprache**: dem Modell, in dem dein erster Offizier spricht, wenn du [ihn anrufst](/de/the-first-mate/#talk-on-a-call).
+Unter **Intelligenz** endet **Modelle** mit **Live-Sprache**: dem Modell, in dem dein erster Offizier spricht, wenn du ihn anrufst.
 Es listet jedes Live-Sprachmodell, das deine Anmeldungen erreichen:
 
 - **Grok Voice** erscheint, solange auf diesem Computer ein Grok-Abo verbunden ist, und jeder Anruf zählt auf dessen Kontingent.

@@ -1360,8 +1360,6 @@
     <string name="commandBrowserControlWords">handback, take, return, browser</string>
     <string name="commandBrowserPage">Go to the browser page</string>
     <string name="commandBrowserPageWords">page, browser, back, focus</string>
-    <string name="commandCallToggle">Call your first mate or end the call</string>
-    <string name="commandCallToggleWords">voice, talk, phone, speak, hang up</string>
     <string name="commandCancel">Cancel</string>
     <string name="commandCancelWords">escape, esc, close, back</string>
     <string name="commandCardsChoice1">Press the recommended choice</string>
