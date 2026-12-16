@@ -142,7 +142,7 @@ fun SettingsSheet(
     val overTailscale by session.overTailscale.collectAsState()
     val googleState = google?.state?.collectAsState()?.value
     val secrets = LocalSecrets.current
-    secrets?.approvals?.collectAsState()?.value
+    val approvalsAnswer = secrets?.approvals?.collectAsState()?.value
     val approves = secrets != null && secrets.standing != PhoneSecrets.Standing.Unavailable
     var page by rememberSaveable {
         mutableStateOf(
@@ -222,7 +222,6 @@ fun SettingsSheet(
     // Secrets approvals leaves for the list once the computer stops offering them or a read of them fails. A window made
     // anew waits for its first answer: until then the approvals read nothing, as after a failed read.
     var approvalsSeen by remember { mutableStateOf(false) }
-    val approvalsAnswer = secrets?.approvals?.collectAsState()?.value
     LaunchedEffect(approves, approvalsAnswer) {
         if (approves) approvalsSeen = true
         else if (page == SettingsPage.Approvals && (approvalsSeen || approvalsAnswer != null)) { phoneSide = true; page = SettingsPage.List }

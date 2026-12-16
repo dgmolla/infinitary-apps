@@ -69,7 +69,7 @@ extension PhoneJourney {
             "Started writing the spring newsletter")).firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         picture("sample-activity")
 
-        // Settings opens from the keyboard; About links the privacy policy, and Your computer leaves the sample.
+        // Settings opens from the keyboard; About links the privacy policy, and the computer's page leaves the sample.
         try await pressPhoneKey(",", modifiers: .command, in: app)
         // INF-14041: the First mate side shows the sample computer's own row, and none of the pages a computer answers.
         XCTAssertTrue(app.buttons["phone-settings-computer"].waitForPresence(timeout: 10), app.debugDescription)

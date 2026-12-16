@@ -117,7 +117,7 @@ on:
         type: boolean
         default: false
       site_visit:
-        description: "Let the sample part's iPad check press Return on General and visit the public privacy policy page (captain-approved proof runs only)"
+        description: "Let the sample part's iPad check press Return on About and visit the public privacy policy page (captain-approved proof runs only)"
         type: boolean
         default: false
       evidence_run:
