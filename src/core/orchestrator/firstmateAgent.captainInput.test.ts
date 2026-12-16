@@ -9,6 +9,8 @@ import { initOverflowDir } from "../overflow";
  * input, not attached files or a replay of accepted work. These disposable
  * submissions use the real composer producer, agent and SQLite ask owner.
  * Classification quality and provider access are not simulated here.
+ * INF-13678: a message spoken on a voice call is never the captain's own
+ * text, so the actions that need their typed words stay typed-only.
  */
 fakeClockEachTest();
 
@@ -59,5 +61,15 @@ describe("original composer input", () => {
     expect(retry).toBe(original);
     expect(h.tasks.capture.captainAskText(retry ?? "")).toBe(turn.captainText);
     expect(h.tasks.capture.getAsk(retry ?? "")?.text).toBe(turn.text);
+  });
+
+  it("keeps no captain text for a message spoken on a call, so it is not their typed words", async () => {
+    const h = setup();
+    await h.agent.converse({ text: "Merge the footer fix", spoken: true });
+    await drained(h.session, 1);
+    const id = h.tasks.capture.latestAskId();
+    expect(id).toBeDefined();
+    expect(h.tasks.capture.getAsk(id ?? "")?.text).toBe("Merge the footer fix");
+    expect(h.tasks.capture.captainAskText(id ?? "")).toBeUndefined();
   });
 });

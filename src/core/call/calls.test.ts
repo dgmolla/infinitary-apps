@@ -358,6 +358,16 @@ describe("a call", () => {
     expect(await calls.start({}, listener)).toEqual({ started: false, reason: "busy" });
     calls.end(callId);
   });
+
+  it("opens no session on a picked model whose source was never approved", async () => {
+    settings.setLiveVoice({
+      version: 1,
+      pick: { source: "xai", model: GROK_VOICE_MODEL },
+      approvals: {},
+    });
+    expect(await calls.start({}, listener)).toEqual({ started: false, reason: "unavailable" });
+    expect(standIn.urls).toEqual([]);
+  });
 });
 
 describe("picking a live voice model", () => {
@@ -392,5 +402,30 @@ describe("picking a live voice model", () => {
     expect(view.check).toEqual({ outcome: "unreachable", reason: "network" });
     expect(settings.getLiveVoice().pick).toBeNull();
     expect(settings.getLiveVoiceRefusals()).toEqual([]);
+  });
+
+  it("keeps the earlier pick and marks the model refused when its test call speaks but never calls work", async () => {
+    const earlier = { source: "gemini" as const, model: "gemini-live-earlier" };
+    settings.setLiveVoice({
+      version: 1,
+      pick: earlier,
+      approvals: { gemini: LIVE_VOICE_APPROVAL_VERSION },
+    });
+    standIn.speaksWithoutWork = true;
+    const view = await models.set({
+      pick: { source: "xai", model: GROK_VOICE_MODEL },
+      approve: LIVE_VOICE_APPROVAL_VERSION,
+    });
+    expect(view.check).toEqual({ outcome: "refused" });
+    expect(settings.getLiveVoice().pick).toEqual(earlier);
+    expect(settings.getLiveVoiceRefusals()).toEqual([`xai/${GROK_VOICE_MODEL}`]);
+  });
+
+  it("opens no session for a new pick sent without its approval", async () => {
+    await expect(models.set({ pick: { source: "xai", model: GROK_VOICE_MODEL } })).rejects.toThrow(
+      "approve this model first",
+    );
+    expect(standIn.urls).toEqual([]);
+    expect(settings.getLiveVoice().pick).toBeNull();
   });
 });

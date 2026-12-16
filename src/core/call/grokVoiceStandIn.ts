@@ -28,6 +28,8 @@ export class GrokVoiceStandIn {
   refuseWith: number | undefined;
   /** Closes each session at its setup with this code instead of accepting it, as xAI does at a quota limit. */
   closeAtSetup: number | undefined;
+  /** Answers typed words by speaking alone, never calling work, as a voice model without tool calls does. */
+  speaksWithoutWork = false;
 
   async start(): Promise<string> {
     const server = new WebSocketServer({
@@ -121,7 +123,7 @@ export class GrokVoiceStandIn {
       | { type: string; content?: { text?: string }[]; output?: string }
       | undefined;
     if (last?.type === "message") {
-      this.askForWork(last.content?.[0]?.text ?? "");
+      if (!this.speaksWithoutWork) this.askForWork(last.content?.[0]?.text ?? "");
       this.speak([
         { type: "response.created" },
         { type: "response.output_audio.delta", delta: SPEECH },
