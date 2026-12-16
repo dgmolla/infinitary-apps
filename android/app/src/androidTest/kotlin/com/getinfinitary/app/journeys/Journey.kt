@@ -347,9 +347,7 @@ abstract class Journey {
             settingsToTop()
             for (step in 0 until SETTINGS_SCROLLS) {
                 found()?.let { return cleared(it) }
-                val page = settingsSheet() ?: break
-                if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) break
-                device.waitForIdle()
+                if (!settingsScroll(forward = true)) break
             }
             found()?.let { return cleared(it) }
             if (SystemClock.uptimeMillis() > deadline) return requireVisible(selector, why, 1_000)
@@ -357,22 +355,31 @@ abstract class Journey {
     }
 
     protected fun settingsToTop() {
-        repeat(SETTINGS_SCROLLS) {
-            val page = settingsSheet() ?: return
-            if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return
-            device.waitForIdle()
-        }
+        repeat(SETTINGS_SCROLLS) { if (!settingsScroll(forward = false)) return }
     }
 
     protected fun settingsToBottom() {
-        repeat(SETTINGS_SCROLLS) {
-            val page = settingsSheet() ?: return
-            if (!page.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return
-            device.waitForIdle()
-        }
+        repeat(SETTINGS_SCROLLS) { if (!settingsScroll(forward = true)) return }
     }
 
-    protected fun settingsSheet(): AccessibilityNodeInfo? = instrumentation.uiAutomation.windows.firstNotNullOfOrNull { findSettings(it.root) }
+    /**
+     * Pages the open Settings sheet a step, false once it is at that end. The sheet animates a step, so the step waits
+     * until the sheet stops scrolling: a reading taken mid-step sees rows the next step carries past unread. The end is
+     * read from the sheet's offered actions, since a step's answer can say no while the sheet still moves on.
+     */
+    private fun settingsScroll(forward: Boolean): Boolean {
+        val action = if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+        val page = settingsSheet() ?: return false
+        if (page.actionList.none { it.id == action }) return false
+        device.performActionAndWait({ page.performAction(action) }, Until.scrollFinished(if (forward) Direction.DOWN else Direction.UP), SCROLL_SETTLE_MS)
+        device.waitForIdle()
+        return true
+    }
+
+    protected fun settingsSheet(): AccessibilityNodeInfo? {
+        val automation = instrumentation.uiAutomation
+        return findSettings(automation.rootInActiveWindow) ?: automation.windows.firstNotNullOfOrNull { findSettings(it.root) }
+    }
 
     /** How many windows show Settings: two while an activity made again for a new configuration replaces the old one. */
     protected fun settingsWindows(): Int = instrumentation.uiAutomation.windows.count { findSettings(it.root) != null }
@@ -418,8 +425,10 @@ abstract class Journey {
         /** Narrower than any card page the stage shows, on the smallest emulator turned upright, and wider than a neighbour's sliver. */
         private const val MIN_PAGE_PX = 200
         const val SHEET_SCROLLS = 6
-        const val SETTINGS_SCROLLS = 12
+        const val SETTINGS_SCROLLS = 20
         const val SETTINGS_NUDGES = 4
+        /** The longest a step of the Settings sheet is waited for; a refused step sends no scroll and waits it all. */
+        private const val SCROLL_SETTLE_MS = 1_000L
         /** The longest a turn of the row is waited for; on a busy emulator a turn takes about a second. */
         private const val TURN_MS = 5_000L
         private const val CONTROL_BUDGET_MS = 60_000
