@@ -1002,9 +1002,7 @@ class PhoneSession(
                 }
             }
             // A replay ends in reach, where the open page reads again anyway.
-            if (!replayed && (channel in SETTINGS_PUSHES || (channel == "inf:event" && payload["type"].text in SETTINGS_EVENTS))) {
-                _settingsRevision.value += 1
-            }
+            if (!replayed && (channel in SETTINGS_PUSHES || (channel == "inf:event" && payload["type"].text in SETTINGS_EVENTS))) _settingsRevision.value += 1
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
             if (_homeGroupsCrew.value && channel == "inf:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
                 _crewGrouping.value = look["crewGrouping"].text ?: "computer"
