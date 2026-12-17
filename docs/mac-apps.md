@@ -31,16 +31,16 @@ Allow for this task covers one app (`IntegrationActionSpec.scope`), so a yes for
 | `mac_status` | reads | Permissions and open apps. |
 | `mac_observe` | reads | An app's accessibility tree, each element named by a path. |
 | `mac_screenshot` | reads | One window as a PNG in the task's hand-over folder. |
-| `mac_press` | changes | Presses an element by path; refused if its role changed since the look. |
+| `mac_press` | changes | Presses an element by path; refused if its role or label changed since the look. |
 | `mac_type` | changes | Replaces a field's text by accessibility, without taking the keyboard. |
 | `mac_request_access` | changes | Makes the helper ask macOS for its permissions. |
 
-Window text is words anyone can write, so every answer carries the connection's fence (`mac-app-content`) and reaches an agent as evidence from outside.
+Window text is words anyone can write, so every answer carries the binding's fence (`mac-app-content`) and reaches an agent as evidence from outside.
 The integration's pause or an action's Off switch in Settings refuses the call; closing the app stops the helper.
 
 ## The wire
 
-One JSON object per line over a Unix socket in a private temporary folder: `{"id": 1, "op": "press", "app": "Safari", "element": "0.1", "role": "AXButton"}`, answered by `{"id": 1, "ok": true, "text": "Pressed."}` or `{"id": 1, "ok": false, "error": "..."}`.
+One JSON object per line over a Unix socket in a private temporary folder: `{"id": 1, "op": "press", "app": "Safari", "element": "0.1", "role": "AXButton", "label": "Send"}`, answered by `{"id": 1, "ok": true, "text": "Pressed."}` or `{"id": 1, "ok": false, "error": "..."}`.
 A request the helper does not answer in 20 seconds is an unknown outcome (`IntegrationOutcomeUnknown`), never retried.
 
 ## Who may use the helper
@@ -50,12 +50,13 @@ On each connection it reads the connecting process's audit token (`LOCAL_PEERTOK
 A crewmate's shell, or a program it runs, is a different process and is closed at once, whether it connects to the socket or starts a helper of its own.
 If the helper cannot read its own team, it refuses every caller.
 An unsigned development helper has no team, so it accepts only the process named by `--parent`; no build ships one.
-The helper never drives Infinitary's own window or the process `--parent` names, so a press cannot land on an approval button.
+The helper never drives Infinitary's own window (bundle id `com.getinfinitary.infinitary`) or the process `--parent` names, so a press cannot land on an approval button.
+With a signed helper the caller check is what keeps a crewmate from starting a helper of its own with another `--parent`; an unsigned helper trusts whatever pid its starter passes, which is why no build ships one.
 A press or a fill-in names the element's role and label as `mac_observe` printed them (a label is cut at 120 UTF-16 units on both sides), and is refused when either changed, so the approval card names the button.
 
 ## Words from other apps
 
-Every answer carries the binding's fence (`mac-app-content`), kept 30 days like Google's content (`MAC_APPS_KEPT`): window text leaves saved conversations after that, a screenshot leaves its task's kept files with them, and Settings' Data section can delete both sooner.
+Every answer carries the binding's fence (`mac-app-content`), kept 30 days like Google's content (`MAC_APPS_KEPT`): window text leaves saved conversations after that, a screenshot is on the outside-data ledger and goes when its task closes or after the 30 days, whichever comes first, and Settings' Data section can delete both sooner.
 
 ## Setups left out
 

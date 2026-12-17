@@ -229,7 +229,7 @@ A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool 
 ## Words from outside
 
 What an integration hands an agent from a kind that fences its words, Google's Gmail, Calendar, Drive, Docs and Sheets and the text and screenshots of Mac apps (`google-data`, `mac-app-content`, [Integrations](integrations.md#data-from-outside)), stays in saved conversations only for the days that kind declares (`IntegrationBinding.kept`).
-Google and Mac apps keep 30, the same as the Claude client's own sweep (`GOOGLE_DATA_KEPT`, the captain's INF-952 answer).
+Google and Mac apps keep 30, the same as the Claude client's own sweep (`GOOGLE_DATA_KEPT` and `MAC_APPS_KEPT`, the captain's INF-952 answer for Google and the same days for Mac apps).
 Once they pass, a note, `[Google content deleted]` (`[Mac app content deleted]` for Mac apps), takes the place of each passage (`[Gmail and Calendar content deleted]` in a passage an earlier version replaced), and the conversation stays (the captain's INF-952 answer: "Yes, replace the passage and keep the conversation").
 Delete Google content, in Settings → Integrations' Data section, does the same at once for everything read so far (`inf:retention:delete-outside`), and the captain can ask the first mate for it (`delete-outside`).
 Removing Google from Settings → Integrations starts the same delete, since Google's user data policy keeps nothing a tool read once it is disconnected (`IntegrationsServiceOptions.deleteOutside`).
